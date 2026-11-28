@@ -183,7 +183,7 @@ A text on a change to that behaviour opens on what the person can do afterwards,
 A change that nobody sees opens on the problem that it ends, then gives the fix: "Two tabs saving one draft overwrote each other. Each save carries the draft's version and fails on a stale one."
 A fix line names the behaviour that it ends and, in parentheses, what that behaviour broke: "Fix payload being modified (broke file transfer)".
 An issue reports what works, what fails and what should happen.
-A status names its cause, a likely one marked as likely: "Degraded" alone tells the reader nothing.
+A status on screen follows [interface.md](interface.md).
 
 ## Line breaks
 

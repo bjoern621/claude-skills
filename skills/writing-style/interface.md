@@ -11,7 +11,8 @@ Copy reads like a competent colleague talking and passes unnoticed.
 A sentence that the reader stops to admire or decode gets rewritten.
 - Full short sentences in everyday words.
   A fragment fits where the surface holds one: a chip, a table cell, a list note.
-- The person reading goes unnamed or gets "you", the latter where ownership would blur otherwise.
+- The person reading gets "you" where a string tells them what they own, owe or may do.
+  Elsewhere they go unnamed.
   "the user", "the customer", "we", "I" and "this app" stay out.
 - The part that acts gets named: "the sync service", "the installer".
 - Actions take the imperative: "Pick a different backup schedule."
@@ -31,15 +32,21 @@ A sentence that the reader stops to admire or decode gets rewritten.
 
 ## Per surface
 
-- Error or refusal: problem, cause, fix, with exact names and the reader's own values.
-  The fix appears where one exists.
-  "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
+- Status (a pill, a badge, a banner, a status bar): what the state means for the reader.
+  It says whether anything is left for them to do and by when.
+  "Vote recorded" becomes "You're done until the next poll."
+  A countdown names what the time is left for: "2 days left" becomes "2 days left to vote".
+  It shows while that deadline holds for the reader.
+  A degraded state names its cause, a likely one marked as likely: "Degraded" alone tells the reader nothing.
 - Result of a check (a diagnostic, a lint warning, a validation hint): the one fact that the result tells the reader.
   The conditions that the check tests stay in the code and its docs.
   "`retry_limit` appears in no handler, no default config and no schema." becomes "The app does not read `retry_limit`."
-- A wait names no exact seconds: "Try again in a moment."
 - Confirmation of an action that cannot come back: what goes, what stays and whether it comes back, one fact per item.
   "Removes the backups and stops the schedule." becomes "Removes the backups." beside "Stops the schedule."
+- Error or refusal: problem, cause, fix, with exact names and the reader's own values.
+  The fix appears where one exists.
+  "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
+- A wait names no exact seconds: "Try again in a moment."
 - Disabled control: why and what enables it.
   "Locked while a backup runs. Stop the backup to change it."
 - Option description: the observable effect and when to pick it.
