@@ -1,6 +1,6 @@
 ---
 name: writing-style
-description: Style for repository prose and on-screen text that a human reads. Covers code and config comments, docstrings, identifiers, test names, log lines, Markdown docs, wiki pages, READMEs, changelogs, commit and PR bodies. Also covers every string on screen (labels, buttons, tooltips, dialogs, errors, empty states, CLI output). Load before writing, editing or reviewing any of them, however small the edit. Also load it when the user asks to make text read less like AI or says "UI copy".
+description: Style for repository prose and on-screen text that a human reads. Covers code and config comments, docstrings, identifiers, test names, log lines, Markdown docs, wiki pages, READMEs, changelogs, commit and PR bodies. Also covers every string on screen (labels, buttons, tooltips, dialogs, errors, empty states, CLI output) and store listings. Load before writing, editing or reviewing any of them, however small the edit. Also load it when the user asks to make text read less like AI or says "UI copy".
 ---
 
 # Writing style
@@ -9,7 +9,7 @@ Every text that a person reads follows this page, in the author's voice.
 Each kind of text adds its own page on top:
 - a code or config comment, a docstring, a test name, a log line or an error that a developer reads: [comments.md](comments.md)
 - a docs or wiki page, a README, an ADR, a report, a setup or contributing page, a changelog: [docs.md](docs.md)
-- a string on screen, errors that a user reads included: [interface.md](interface.md)
+- a string on screen, errors that a user reads and store listings included: [interface.md](interface.md)
 - a PR, MR or issue description: the `pull-request` skill for its shape
 - a case that a rule here leaves open and the tells that no rule names: [reference.md](reference.md)
 
@@ -197,7 +197,7 @@ A code comment breaks by its layout, as [comments.md](comments.md) sets out.
 To catch what a pattern can find, such as `, and`, `;`, a dash or a copula, run `bash <skill-dir>/scripts/style-check.sh <file>` on the draft right after its first write.
 A commit message or a description goes in on stdin: `printf '%s\n' "$message" | bash <skill-dir>/scripts/style-check.sh`.
 `--as pr` reads a PR, MR, issue or wiki body.
-`--as ui` reads one string on screen per line.
+`--as ui` reads one string on screen per line, `--as store` one store listing.
 A source file gets its comments checked alone.
 Each hit names its rule.
 A `fix` hit breaks the rule wherever it stands: fix it.

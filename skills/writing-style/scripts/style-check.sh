@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pattern check for the writing-style rules that a match can find.
-# Usage: style-check.sh [--as doc|commit|pr|code|ui] [--rule <id>[,<id> ...]] [--list] [file ...]
+# Usage: style-check.sh [--as doc|commit|pr|code|ui|store] [--rule <id>[,<id> ...]] [--list] [file ...]
 # No file or "-" reads stdin, as a commit message unless --as names another kind.
 # A hit marks a sentence to read against its rule. Reading settles it with a fix or the case that the rule allows.
 set -uo pipefail
@@ -9,20 +9,20 @@ set -uo pipefail
 # fix: the match breaks the rule wherever it stands. read: the match marks a candidate that reading settles.
 # re: a gawk regex on the lowercased prose. case: the same on the prose as written.
 # words: whole words and phrases, split by ", ". special: the awk program below holds the check.
-# Kinds: doc (Markdown, plain text), commit, pr (PR, MR, issue or wiki body), code (comments alone), ui (one string per line).
+# Kinds: doc (Markdown, plain text), commit, pr (PR, MR, issue or wiki body), code (comments alone), ui (one string per line), store (one store listing per line).
 rules=$(cat <<'EOF'
 em-dash         | fix  | *                  | Punctuation                                | re:—
 en-dash         | fix  | *                  | Punctuation                                | re:–
 spaced-hyphen   | fix  | *                  | Punctuation                                | re:[ ]--?[ ]
-box-drawing     | fix  | doc,commit,pr,ui   | Punctuation                                | re:[─-╿]
+box-drawing     | fix  | doc,commit,pr,ui,store | Punctuation                                | re:[─-╿]
 curly-quote     | fix  | *                  | Punctuation                                | re:[‘’“”]
 nested-parens   | read | *                  | Punctuation                                | re:\([^()]*\(
 comma-and       | read | *                  | One independent clause per sentence        | re:, (and|or|but)\>
 semicolon       | read | doc,commit,pr,code | One independent clause per sentence        | re:;
 copula          | read | *                  | Say what the thing does                    | words:is a, is an, is the, are the, are a, serves as, act as, acts as, is what, are what, ist ein, ist eine, ist der, ist die, ist das, sind die, dient als, fungiert als
 paired-negation | read | *                  | State the fact and stop                    | re:, (not|never|nicht|nie)\>|\<(rather than|instead of|sondern|anstatt|statt)\>|\<not [^.;:!?]+\<but\>
-long-sentence   | read | doc,commit,pr,ui   | Short                                      | special
-inflated        | fix  | *                  | Plain words for a reader outside the field | words:leverage, leverages, leveraged, leveraging, utilize, utilizes, utilized, utilizing, utilization, robust, robustly, seamless, seamlessly, streamline, streamlines, streamlined, facilitate, facilitates, empower, empowers, enhance, enhances, enhanced, comprehensive, cutting-edge, state-of-the-art, best-in-class, world-class, powerful, elegant, elegantly, delve, delves, crucial, pivotal, paramount, holistic, synergy, paradigm, myriad, plethora, tapestry, testament, unlock, unlocks, unleash, foster, fosters, bolster, bolsters, elevate, elevates, showcase, showcases, embark, endeavor, meticulous, meticulously, intricate, nuanced, vibrant, game-changer, game-changing, supercharge, effortless, effortlessly, easily, straightforward, blazing, blazingly, revolutionize, transformative, actionable, in order to, a wide range of, a variety of, numerous, plays a key role, plays a crucial role, ever-evolving, nahtlos, umfassend, leistungsstark, zahlreiche, vielfältig
+long-sentence   | read | doc,commit,pr,ui,store | Short                                      | special
+inflated        | fix  | doc,commit,pr,code,ui | Plain words for a reader outside the field | words:leverage, leverages, leveraged, leveraging, utilize, utilizes, utilized, utilizing, utilization, robust, robustly, seamless, seamlessly, streamline, streamlines, streamlined, facilitate, facilitates, empower, empowers, enhance, enhances, enhanced, comprehensive, cutting-edge, state-of-the-art, best-in-class, world-class, powerful, elegant, elegantly, delve, delves, crucial, pivotal, paramount, holistic, synergy, paradigm, myriad, plethora, tapestry, testament, unlock, unlocks, unleash, foster, fosters, bolster, bolsters, elevate, elevates, showcase, showcases, embark, endeavor, meticulous, meticulously, intricate, nuanced, vibrant, game-changer, game-changing, supercharge, effortless, effortlessly, easily, straightforward, blazing, blazingly, revolutionize, transformative, actionable, in order to, a wide range of, a variety of, numerous, plays a key role, plays a crucial role, ever-evolving, nahtlos, umfassend, leistungsstark, zahlreiche, vielfältig
 scaffolding     | fix  | *                  | Plain words for a reader outside the field | words:note that, please note, it's worth noting, it is worth noting, worth mentioning, it's important to, it is important to, it should be noted, keep in mind, bear in mind, at its core, in essence, in summary, to summarize, in conclusion, simply put, in other words, as mentioned, as noted above, as described above, needless to say, when it comes to, at the end of the day, first and foremost, a tempting approach would be, you might think, to be clear, let's, here's how, here's why, here's what, the key takeaway, the bottom line, beachte, beachten sie, hinweis:, es ist wichtig, im wesentlichen, letztendlich
 filler          | fix  | *                  | Plain words for a reader outside the field | words:basically, really, actually, essentially, literally, eigentlich
 all-caps        | read | *                  | Plain words for a reader outside the field | case:\<(NOT|NO|NEVER|ALWAYS|MUST|SHOULD|ONLY|ALL|EVERY|ANY|DO|DON'T|IMPORTANT|CRITICAL|WARNING|NOTE|REQUIRED|NICHT|NIE|IMMER|KEIN|KEINE|NUR)\>
@@ -33,7 +33,7 @@ hedge           | read | *                  | Flat facts                        
 restriction     | read | *                  | Cut a restriction that narrows nothing     | words:only, just, simply, merely, nur, lediglich, bloß
 so-connective   | read | *                  | Let a fact stand alone                     | re:, so\>|(^[ \t]*|[.!?] )so\>|\<(thus|hence|therefore|which means|this means|that means|daher|deshalb|somit|folglich)\>
 participle      | read | *                  | Let a fact stand alone                     | re:, (improving|ensuring|making|allowing|enabling|providing|reducing|increasing|keeping|leading to|resulting in|giving|helping|preventing|avoiding|highlighting|reflecting|underscoring|contributing|fostering|creating)\>
-time-word       | read | doc,code,ui        | Describe what stands                       | words:now, newly, currently, recently, soon, previously, formerly, used to, for now, at the moment, going forward, jetzt, aktuell, derzeit, momentan, kürzlich, bald, inzwischen, mittlerweile, bisher
+time-word       | read | doc,code,ui,store  | Describe what stands                       | words:now, newly, currently, recently, soon, previously, formerly, used to, for now, at the moment, going forward, jetzt, aktuell, derzeit, momentan, kürzlich, bald, inzwischen, mittlerweile, bisher
 there-is-no     | read | *                  | Describe what stands                       | re:\<there (is|are|was|were) no\>|\<es gibt kein
 location        | read | *                  | Form (comments.md)                         | re:\<lines? [0-9]+\>|\.(go|ts|tsx|js|jsx|py|rs|cs|java|kt|swift|c|h|cpp|rb|sh|nix|md|ya?ml|json|toml|axaml):[0-9]+\>|#l[0-9]+\>
 todo            | fix  | code               | What earns a comment (comments.md)         | case:\<(TODO|FIXME|XXX|HACK)\>
@@ -44,13 +44,14 @@ self-answer     | read | *                  | Tells that no rule names (referenc
 chat-leftover   | fix  | *                  | Tells that no rule names (reference.md)    | words:certainly, here is the, here is a, here is your, here's the, here's a, here's your, i hope this helps, hope this helps, let me know, feel free to, happy to help, great question, oaicite, as an ai, i'd be happy, absolutely, of course
 exclaim         | read | doc,commit,pr,code | Tells that no rule names (reference.md)    | re:[[:alnum:])]!( |$)
 ui-punctuation  | fix  | ui                 | Shape (interface.md)                       | re:[;!]
-problem-word    | read | ui                 | Words (interface.md)                       | words:error, failed, invalid, illegal, fatal
-reader-name     | read | ui                 | Voice (interface.md)                       | words:the user, the customer, we, our, us, i, this app
+store-semicolon | fix  | store              | Shape (interface.md)                       | re:;
+problem-word    | read | ui,store           | Words (interface.md)                       | words:error, failed, invalid, illegal, fatal
+reader-name     | read | ui,store           | Voice (interface.md)                       | words:the user, the customer, we, our, us, i, this app
 EOF
 )
 
 usage() {
-    printf 'Usage: style-check.sh [--as doc|commit|pr|code|ui] [--rule <id>[,<id> ...]] [--list] [file ...]\n' >&2
+    printf 'Usage: style-check.sh [--as doc|commit|pr|code|ui|store] [--rule <id>[,<id> ...]] [--list] [file ...]\n' >&2
     exit 2
 }
 
@@ -72,8 +73,8 @@ done
 [ ${#files[@]} -gt 0 ] || files=("-")
 
 case $as in
-"" | doc | commit | pr | code | ui) ;;
-*) printf 'style-check: --as takes doc, commit, pr, code or ui, not %s\n' "$as" >&2; exit 2 ;;
+"" | doc | commit | pr | code | ui | store) ;;
+*) printf 'style-check: --as takes doc, commit, pr, code, ui or store, not %s\n' "$as" >&2; exit 2 ;;
 esac
 
 if ! command -v gawk >/dev/null; then
@@ -82,7 +83,7 @@ if ! command -v gawk >/dev/null; then
 fi
 
 if [ "$list" = 1 ]; then
-    printf '%s\n' "$rules" | awk -F' *[|] *' '{ printf "%-16s %-5s %-19s %s\n", $1, $2, $3, $4 }'
+    printf '%s\n' "$rules" | awk -F' *[|] *' '{ printf "%-16s %-5s %-23s %s\n", $1, $2, $3, $4 }'
     exit 0
 fi
 
@@ -175,7 +176,7 @@ check() {
     BEGIN {
         load()
         abbrev = "^(e\\.g|i\\.e|etc|vs|cf|approx|z\\.b|d\\.h|bzw|ca|usw|ggf|u\\.a|dr|mr|mrs|nr|no|fig|inc|st)$"
-        limit = kind == "ui" ? 25 : 30
+        limit = kind == "ui" || kind == "store" ? 25 : 30
         fence = 0; front = 0; html = 0; block = ""; text = ""; sample = 0; stop = 0
     }
 
@@ -377,7 +378,7 @@ check() {
             if (html) { if (line ~ /-->/) html = 0; next }
             if (line ~ /<!--/ && line !~ /-->/) { html = 1; next }
             if (line ~ /^(    |\t)/ && line !~ /^[ \t]*([-*+]|[0-9]+[.)])[ \t]/) next
-            if (kind == "ui" && line ~ /^[ \t]*$/) next
+            if ((kind == "ui" || kind == "store") && line ~ /^[ \t]*$/) next
             view = mask(line, "<!--.*-->", " ")
             heading = kind == "doc" && view ~ /^#{1,6} /
             table = view ~ /^[ \t]*\|/

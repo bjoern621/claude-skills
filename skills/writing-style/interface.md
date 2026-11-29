@@ -1,6 +1,6 @@
 # Interface text
 
-Every string that a user reads on screen, wherever it lives in the code: labels, buttons, help text, option descriptions, tooltips, dialogs, notifications, error and refusal messages, disabled-control explanations, empty states and CLI output.
+Every string that a user reads on screen, wherever it lives in the code: labels, buttons, help text, option descriptions, tooltips, dialogs, notifications, error and refusal messages, disabled-control explanations, empty states, CLI output and store listings.
 The sentence rules in [SKILL.md](SKILL.md) hold for it as well.
 On conflict, this page wins for a string on screen.
 A string that an agent reads (a tool description, a prompt) follows `writing-for-agents`.
@@ -18,6 +18,7 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Actions take the imperative: "Pick a different backup schedule."
 - Facts and trades, with the decision left to the reader.
   Opinions, verdicts on a choice, jokes and asides stay out.
+  A store listing pitches the product, as its own section sets out.
 - Positive contractions ("it's"), negatives spelled out ("cannot").
 
 ## Shape
@@ -25,7 +26,7 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - About 15 words per sentence, 25 at most, one idea each.
 - The fact that carries the decision comes first.
 - Periods, commas, parentheses around an identifier and a colon before a list or an example.
-  No `;`, `!` or dashes.
+  No `;`, `!` or dashes, outside a store listing.
 - Sentence case everywhere.
   A fragment standing alone (a label, a chip, a cell) ends without a period.
   A sentence or a fragment in running text ends with one.
@@ -58,6 +59,22 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - A screen's description names what it decides.
 - A text holds for one item and for several: "two pending files" reads as well as one.
 
+## Store listing
+
+A store listing (an app directory entry, a marketplace description, a game's blurb) sells the product to a reader who has never seen it.
+That reader decides in a few seconds whether to try it.
+The rest of this page holds for it, except where this section says otherwise.
+- It opens on what the reader does or wins, in the imperative or with "you": "Build a city with your friends, one street a day."
+- It names the group that the reader plays or works with: "your server", "your team", "your friends".
+- A mechanic reads as the reader's verbs: "Trade timber, raise towers and flood the rival harbor."
+- A game or a product that the reader knows may anchor the genre: "a SimCity-style builder".
+- Extras fit in one noun list, the choices that a setting offers included: "Seasons, markets and a map of every continent."
+- Rules, limits, who picks a setting and the way to start stay out, since the product teaches its rules and the launcher shows the entry.
+  "A street left unbuilt for a day gets claimed by a rival." and "Start a game with the Play button." go.
+- An energetic verb, a word of scale and a `!` at the end of a sentence fit, a few per listing: "Flood the rival harbor!"
+  Each holds true of the product: "endless levels" needs levels that never run out, "storm their walls" needs an attack.
+- `style-check.sh --as store` reads a listing with these exceptions.
+
 ## Words
 
 - The project's language.
@@ -73,5 +90,5 @@ A sentence that the reader stops to admire or decode gets rewritten.
 
 ## Completion criteria
 
-- Every string written or touched has been read against Voice, Shape, its surface and Words.
+- Every string written or touched has been read against Voice, Shape, its surface and Words, a store listing against its own section as well.
 - A second pass, one string at a time, named the fact that each word carries and cut the words carrying none.

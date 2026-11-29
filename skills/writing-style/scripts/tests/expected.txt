@@ -49,3 +49,4 @@ strings.txt:1:18 ui-punctuation
 strings.txt:2:1 reader-name
 strings.txt:2:24 ui-punctuation
 strings.txt:3:1 reader-name
+store.txt:2:12 store-semicolon

@@ -23,6 +23,7 @@ expect() {
 actual=$({
     for f in hits.md commit.msg comments.ts comments.py; do bash "$check" "$f"; done
     bash "$check" --as ui strings.txt
+    bash "$check" --as store store.txt
 } | hits)
 expect "every fixture hit matches expected.txt" "$(cat expected.txt)" "$actual"
 
