@@ -66,7 +66,14 @@ A capability with nothing to show on screen takes one line of text.
 Edge cases, the full input list, the full tables of commands and settings and the algorithm go to reference pages, linked from the section that they deepen.
 Contributor material goes on its own page, linked at the bottom.
 
-Informing shape, for software whose value the reader already grants: name, one line on what it does, the hero picture, each capability as one checkable fact beside its picture, install, use, configuration, where it works, one line on internals, license.
+Informing shape, for software whose value the reader already grants: name, one line on what it does, the hero picture, one section per capability with its picture, install, use, configuration, where it works, one line on internals, license.
+
+A capability section names what the reader does, in its heading and in its caption.
+The heading takes the imperative: "Snapshots at a glance" becomes "Restore any file from a snapshot".
+Under a heading that names the goal, the caption opens on the reader's step: "`Ctrl+R` restores the file under the cursor." becomes "Press `Ctrl+R` to restore the file under the cursor."
+A result that comes without a step names the software as the actor, with its own verb: "A file changed since the last snapshot gets a badge." becomes "Backup Lens marks each file changed since the last snapshot."
+A view that the reader opens takes the click that opens it: "Click the backup entry in the status bar to open the last log."
+Each caption still states one checkable fact.
 
 Arguing shape, for software contradicting a default that the reader holds: name and what it does, the problem in the reader's own code, the incumbent's answer at its real cost in code, this answer to the same task in code, the cases that it fits, install and use, the next objection answered in code, license.
 The two snippets hold everything identical but the answer.
@@ -103,6 +110,8 @@ Notes that announce the software to readers who never saw it, such as those of a
 - Every capability claim has been checked against the code.
 - A README names what the reader sees in one line, before the hero picture and before any input that the software reads.
 - Each capability of a README that shows on screen carries a picture or a marked place for one.
+- Each capability heading of a README names the reader's action in the imperative.
+  Each caption names the reader's step or the software with its own verb.
 - The page has been read once more by a subagent handed the skill and the draft alone.
   Each finding got accepted or refused with a reason.
 - `bash <skill-dir>/scripts/page-shape.sh <page>` has run.

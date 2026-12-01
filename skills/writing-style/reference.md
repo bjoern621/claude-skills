@@ -9,6 +9,11 @@ Cutting the contrast and keeping the copula leaves "A finding is a claim.", whic
 - Bad: "`StopSync` is a function that stops syncing." Good: "`StopSync` closes the watch. Closing a closed watch succeeds."
 - Bad: "TokenIssuer serves as the boundary between login and session storage." Good: "TokenIssuer mints a session token once login succeeds."
 
+A light verb with the actor left out hides the action the same way: "gets a badge", "get listed", "receives a reminder".
+The reader learns neither who acts nor what the action looks like.
+- Bad: "A stale lock gets a warning." Good: "The scheduler warns on each stale lock."
+- Bad: "Branch names get suggested from the remote." Good: "Type a branch name to pick one from the remote."
+
 ## State the fact and stop
 
 A reader arrives holding an alternative when something pointed them at it: a default that the tool ships with, a habit taught by the predecessor or the option recommended a sentence earlier.
