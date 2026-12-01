@@ -34,7 +34,12 @@ Open the PR with its text first, then add the picture.
 Upload through the web editor with `claude-in-chrome`:
 1. Open the pull request in a new tab.
 2. Hand the file to the comment box's file input with `file_upload`.
-3. Copy the `![…](https://github.com/user-attachments/assets/…)` line that the editor inserts.
+   The page builds that input on a click on "Paste, drop, or click to add files".
+   A real click opens the native picker.
+   With `javascript_tool`, replace `HTMLInputElement.prototype.click` by a function that appends the file input to `document.body`.
+   Click the button from the same script, then `find` the input and upload to it.
+   PeerDrop #332 found no file input in the page until then.
+3. Copy the line that the editor inserts: `![…](https://github.com/user-attachments/assets/…)` or an `<img … src="https://github.com/user-attachments/assets/…">` tag.
 4. Clear the comment box unsubmitted and close the tab.
 5. Put the line into the description with `gh pr edit <number> --body-file <file>`.
 
