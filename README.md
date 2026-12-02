@@ -39,6 +39,14 @@ Steps: [skills/follow-up/SKILL.md](skills/follow-up/SKILL.md).
 The main thread coordinates, stays reachable and reports, while background subagents fix blockers and work tickets to merged merge requests inside the user's grant.
 Steps: [skills/fullauto/SKILL.md](skills/fullauto/SKILL.md).
 
+`full-send`: `fullauto` with the widest grant and no questions, started by saying "full send".
+Merges every merge request and works every open item and follow-up.
+Releases and deploys where the project's docs describe how.
+Picks between options itself and writes the reason into the merge request.
+Asks only for what no grant covers, such as a password, money or a message to another person.
+Lists those items in its closing report.
+Steps: [skills/full-send/SKILL.md](skills/full-send/SKILL.md).
+
 ## Use in a repository
 
 `.claude/settings.json`:
