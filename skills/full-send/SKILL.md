@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Fullauto with the widest grant and no questions. Every merge request gets opened and merged. Every open item and follow-up gets worked. Releases and deploys run where the project documents them. The run picks between options itself and asks for nothing that a grant can cover. Load when the user says "full send", "full-send", "fullsend", "send it", "full throttle", "go all in" or a similar go-ahead to finish everything without them, even mid-session.
+description: Fullauto with the widest grant and no questions. Every merge request gets opened and merged. Every open item and follow-up gets worked. Releases and deploys run where the project documents them. The run picks between options itself and asks for nothing that a grant can cover. Load when the user says "full send", "full-send", "fullsend", "full throttle", "go all in" or a similar go-ahead to finish everything without them, even mid-session.
 ---
 
 # Full send
