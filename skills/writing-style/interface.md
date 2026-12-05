@@ -15,6 +15,11 @@ A sentence that the reader stops to admire or decode gets rewritten.
   Elsewhere they go unnamed.
   "the user", "the customer", "we", "I" and "this app" stay out.
 - The part that acts gets named: "the sync service", "the installer".
+  A text holds for every count that the system allows, of files, devices or people: "two pending files" reads as well as one.
+  "The other phone" claims one phone, where the system allows any number.
+  A device names the fixed part that it reached, such as the server.
+  What other devices do next stays out, since this one cannot see them.
+  "The other phone gets the playlist once it connects." becomes "The playlist sits in your cloud library."
 - Actions take the imperative: "Pick a different backup schedule."
 - Facts and trades, with the decision left to the reader.
   Opinions, verdicts on a choice, jokes and asides stay out.
@@ -33,8 +38,13 @@ A sentence that the reader stops to admire or decode gets rewritten.
 
 ## Per surface
 
-- Status (a pill, a badge, a banner, a status bar): what the state means for the reader.
-  It says whether anything is left for them to do and by when.
+- Status (a pill, a badge, a banner, a notification, a status bar): what the state means for the reader.
+  It names the state that holds afterwards.
+  A verb for the step that led there, such as "sent", "received", "recorded" or "ended", gives way to that state.
+  Steps that end in one state share one status.
+  A text beside it, such as a notification's body, names the step.
+  "Upload finished" beside "Download finished" becomes "Playlist up to date" on both.
+  It says whether anything is left for the reader to do and by when.
   "Vote recorded" becomes "You're done until the next poll."
   A countdown names what the time is left for: "2 days left" becomes "2 days left to vote".
   It shows while that deadline holds for the reader.
@@ -57,7 +67,6 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Empty state: what is so, then the next step.
   "No saved configurations. Name the configuration below to keep it."
 - A screen's description names what it decides.
-- A text holds for one item and for several: "two pending files" reads as well as one.
 
 ## Store listing
 
