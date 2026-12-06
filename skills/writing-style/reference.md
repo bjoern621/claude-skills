@@ -2,6 +2,15 @@
 
 Edge cases for the rules in [SKILL.md](SKILL.md), under each rule's name, plus the tells that no rule there names.
 
+## The reader's context
+
+A design gets tested against the case that breaks it, such as a text written for one pending file meeting two.
+
+## Plain words for a reader outside the field
+
+"well" appears as "as well", a water well or good health.
+Every other sense takes another word: "valid" for "well-formed".
+
 ## Say what the thing does
 
 The copula opens a paragraph more often than anywhere else, setting up a contrast.
@@ -48,6 +57,17 @@ To find the shape, read each noun followed directly by a determiner, a pronoun o
 Where the verb after the noun takes it as its object, `that` goes between them.
 A clause ending on a preposition takes the same repair: "the address that the user consented to".
 A verb with its object ("returns the matching messages") and a participle after its noun ("the events published on the bus") hold no clause.
+
+## Terms and names
+
+"more precisely" narrows a broad term to the one meant: "distribution transparency (more precisely access transparency)".
+A name that marks a moment (`parserV2`, `legacyPath`, `newParser`) goes false after the next release.
+
+## Facts and scope
+
+A near synonym of an outside tool's term can name another state of that tool.
+For example, Argo CD marks a tracked resource gone from Git as "requires pruning".
+Its "orphaned" names a resource that no application tracks.
 
 ## Describe what stands
 

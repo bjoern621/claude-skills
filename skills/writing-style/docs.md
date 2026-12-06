@@ -28,8 +28,6 @@ Shape of a docs page, a wiki page, a README, an ADR, a report and a setup or con
 - A short page.
   People read it in their daily work.
   One screen per section.
-- A heading names the rule at the level where it applies.
-  The case that prompted it goes into the example.
 - An anchor names a heading or a config key, which survive edits.
 
 ## Steps, snippets and figures

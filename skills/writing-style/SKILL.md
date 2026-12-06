@@ -13,8 +13,9 @@ Each kind of text adds its own page on top:
 - a PR, MR or issue description: the `pull-request` skill for its shape
 - a case that a rule here leaves open and the tells that no rule names: [reference.md](reference.md)
 
-A chat reply follows the `caveman` plugin.
-A document that an agent executes (a skill, `AGENTS.md`, `CLAUDE.md`, a prompt) follows `writing-for-agents` from `mattpocock-skills`.
+A chat reply takes its voice from the `caveman` plugin.
+A document that an agent executes (a skill, `AGENTS.md`, `CLAUDE.md`, a prompt) takes its shape from `writing-for-agents` in `mattpocock-skills`.
+"The reader's context" below holds for both.
 A generated file takes its fixes in its generator or the generator's input.
 On conflict with project style rules or a `CLAUDE.md`, this skill wins.
 
@@ -22,17 +23,34 @@ On conflict with project style rules or a `CLAUDE.md`, this skill wins.
 
 English and German text follow their own grammar.
 The rules that rest on English grammar hold for English alone: `that` in a relative clause, the comma before `and`, "would", "well" and American spelling.
-German text sets a comma before every subordinate clause, takes the quotation marks that the project uses and keeps the English terms of its field (Branch, Merge Request, Deployment).
-Such a term takes the article that the field uses: der Token, das Dependency.
+German text sets a comma before every subordinate clause, takes the quotation marks that the project uses and keeps the English terms of its field with the field's article: der Branch, der Token, das Dependency.
 Every other rule holds in both languages.
+
+## The reader's context
+
+What the reader holds at the moment of reading decides what a text says and what it leaves out.
+That reader holds what the page, the screen or the conversation has set up so far, plus the words of their field.
+Names, terms and examples come from there.
+The writer's working material stays out: sample data, mockup names, internal file names, a tool's internals ("hunks", "connmark") and the writer's own phrase for an effect that the field already names.
+A piece of it that the reader needs gets the reader's word, or a gloss at first use.
+For example, a sharing menu sketched for a reader who weighs the account default shows "Account default: Team".
+"Like Q3 Drafts: Team" names a folder from the test data that the reader never saw.
+
+The detail sits at the level of the reader's question.
+A question about a concept gets the concept and one case, a question about a build the names, values and steps.
+A rule and its heading state the class of problem at the level where it applies, in a doc, a skill or an instruction file alike.
+One real case follows after "for example", or a restatement after "meaning".
+A rule at the level of its incident, such as one class name or one flag, misses the next instance.
+A rule without a case, such as "write clearly", leaves the reader nothing to test it against.
+The case comes from the reader's world, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
+A reason can point at a product that the reader knows: "A Discord chat never gets summarised either."
 
 ## Sentences
 
 **Claim first, reason after.**
 The claim opens the sentence.
 The reason follows, after "because" or "since" where the reader cannot derive it.
-It names a fact about the system or its reader: a constraint, a consequence, a cost.
-"The `#` source references stay out of the catalog, since they change with every edit."
+It names a fact about the system or its reader, such as a constraint, a consequence or a cost: "The `#` source references stay out of the catalog, since they change with every edit."
 A choice names its purpose after "to avoid" or "to prevent".
 The cost that it accepts follows as its own sentence: "Sending skips the ACK wait to avoid blocking. The receiver might get a faulty message."
 
@@ -65,10 +83,7 @@ Each line earns its place by a fact that the human reader needs.
 
 **Plain words for a reader outside the field.**
 "The runner leverages the cache." becomes "The runner reads the cache."
-A term from a tool's internals ("hunks", "connmark") gets the plain word for what it means.
-Cut inflated words, scaffolding ("Note that", "At its core"), ALL CAPS, bold terms and emoji.
-"well" appears as "as well", a water well or good health.
-Every other sense takes another word: "valid" for "well-formed".
+Cut inflated words, scaffolding ("Note that", "At its core"), ALL CAPS, bold terms, emoji and "well" outside "as well".
 
 **Flat facts.**
 A rule that the system holds reads flat, with "never" or "always": "One mail belongs to one linked mailbox."
@@ -81,12 +96,10 @@ A step that the reader takes stands in the imperative, after the goal that it se
 A tool reacting to a state hides the step: "Node restarts on file changes once `--watch` sits on its command line."
 A choice left to the reader names the reader: "`--format` lets you choose JSON or YAML", never "`--format` chooses between JSON and YAML".
 A contract that the reader fulfils (an input format, a key that a config needs, a resource that has to exist) takes "must", "must not", "may" and "should".
-"Each key ends in `.yaml`." becomes "Each key must end in `.yaml`."
-"The key name plays no other role." becomes "The key may take any name."
+"Each key ends in `.yaml`. The key name plays no other role." becomes "Each key must end in `.yaml`. The key may take any name."
 A "should" names the cost of ignoring it.
 What the system does on its own and the result of a broken contract stay indicative, with the system as subject: "Without the ConfigMap, the pod hangs in `ContainerCreating`."
-German takes "muss", "darf nicht", "darf" and "sollte".
-"muss nicht" means "need not".
+German takes "muss", "darf nicht", "darf" and "sollte", with "muss nicht" for "need not".
 
 **Cut a restriction that narrows nothing.**
 Delete `only`, `just`, `simply` or `merely` and reread.
@@ -108,12 +121,6 @@ A number or a list that the code sets goes stale with the next edit to the code.
 A list names a few members and says that more exist: "providers such as Gmail and Outlook".
 A closed set that the reader has to hit stays complete where the reader looks it up: the values that a field accepts, in the reference for that field.
 The exact number lives beside the code that sets it.
-
-**A real case anchors a rule.**
-An abstract rule gets one concrete case after "for example", or a restatement after "meaning".
-The case comes from reality, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
-A design gets tested against the case that breaks it, such as a text written for one pending file meeting two.
-A reason can point at a product that the reader knows: "A Discord chat never gets summarised either."
 
 **"would" for the path argued against.**
 "Leaving the rule on would report each dependency twice."
@@ -139,24 +146,19 @@ Two concepts that a reader could merge stay apart in every sentence, with their 
 
 A term gets its meaning at first use, after "means that": "Blocking means that one block of a message or file goes out until the receiver confirms it."
 An acronym gets spelled out once.
-A short gloss sits in quotes and parentheses behind the term: `the sequence number ("version") of the LSA`.
-A synonym follows "also" in parentheses: "all peers (also nodes)".
-"more precisely" narrows a broad term to the one meant: "distribution transparency (more precisely access transparency)".
+A short gloss sits in quotes and parentheses behind the term, a synonym after "also": `the sequence number ("version") of the LSA`, "all peers (also nodes)".
 An existing text that fits gets reused before a new one gets written.
 
 A name states the role in the project's own words.
 It runs longer where that makes it clearer: `worker` becomes `background mail sync worker`.
 A provider's term stays out of a project name: Gmail's "archive" means nothing in Outlook.
 A name matches its siblings: a new bot takes the naming pattern of the other bots.
-A name that marks a moment (`parserV2`, `legacyPath`, `newParser`) goes false after the next release.
 
 ## Facts and scope
 
 A sentence agrees with the code or the page that it describes: a summary that holds in every case agrees as well as the conditions behind it.
 Every path, name, namespace and version that it names exists as named.
-A state, an error or a term from an outside tool takes the tool's own words, read in its output or its docs.
-For example, Argo CD marks a tracked resource gone from Git as "requires pruning".
-Its "orphaned" names a resource that no application tracks.
+A state, an error or a term from an outside tool takes the tool's own words, read in its output or its docs, since a near synonym can name another state of that tool.
 Two places stating one fact agree.
 Where they differ, the source that owns the subject settles it.
 
@@ -166,41 +168,32 @@ A condition gets both branches: "With the blockchain subsystem, the node serves 
 A weakness names the failure, the quality that it costs and who stays unaffected.
 A process names its start state, the step that it repeats and when it stops.
 A value taken from an outside source links that source beside the value.
-An operation or a component gets described from its verb, after the identifier where the doc convention leads with one.
-The description ends on what happens with missing or duplicate input: "Adds a vertex to the graph. Nothing happens if the vertex exists."
-A sibling gets described by how it differs: "Like getEdges(). In place of a list, it concatenates a formatted string."
 
 Items that a reader compares side by side (option cards, table rows, parallel bullets) fill the same slots in the same order, each slot with one kind of content.
 "2 vCPU, 4 GB RAM" beside "Enough for small sites" becomes "2 vCPU, 4 GB RAM" beside "1 vCPU, 2 GB RAM".
-Amounts that a reader compares take one base and one written form, each with its unit.
-"$12 per month" beside "$130 per year" becomes "$12 per month" beside "$10.83 per month".
+Amounts that a reader compares take one base and one written form, each with its unit: "$12 per month" beside "$130 per year" becomes "$12 per month" beside "$10.83 per month".
 
 ## Behaviour
 
-Interface behaviour reads as the sequence that a user sees: trigger, state, result.
-"The first file needs accepting. Every file after it arrives without a prompt."
+Interface behaviour reads as the sequence that a user sees, trigger, state and result: "The first file needs accepting. Every file after it arrives without a prompt."
 A text on a change to that behaviour opens on what the person can do afterwards, then names one place or step per sentence: "You can drop a file onto any open chat. A drop on the chat list starts a new chat with that file."
 A change that nobody sees opens on the problem that it ends, then gives the fix: "Two tabs saving one draft overwrote each other. Each save carries the draft's version and fails on a stale one."
 A fix line names the behaviour that it ends and, in parentheses, what that behaviour broke: "Fix payload being modified (broke file transfer)".
 An issue reports what works, what fails and what should happen.
-A status on screen follows [interface.md](interface.md).
 
 ## Line breaks
 
 Markdown and commit bodies take one sentence per source line.
 Prose runs a sentence to its end on one line, whatever the width.
 A wiki page, an issue, a PR or MR description and a review note show every line break: a paragraph goes in as one line.
-A code comment breaks by its layout, as [comments.md](comments.md) sets out.
 
 ## Pattern check
 
 To catch what a pattern can find, such as `, and`, `;`, a dash or a copula, run `bash <skill-dir>/scripts/style-check.sh <file>` on the draft right after its first write.
 A commit message or a description goes in on stdin: `printf '%s\n' "$message" | bash <skill-dir>/scripts/style-check.sh`.
-`--as pr` reads a PR, MR, issue or wiki body.
-`--as ui` reads one string on screen per line, `--as store` one store listing.
+`--as pr` reads a PR, MR, issue or wiki body, `--as ui` one string on screen per line and `--as store` one store listing.
 A source file gets its comments checked alone.
-Each hit names its rule.
-A `fix` hit breaks the rule wherever it stands: fix it.
+A `fix` hit breaks the rule that it names wherever it stands: fix it.
 A `read` hit marks a candidate: fix it or keep it where its rule allows the case.
 `--list` prints every check.
 A run without hits leaves the reading to do, since a fluent, empty sentence matches no pattern.
@@ -214,17 +207,12 @@ A fix follows these rules itself.
 
 ## Completion criteria
 
-- The page for the kind of text has been read where one exists.
-  Its own criteria hold.
+- The page for the kind of text, where one exists, has been read and its own criteria checked.
 - Every sentence written or touched has been read against each rule under "Sentences", one rule at a time.
 - `style-check.sh` has run on the text as it leaves the editor.
   Each hit got fixed or kept where its rule allows the case.
-- Every `, and` and `;` has been read against what follows.
-  None leads into a second subject.
+- Every name, term and example has been read against what the reader holds at that point.
 - Every fact, name, path and term has been checked against its source before the text leaves the editor.
   A pushed commit or a posted comment stays as written.
 - A commit body over five lines has been read once more by a subagent handed this skill and the draft alone.
   Each finding got accepted or refused with a reason.
-
-Reading settles each of these.
-A pattern match passes every fluent, empty sentence.

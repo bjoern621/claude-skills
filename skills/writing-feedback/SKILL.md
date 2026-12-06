@@ -74,9 +74,9 @@ Then pick the cause:
 
 | Cause | Sign | Fix |
 |---|---|---|
-| Uncovered | No rule names the pattern | A rule in the section where it belongs, anchored by this case |
+| Uncovered | No rule names the pattern | A rule stating the class that the case belongs to, in the section where that class belongs |
 | Narrow | A rule aims at it, but its listed forms miss this one | Widen the rule to the shape behind its forms |
-| Ambiguous | The rule reads two ways or lacks a case | Reword it, with this case as Bad and Good |
+| Ambiguous | The rule reads two ways or lacks a case | Reword it, with a Bad and Good pair in the shape of this case |
 | Buried | The rule sits far from where a writer of this kind of text looks | Move it up, or into the page for that kind |
 | Conflict | Another rule or example pulls the other way | Step 6 |
 | Hard to see | The rule reads clearly, but a long page hides the shape from a reader | A pattern in `skills/writing-style/scripts/check-style.sh`, created on first need |
@@ -110,14 +110,20 @@ A point edit beside an untouched paragraph leaves the clash for the next reader.
 A report edits `writing-style` only for a pattern that missed, or for a good sample that anchors a rule lacking one.
 A report whose patterns all held goes to step 8 with its case alone.
 
+A rule states the class of problem at the level where it applies, so that the next instance in another product falls under it as well.
+The case gives it the example, in a sentence of the rule's own making.
+A rule worded at the level of its incident (one word, one tool, one screen) gets widened to the class before it ships.
+A rule worded so wide that no reader can test a text against it gets its case.
+
 Each edit rewrites the section that it touches as a whole.
-The new point merges into existing sentences before it adds a line.
+The new point first looks for a rule that it widens or replaces, then merges into existing sentences, and adds a line last.
+A rule in the touched section that sits at incident level gets widened or cut in the same edit.
+A rule that the new one makes stale gets rewritten or deleted, never left beside it.
 One rule lives in one place: `SKILL.md` for every text, the kind's page for that kind, `reference.md` for edge cases and tells.
 A good sample becomes a Good line beside a rule that lacks an anchor.
 Otherwise it stays in `cases/`.
 The rules that the cases show missed most often lead their section.
-`SKILL.md` must stay under 220 lines.
-Past that, an addition merges or replaces another line.
+`SKILL.md` must stay under 220 lines, so every addition there merges or replaces another line.
 
 Then a fresh subagent checks the edit.
 It gets the `writing-style` files and the case texts alone, without patterns or rewrites.

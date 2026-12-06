@@ -58,6 +58,9 @@ Every name of the family reads its parts the same way:
 // Routed: Uses the routing table to determine the next hop.
 ```
 
+An operation or a component gets described from its verb, after the identifier where the doc convention leads with one.
+A sibling gets described by how it differs: "Like getEdges(). In place of a list, it concatenates a formatted string."
+Duplicate input gets its case beside missing input: "Adds a vertex to the graph. Nothing happens if the vertex exists."
 A small utility API closes on one example call and its effect: "Example: myObservable.Unsubscribe(msgChannel) will remove msgChannel from the subscribers and close it."
 A package comment states its scope and the neighbour that takes the rest: "It does not detect duplicates. The sequencing package handles them."
 
