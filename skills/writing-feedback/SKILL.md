@@ -79,7 +79,7 @@ Then pick the cause:
 | Ambiguous | The rule reads two ways or lacks a case | Reword it, with a Bad and Good pair in the shape of this case |
 | Buried | The rule sits far from where a writer of this kind of text looks | Move it up, or into the page for that kind |
 | Conflict | Another rule or example pulls the other way | Step 6 |
-| Hard to see | The rule reads clearly, but a long page hides the shape from a reader | A pattern in `skills/writing-style/scripts/check-style.sh`, created on first need |
+| Hard to see | The rule reads clearly, but a long page hides the shape from a reader | A pattern in `skills/writing-style/scripts/style-check.sh` |
 | Held | A fresh reader with the skill fixes the pattern unprompted | None: the rule stays as written, and the case stays as a regression check |
 
 A covered pattern gets tested before it counts as a miss.
