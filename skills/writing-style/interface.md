@@ -62,7 +62,9 @@ A sentence that the reader stops to admire or decode gets rewritten.
   "Locked while a backup runs. Stop the backup to change it."
 - Option description: the observable effect and when to pick it.
   "Copies what changed since the last run. Faster, but it needs the last run to still be there."
-- Tooltip: 25 words at most, adding what the label leaves out.
+- Tooltip: what the control does, in words that hold without its label, then what the label leaves out, 25 words at most.
+  A tooltip on Archive reads "Moves the thread out of the inbox. Search still finds it."
+  "Search still finds it." alone leans on the label.
   Anything that the reader must act on goes in the interface proper.
 - Empty state: what is so, then the next step.
   "No saved configurations. Name the configuration below to keep it."

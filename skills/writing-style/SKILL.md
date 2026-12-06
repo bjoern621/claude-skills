@@ -33,8 +33,8 @@ That reader holds what the page, the screen or the conversation has set up so fa
 Names, terms and examples come from there.
 The writer's working material stays out: sample data, mockup names, internal file names, a tool's internals ("hunks", "connmark") and the writer's own phrase for an effect that the field already names.
 A piece of it that the reader needs gets the reader's word, or a gloss at first use.
-For example, a sharing menu sketched for a reader who weighs the account default shows "Account default: Team".
-"Like Q3 Drafts: Team" names a folder from the test data that the reader never saw.
+For example, a sharing menu sketched for a reader who weighs the account default shows "Account default: Team", where "Like Q3 Drafts: Team" names a folder from the test data.
+A text describing one thing (a tooltip, an option description, alt text, a docstring) opens on what that thing does, for a reader who skipped its label or name.
 
 The detail sits at the level of the reader's question.
 A question about a concept gets the concept and one case, a question about a build the names, values and steps.
@@ -113,6 +113,7 @@ A participle naming the action that the code takes stays: `Unknown log level, de
 
 **Describe what stands.**
 "now", "new", "no longer", "not yet", "currently", "recently", "soon", dates and counts that other work changes belong in commits and changelogs.
+The same holds for the discussion and the earlier versions behind a text, which its reader never saw: a sentence answering them answers no question that the reader holds.
 State the invariant that produces the fact.
 
 **Leave numbers and lists open.**

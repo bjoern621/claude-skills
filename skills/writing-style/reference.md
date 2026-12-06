@@ -73,7 +73,10 @@ Its "orphaned" names a resource that no application tracks.
 
 A state that the running system passes through stays, in the past tense or with "no longer" and "not yet": "Disconnected", "expired", "hosts that are no longer reachable".
 A version that a contract fixes stays: "requires Postgres 14 or newer".
-An absence gets named where a reader would restore it: the missing thing looks required, was there before or matches its neighbours.
+An absence gets named where a reader would restore it: the missing thing looks required, matches its neighbours or sat in a version that this reader used.
+A mockup's old label or a draft raises no expectation in its reader.
+The absence follows the fact that it qualifies.
+- Bad: "No email goes out. Anyone with the link can join the group." Good: "Copies an invite link to the group. Anyone with the link can join. No email goes out."
 Elsewhere, naming an absence teaches a capability and then takes it away.
 "There is no way to apply this without a restart." becomes "Applying restarts the service."
 

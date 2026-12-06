@@ -18,7 +18,7 @@ The first comment in a block, method or file holding none stays out unless it ca
 - A line that a reader would "fix" says why the obvious form fails: `// Can't be len(r.lsdb-1) because we might not have our local LSA yet but just received a new neighbor's LSA.`
 
 A comment describes the code as it stands, for the code's next reader.
-History, the reviewer and commented-out code stay out.
+Commented-out code stays out.
 An alternative implementation goes into the commit body or an issue.
 A TODO names its issue: `// TODO(#12): ...`.
 A touched comment gets rewritten in the same change.
