@@ -52,8 +52,14 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Result of a check (a diagnostic, a lint warning, a validation hint): the one fact that the result tells the reader.
   The conditions that the check tests stay in the code and its docs.
   "`retry_limit` appears in no handler, no default config and no schema." becomes "The app does not read `retry_limit`."
-- Confirmation of an action that cannot come back: what goes, what stays and whether it comes back, one fact per item.
+- Confirmation (a dialog asking before an action runs): what the action changes and for whom, then whether it comes back, one fact per item.
   "Removes the backups and stops the schedule." becomes "Removes the backups." beside "Stops the schedule."
+  A line names a part that the action leaves alone only where the action's name reads as taking it along.
+  Under "Delete playlist?", "The songs stay in your library." stays, since the playlist showed them.
+  Every other line on what stays goes.
+  So does a line on what the system records behind the screen (a log entry) or on the rule behind the effect (access inherited from a parent folder).
+  "Other subscribers keep getting it." under "Unsubscribe?" goes.
+  "The activity log notes who deleted it." under "Delete invoice?" goes as well.
 - Error or refusal: problem, cause, fix, with exact names and the reader's own values.
   The fix appears where one exists.
   "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
