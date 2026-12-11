@@ -140,7 +140,7 @@ A slash for "or" stays: "testing / reviewing".
 ## Terms and names
 
 One concept keeps one name in every file, page and interface.
-Where the platform, an outside tool or the field has a word in its menus, settings or docs for a thing, an action or a behaviour, that word replaces the project's own term and the writer's own phrase, in the text at hand and in every sibling that shares it: "code lens" for "the links above each function" in a VS Code extension, "Freeze Top Row" for "keep the first row in view" in Excel.
+Where the platform, an outside tool or the field has a word in its menus, settings, output or docs for a thing, an action, a behaviour, a state or an error, that word in full replaces the project's own term, a shortened one included, and the writer's own phrase, in the text at hand and in every sibling that shares it: "Quick Fix" for "fix" and "minimap" for "the overview of the file at the right edge" in a VS Code extension, "Freeze Top Row" for "keep the first row in view" in Excel.
 One word keeps one sense through a text, inside a compound as well: "The backup job runs at night. Restore the backup from the list." becomes "The backup job runs at night. Restore a copy from the list."
 A term that reads several ways gets pinned down: "per instance" names an environment, a server or a chart version.
 A verb promising ongoing behaviour from something fixed takes the verb that fits: "The snapshot mirrors production" becomes "The snapshot comes from production".

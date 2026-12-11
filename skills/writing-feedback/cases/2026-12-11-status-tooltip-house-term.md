@@ -26,7 +26,10 @@ The fix in a83f7db opens on the count.
 
 After the edit, three of four readers wrote "inlay hints" and "select" and named the command title as a sibling to rename.
 The fourth kept "hints" for as long as the command title kept it, before the rule named the siblings.
-In the 2026-11-17 menu case, four of five readers kept "as written" and one wrote "spelled exactly".
+A sweep over all cases after v2.21.0 still kept "hints", since nothing in the rule named a shortened platform word.
+With "in full" and "a shortened one included" in the rule, both readers after that wrote "inlay hints".
+In the 2026-11-17 menu case, every reader kept "as written" but one, who wrote "spelled exactly".
+A reader on v2.20.0 kept it as well, so the miss predates this edit.
 The readers found no word for it in VS Code, and one judged "exact" too close to its "Match Case" toggle.
 
 ## Rewrite

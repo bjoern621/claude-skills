@@ -84,6 +84,7 @@ Then pick the cause:
 
 A covered pattern gets tested before it counts as a miss.
 A fresh subagent gets the `writing-style` files and the case text alone, and rewrites the text.
+Its brief bars every other file, the source repository included, since that repository may already hold the fix: a checker on 2026-12-11 read the fixed tooltip there.
 Its brief states the facts behind the text in the terms of their source, such as the names in the code, since a brief in plain words hands it the fix.
 A pattern that it fixes unprompted takes the cause Held, since the skill already carries it and the writer went without.
 A repeat of a recorded case first checks the plugin version under the writer's skill path in `~/.claude/plugins/cache`.
@@ -126,7 +127,7 @@ The rules that the cases show missed most often lead their section.
 `SKILL.md` must stay under 220 lines, so every addition there merges or replaces another line.
 
 Then a fresh subagent checks the edit.
-It gets the `writing-style` files and the case texts alone, without patterns or rewrites.
+It gets the `writing-style` files and the case texts alone, without patterns or rewrites, under the same bar on every other file.
 A Bad and Good pair quoting a case gives that case away, so the pair takes a sentence of its own making.
 It rewrites each bad case and judges each good one.
 It covers the new case and every case naming a rule that the edit touched, or all cases while `cases/` holds fewer than 20.

@@ -66,9 +66,6 @@ A near synonym of an outside tool's term can name another state of that tool.
 For example, Argo CD marks a tracked resource gone from Git as "requires pruning".
 Its "orphaned" names a resource that no application tracks.
 
-An everyday phrase for a behaviour gets checked against the menus and settings of the tools that the reader uses for the same job, before it stays.
-A phrase that holds for the writer can name a behaviour that those tools call by another word: "list where it gets used" for what VS Code and JetBrains IDEs call "Find All References" and "Find Usages".
-
 ## Describe what stands
 
 A state that the running system passes through stays, in the past tense or with "no longer" and "not yet": "Disconnected", "expired", "hosts that are no longer reachable".
