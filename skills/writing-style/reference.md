@@ -72,6 +72,7 @@ A state that the running system passes through stays, in the past tense or with 
 A version that a contract fixes stays: "requires Postgres 14 or newer".
 An absence gets named where a reader would restore it: the missing thing looks required, matches its neighbours or sat in a version that this reader used.
 A mockup's old label or a draft raises no expectation in its reader.
+A part on screen that an action leaves alone follows interface.md "Shape", whatever a reader fears for it.
 The absence follows the fact that it qualifies.
 - Bad: "No email goes out. Anyone with the link can join the group." Good: "Copies an invite link to the group. Anyone with the link can join. No email goes out."
 Elsewhere, naming an absence teaches a capability and then takes it away.

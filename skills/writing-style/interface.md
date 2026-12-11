@@ -33,6 +33,14 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - About 15 words per sentence, 25 at most, one idea each.
 - The fact that carries the decision comes first.
   A detail that sways no decision stays out, however exact, where the screen shows it once the reader acts.
+- A string about an action names what the action changes, on every surface: a dialog, a picker, a footer, a tooltip.
+  A line on a part that the action leaves alone stays only where the screen shows that part inside the thing that the action removes or ends.
+  Under "Delete playlist?", "The songs stay in your library." stays, since the playlist showed the songs.
+  A line on a part outside that thing goes, whether it says that the part stays or that it does not come along.
+  The place where the action starts, the people that it leaves behind and a parent group fall outside.
+  The line on what changes already names where the result lands.
+  "Copies the board to Team. The original stays in your space." becomes "Copies the board to Team."
+  A line on what the system records behind the screen (a log entry) or on the rule behind the effect (access inherited from a parent folder) goes as well.
 - Periods, commas, parentheses around an identifier and a colon before a list or an example.
   No `;`, `!` or dashes, outside a store listing.
 - Case and closing punctuation follow the platform's convention for the surface, read in its guidelines and in its own strings on that surface.
@@ -59,12 +67,7 @@ A sentence that the reader stops to admire or decode gets rewritten.
   "`retry_limit` appears in no handler, no default config and no schema." becomes "The app does not read `retry_limit`."
 - Confirmation (a dialog asking before an action runs): what the action changes and for whom, then whether it comes back, one fact per item.
   "Removes the backups and stops the schedule." becomes "Removes the backups." beside "Stops the schedule."
-  A line names a part that the action leaves alone only where the action's name reads as taking it along.
-  Under "Delete playlist?", "The songs stay in your library." stays, since the playlist showed them.
-  Every other line on what stays goes.
-  So does a line on what the system records behind the screen (a log entry) or on the rule behind the effect (access inherited from a parent folder).
-  "Other subscribers keep getting it." under "Unsubscribe?" goes.
-  "The activity log notes who deleted it." under "Delete invoice?" goes as well.
+  A line on what the action leaves alone follows "Shape": "Other subscribers keep getting it." under "Unsubscribe?" goes.
 - Error or refusal: problem, cause, fix, with exact names and the reader's own values.
   The fix appears where one exists.
   "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
