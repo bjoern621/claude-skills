@@ -22,7 +22,8 @@ A sentence that the reader stops to admire or decode gets rewritten.
   "The other phone gets the playlist once it connects." becomes "The playlist sits in your cloud library."
 - Actions take the imperative: "Pick a different backup schedule."
 - Facts and trades, with the decision left to the reader.
-  Opinions, verdicts on a choice, jokes and asides stay out.
+  A sentence carries no opinion, joke, aside or verdict on a choice.
+  The marker that the platform sets beside an option stays, as "Option description" below sets out.
   A store listing pitches the product, as its own section sets out.
 - Positive contractions ("it's"), negatives spelled out ("cannot").
 
@@ -70,6 +71,12 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Option description: the effect that sets the option apart from the others, its cost and when to pick it.
   "Copies what changed since the last run. Faster, but it needs the last run to still be there."
   How the result looks goes, since the result shows it: "Backs up every device, each under its own name. Takes longer." becomes "Backs up every device. Takes longer."
+  A marker beside the label, in the words that the platform marks its own options with, may flag an option: "Recommended", "Not recommended", "Default".
+  It fits the option that most readers should take and one that works at a cost.
+  The marker steers a reader who skims the list before reading any description.
+  It sits on the options that it concerns alone, even where the other options fill the same spot with other facts.
+  The option description names the cost behind it: a scan mode "Every file" marked "Not recommended" reads "Reads every file on each run. Takes hours on a large disk."
+  A sentence arguing the choice, such as "Most people should avoid this mode.", goes.
 - Tooltip: what the control does, in words that hold without its label, then what the label leaves out, 25 words at most.
   A tooltip on Archive reads "Moves the thread out of the inbox. Search still finds it."
   "Search still finds it." alone leans on the label.

@@ -23,7 +23,8 @@ How each hint gets labelled changes nothing in that pick.
 The inlay hints show the names once picked.
 
 Both readers also changed "on each line" to "on each key", since the inlay hints sit on key lines alone.
-Both flagged the description "not recommended" as a verdict on a choice, which interface.md "Voice" keeps out.
+Both flagged the description "not recommended" as a verdict on a choice under interface.md "Voice".
+The user kept it, and the case 2026-12-11-option-marker-stays settles the clash.
 
 After the edit, both readers cut the name and cited the option description line.
 They wrote "Shows the values of all releases side by side." and "Shows every release's value side by side on each key."
