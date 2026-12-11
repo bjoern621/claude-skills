@@ -31,7 +31,7 @@ Every other rule holds in both languages.
 What the reader holds at the moment of reading decides what a text says and what it leaves out.
 That reader holds what the page, the screen or the conversation has set up so far, plus the words of their field.
 Names, terms and examples come from there.
-The writer's working material stays out: sample data, mockup names, internal file names, a tool's internals ("hunks", "connmark") and the writer's own phrase for an effect that the field already names.
+The writer's working material stays out: sample data, mockup names, internal file names and a tool's internals ("hunks", "connmark").
 A piece of it that the reader needs gets the reader's word, or a gloss at first use.
 For example, a sharing menu sketched for a reader who weighs the account default shows "Account default: Team", where "Like Q3 Drafts: Team" names a folder from the test data.
 A text describing one thing (a tooltip, an option description, alt text, a docstring) opens on what that thing does, for a reader who skipped its label or name.
@@ -140,6 +140,7 @@ A slash for "or" stays: "testing / reviewing".
 ## Terms and names
 
 One concept keeps one name in every file, page and interface.
+Where the platform, an outside tool or the field has a word in its menus, settings or docs for a thing, an action or a behaviour, that word replaces the project's own term and the writer's own phrase, in the text at hand and in every sibling that shares it: "code lens" for "the links above each function" in a VS Code extension, "Freeze Top Row" for "keep the first row in view" in Excel.
 One word keeps one sense through a text, inside a compound as well: "The backup job runs at night. Restore the backup from the list." becomes "The backup job runs at night. Restore a copy from the list."
 A term that reads several ways gets pinned down: "per instance" names an environment, a server or a chart version.
 A verb promising ongoing behaviour from something fixed takes the verb that fits: "The snapshot mirrors production" becomes "The snapshot comes from production".
@@ -152,14 +153,13 @@ An existing text that fits gets reused before a new one gets written.
 
 A name states the role in the project's own words.
 It runs longer where that makes it clearer: `worker` becomes `background mail sync worker`.
-A provider's term stays out of a project name: Gmail's "archive" means nothing in Outlook.
+A term of one provider among several stays out of a project name: Gmail's "archive" means nothing in Outlook.
 A name matches its siblings: a new bot takes the naming pattern of the other bots.
 
 ## Facts and scope
 
 A sentence agrees with the code or the page that it describes: a summary that holds in every case agrees as well as the conditions behind it.
 Every path, name, namespace and version that it names exists as named.
-A state, an error or a term from an outside tool takes the tool's own words, read in its output or its docs, since a near synonym can name another state of that tool.
 Two places stating one fact agree.
 Where they differ, the source that owns the subject settles it.
 

@@ -96,7 +96,7 @@ The rest of this page holds for it, except where this section says otherwise.
 
 - The project's language.
   English copy takes American spelling.
-- Terms come from the project's design or style document before a new one gets coined.
+- Terms come from the platform that the product runs in, then from the project's design or style document, before a new one gets coined.
 - Ordinary technical verbs: holds, targets, refuses, retries, serves.
 - Problem words name what happened: "could not", "unable", "not supported".
   "error", "failed", "invalid", "illegal" and "fatal" stay out: they aim at the reader.
