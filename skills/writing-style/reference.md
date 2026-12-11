@@ -86,7 +86,7 @@ One instance of it passes.
 - A question answering itself: "Why does it restart? Because the settings file changed."
 - Elegant variation: one entity renamed across a page to avoid repeating a word.
 - Bold label plus colon on each bullet.
-- Title Case headings.
+- Title Case headings where the medium sets no case for them.
 - Transition openers on consecutive paragraphs: "Additionally", "Furthermore", "Moreover".
 - A closing recap or the same closer under each section.
 - Chat leftovers: "Certainly! Here is", "I hope this helps", `oaicite`.

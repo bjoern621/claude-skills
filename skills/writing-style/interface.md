@@ -2,7 +2,8 @@
 
 Every string that a user reads on screen, wherever it lives in the code: labels, buttons, help text, option descriptions, tooltips, dialogs, notifications, error and refusal messages, disabled-control explanations, empty states, CLI output and store listings.
 The sentence rules in [SKILL.md](SKILL.md) hold for it as well.
-On conflict, this page wins for a string on screen.
+On conflict, this page wins over the rest of SKILL.md for a string on screen.
+A convention of the platform wins over both, as SKILL.md sets out.
 A string that an agent reads (a tool description, a prompt) follows `writing-for-agents`.
 
 ## Voice
@@ -34,7 +35,9 @@ A sentence that the reader stops to admire or decode gets rewritten.
   A detail that sways no decision stays out, however exact, where the screen shows it once the reader acts.
 - Periods, commas, parentheses around an identifier and a colon before a list or an example.
   No `;`, `!` or dashes, outside a store listing.
-- Sentence case everywhere.
+- Case and closing punctuation follow the platform's convention for the surface, read in its guidelines and in its own strings on that surface.
+  One platform can set two cases: macOS writes a menu item in Title Case and the label of a checkbox in sentence case.
+  Where the platform sets none, a string takes sentence case.
   A fragment standing alone (a label, a chip, a cell) ends without a period.
   A sentence or a fragment in running text ends with one.
 
@@ -71,11 +74,12 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Option description: the effect that sets the option apart from the others, its cost and when to pick it.
   "Copies what changed since the last run. Faster, but it needs the last run to still be there."
   How the result looks goes, since the result shows it: "Backs up every device, each under its own name. Takes longer." becomes "Backs up every device. Takes longer."
-  A marker beside the label, in the words that the platform marks its own options with, may flag an option: "Recommended", "Not recommended", "Default".
+  A marker beside the label may flag an option.
+  It takes the words, case and place of the platform's own markers on that surface: Windows Settings appends "(Recommended)" to a display resolution.
   It fits the option that most readers should take and one that works at a cost.
   The marker steers a reader who skims the list before reading any description.
   It sits on the options that it concerns alone, even where the other options fill the same spot with other facts.
-  The option description names the cost behind it: a scan mode "Every file" marked "Not recommended" reads "Reads every file on each run. Takes hours on a large disk."
+  The option description names the cost behind it: a scan mode "Every file" with a marker against it reads "Reads every file on each run. Takes hours on a large disk."
   A sentence arguing the choice, such as "Most people should avoid this mode.", goes.
 - Tooltip: what the control does, in words that hold without its label, then what the label leaves out, 25 words at most.
   A tooltip on Archive reads "Moves the thread out of the inbox. Search still finds it."

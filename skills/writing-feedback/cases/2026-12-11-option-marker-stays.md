@@ -30,3 +30,4 @@ After the edit, "Voice" keeps a verdict out of a sentence.
 After the edit, both readers kept the marker and cited "Option description".
 Both still cut "with the release name" from the detail of the earlier case.
 Both wrote the marker as "Not recommended" under interface.md "Shape", sentence case, which the user's verdict left open.
+The case 2026-12-11-convention-over-rules settles it for the convention of the platform.

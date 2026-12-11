@@ -137,7 +137,9 @@ A review judges the comment block against the layout of the file around it.
 ## Messages
 
 A message carries the values that it is about and a likely cause where one exists.
-- A failure names the failed step and the cause: `"Failed to open UDP socket: %v"`, lowercase when Go wraps it: `"failed to rename file: %w"`.
+- A failure names the failed step and the cause: `"Failed to open UDP socket: %v"` in a log line.
+  Its case and closing punctuation follow the language's convention for the kind of message.
+  A Go error string opens lowercase and ends without a period, as [Go's code review guide](https://go.dev/wiki/CodeReviewComments#error-strings) sets out: `"failed to rename file: %w"`.
 - An event comes first.
   The action that the code takes follows after a comma: `"Received message with TTL <= 0, dropping packet"`.
 - An unexpected state reads "X, but Y": `"Received FINISH packet of %v with last packet number %d, but no reconstructor found"`.

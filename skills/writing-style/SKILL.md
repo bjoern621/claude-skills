@@ -17,14 +17,16 @@ A chat reply takes its voice from the `caveman` plugin.
 A document that an agent executes (a skill, `AGENTS.md`, `CLAUDE.md`, a prompt) takes its shape from `writing-for-agents` in `mattpocock-skills`.
 "The reader's context" below holds for both.
 A generated file takes its fixes in its generator or the generator's input.
-On conflict with project style rules or a `CLAUDE.md`, this skill wins.
+A convention of the medium wins over a rule here on the point that it settles, such as case, punctuation or the wording of a marker.
+Such a convention stands in a source: a platform's guidelines and its own strings on the same surface, the documented conventions of a language, a tool or a forge, a format that a project's tooling checks or its history keeps.
+For example, a macOS menu item takes Title Case and an ellipsis, as the menus of the system do: "Export as PDF…".
+Every point that the convention leaves open follows this skill, which wins over other project style rules and a `CLAUDE.md`.
 
 ## Language
 
 English and German text follow their own grammar.
-The rules that rest on English grammar hold for English alone: `that` in a relative clause, the comma before `and`, "would", "well" and American spelling.
+Every rule holds in both languages, except those that rest on English grammar: `that` in a relative clause, the comma before `and`, "would", "well" and American spelling.
 German text sets a comma before every subordinate clause, takes the quotation marks that the project uses and keeps the English terms of its field with the field's article: der Branch, der Token, das Dependency.
-Every other rule holds in both languages.
 
 ## The reader's context
 
@@ -131,8 +133,7 @@ A path that the page offers keeps the indicative.
 "the files the build reads" becomes "the files that the build reads", whatever the subject: "everything that you need".
 
 **Punctuation.**
-A period, comma, colon or parenthesis takes the place of an em-dash, a `─` or a spaced hyphen standing in for one.
-ASCII diagrams keep their box-drawing lines.
+A period, comma, colon or parenthesis takes the place of an em-dash, a `─` or a spaced hyphen standing in for one, outside the box-drawing lines of an ASCII diagram.
 Straight quotes, one layer of parentheses, a hyphenated pair in front of its noun alone ("a high-quality report").
 No comma before `and` or `or` closing a list: "resolver, fetcher and linker".
 A slash for "or" stays: "testing / reviewing".
@@ -184,8 +185,7 @@ An issue reports what works, what fails and what should happen.
 
 ## Line breaks
 
-Markdown and commit bodies take one sentence per source line.
-Prose runs a sentence to its end on one line, whatever the width.
+Markdown and commit bodies take one sentence per source line, whatever its width.
 A wiki page, an issue, a PR or MR description and a review note show every line break: a paragraph goes in as one line.
 
 ## Pattern check
