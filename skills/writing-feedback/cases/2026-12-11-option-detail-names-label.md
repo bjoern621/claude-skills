@@ -1,7 +1,7 @@
 ---
 date: 2026-12-11
 verdict: bad
-source: helm-values-lens src/editor/commands.ts, the detail line of the "All releases" item in the release picker (fixed in the working tree, not yet committed)
+source: helm-values-lens src/editor/commands.ts, the detail line of the "All releases" item in the release picker (fixed in 5b242f4)
 ---
 
 ## Verdict
