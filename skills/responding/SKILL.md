@@ -9,7 +9,6 @@ These rules decide what a chat reply says, at which level and checked against wh
 The `caveman` plugin sets the voice of the reply.
 Repository prose and strings on screen follow `writing-style`, which builds on "The reader" below.
 A reply that the user misread, a recommendation taken back and a question asked twice go to `writing-feedback`, which edits this page.
-The page stays under 60 lines, since every session carries it.
 
 ## The reader
 
@@ -30,8 +29,12 @@ A quantifier or an order word ("every", "each", "before") names when the step ru
 For example, "Every member's device checks that signature before it confirms a device" got back "does that mean the someone cant join until all other devices are online??".
 A flow names each wait, as in a message to someone offline: "The phone sends at once. The laptop gets the message the next time it comes online. The sender waits for nothing."
 
-## A proposal against the use cases
+## A pick and a proposal
 
+A question that asks which of several options to take opens on the pick in the question's word, then the merits that make it win: "Best: PostgreSQL. It takes many writers at once."
+A convenience, such as a library already in the build, comes after the merits, since alone it reads as the cheapest pick.
+Each other option follows with the drawback that loses it to the winner: "SQLite loses: one writer at a time."
+Pros and cons of equal weight for every option leave the pick to the reader, as in a comparison of four protobuf crates that got back "what is the best?".
 A design or a recommendation gets walked through the product's use cases before it goes out.
 A use case that it blocks or slows goes into the reply with its fix.
 A recommendation gets checked against how a product that the user knows handles the same case, such as Discord or Teams for a chat app.
@@ -43,15 +46,13 @@ A question on a layout choice shows each option as a picture: a screenshot or an
 Pixel budgets go beside the picture as its backing.
 For example, a question listing "needs 221.5 px, gets 216 px" for the Pidgemail list header got back "i dont understand? visually they dont need more space?".
 A question about a control ("why do we have this?") gets ways to drop or move it, each as a picture, since the user could not read what the control does.
-The Collab header chevron got explained once.
-The user asked again: "again why do we have this checvron?"
+After one explanation of the Collab header chevron, the user asked again: "again why do we have this checvron?"
 
 ## Announcing a release
 
 A reply announcing a product or a release opens on one line on what the user sees or gets.
 Each feature follows as its effect in the editor or on screen, with the inputs that it reads named last.
-For example, the Helm Values Lens 1.0 reply opened on "Setups ohne Konfiguration" and a list of Argo CD, Flux and Kustomize spec fields.
-The user asked what any of it meant.
+For example, the user asked what any of it meant after the Helm Values Lens 1.0 reply opened on "Setups ohne Konfiguration" and a list of spec fields.
 
 ## Sentences
 
