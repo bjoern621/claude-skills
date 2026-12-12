@@ -62,10 +62,10 @@ source: screen-sharing flake.nix:4
 <verbatim, trimmed to the sentences that carry the patterns>
 
 ## Patterns
-- <name>: "<quote>". Rule: <section in writing-style, or "none">. Cause: <row from step 5>.
+- <name>: "<quote>". Rule: <section in writing-style or responding, or "none">. Cause: <row from step 5>.
 
 ## Rewrite
-<the text under writing-style; a good sample leaves this out>
+<the text under writing-style or responding; a good sample leaves this out>
 ```
 
 No page of `writing-style` links a case, so the cases cost a writing session nothing.

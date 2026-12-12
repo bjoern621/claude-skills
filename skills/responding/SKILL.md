@@ -28,7 +28,7 @@ A reason can point at a product that the reader knows: "A Discord chat never get
 A claim about a system follows the people who use it: who acts, who has to be online, what each one sees and how long anyone waits.
 A quantifier or an order word ("every", "each", "before") names when the step runs and who waits for it, since the reader fills the gap with the worst case.
 For example, "Every member's device checks that signature before it confirms a device" got back "does that mean the someone cant join until all other devices are online??".
-The flow reads: "The new device joins at once. Each other device checks the signature on its own, the next time it comes online. Nobody waits for anybody."
+A flow names each wait, as in a message to someone offline: "The phone sends at once. The laptop gets the message the next time it comes online. The sender waits for nothing."
 
 ## A proposal against the use cases
 
