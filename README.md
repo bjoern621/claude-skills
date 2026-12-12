@@ -4,9 +4,17 @@ Serves personal Claude Code skills as a plugin marketplace.
 
 ## Plugins
 
-`bjoern`: writing conventions and their upkeep from feedback, pull request shape, merge request review rounds, follow-up work and autonomous runs.
+`bjoern`: chat replies, writing conventions and their upkeep from feedback, pull request shape, merge request review rounds, follow-up work and autonomous runs.
 Ships the skills below and a reminder hook that runs on each prompt and each file edit.
+A start hook puts `responding` into each new session and subagent and again after a compaction.
 A second hook holds each distinct `git commit` once per session, until the message has been checked against its sources and run through the pattern check.
+
+`responding`: what a chat reply claims, at which level and checked against what.
+A claim about a system names who acts and who waits.
+A proposal gets walked through the product's use cases first.
+Its rules on the reader hold for every text.
+`writing-style` builds on them.
+Rules: [skills/responding/SKILL.md](skills/responding/SKILL.md).
 
 `writing-style`: style for comments, docs, commit bodies and text on screen.
 Rules: [skills/writing-style/SKILL.md](skills/writing-style/SKILL.md).
@@ -15,7 +23,7 @@ Comments, tests and messages: [skills/writing-style/comments.md](skills/writing-
 Text on screen: [skills/writing-style/interface.md](skills/writing-style/interface.md).
 Pattern check for the rules that a match can find: [skills/writing-style/scripts/style-check.sh](skills/writing-style/scripts/style-check.sh).
 
-`writing-feedback`: turns the user's judgement of a text, bad or good, into an edit of `writing-style`.
+`writing-feedback`: turns the user's judgement of a text or a chat reply, bad or good, into an edit of `writing-style` or `responding`.
 Fixes the text where it lives in the current work, records the case and releases the plugin.
 Steps: [skills/writing-feedback/SKILL.md](skills/writing-feedback/SKILL.md).
 Cases: [skills/writing-feedback/cases/](skills/writing-feedback/cases/).

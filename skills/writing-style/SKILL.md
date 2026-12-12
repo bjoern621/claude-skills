@@ -13,9 +13,9 @@ Each kind of text adds its own page on top:
 - a PR, MR or issue description: the `pull-request` skill for its shape
 - a case that a rule here leaves open and the tells that no rule names: [reference.md](reference.md)
 
-A chat reply takes its voice from the `caveman` plugin.
+A chat reply follows the `responding` skill, which a hook of this plugin puts into every session, and takes its voice from the `caveman` plugin.
 A document that an agent executes (a skill, `AGENTS.md`, `CLAUDE.md`, a prompt) takes its shape from `writing-for-agents` in `mattpocock-skills`.
-"The reader's context" below holds for both.
+"The reader's context" below holds for it as well.
 A generated file takes its fixes in its generator or the generator's input.
 A convention of the medium wins over a rule here on the point that it settles, such as case, punctuation or the wording of a marker.
 Such a convention stands in a source: a platform's guidelines and its own strings on the same surface, the documented conventions of a language, a tool or a forge, a format that a project's tooling checks or its history keeps.
@@ -30,22 +30,14 @@ German text sets a comma before every subordinate clause, takes the quotation ma
 
 ## The reader's context
 
-What the reader holds at the moment of reading decides what a text says and what it leaves out.
-That reader holds what the page, the screen or the conversation has set up so far, plus the words of their field.
-Names, terms and examples come from there.
-The writer's working material stays out: sample data, mockup names, internal file names and a tool's internals ("hunks", "connmark").
-A piece of it that the reader needs gets the reader's word, or a gloss at first use.
+The rules under "The reader" in the `responding` skill, which every session carries, decide the names, terms, examples and detail here as well.
 For example, a sharing menu sketched for a reader who weighs the account default shows "Account default: Team", where "Like Q3 Drafts: Team" names a folder from the test data.
 A text describing one thing (a tooltip, an option description, alt text, a docstring) opens on what that thing does, for a reader who skipped its label or name.
 
-The detail sits at the level of the reader's question.
-A question about a concept gets the concept and one case, a question about a build the names, values and steps.
 A rule and its heading state the class of problem at the level where it applies, in a doc, a skill or an instruction file alike.
 One real case follows after "for example", or a restatement after "meaning".
 A rule at the level of its incident, such as one class name or one flag, misses the next instance.
 A rule without a case, such as "write clearly", leaves the reader nothing to test it against.
-The case comes from the reader's world, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
-A reason can point at a product that the reader knows: "A Discord chat never gets summarised either."
 
 ## Sentences
 

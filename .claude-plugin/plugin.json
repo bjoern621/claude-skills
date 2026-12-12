@@ -1,11 +1,33 @@
 {
   "name": "bjoern",
-  "description": "Personal conventions: style for comments, docs, commit bodies, interface text and pull requests, plus merge request review rounds, follow-up work and autonomous runs.",
+  "description": "Personal conventions: what a chat reply claims and checks, style for comments, docs, commit bodies, interface text and pull requests, plus merge request review rounds, follow-up work and autonomous runs.",
   "author": {
     "name": "Björn",
     "url": "https://github.com/bjoern621"
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/responding-core.sh SessionStart",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/responding-core.sh SubagentStart",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [

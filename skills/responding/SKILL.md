@@ -1,0 +1,58 @@
+---
+name: responding
+description: What a chat reply claims, at which level and checked against what, so that the user reads it right the first time. A hook of this plugin puts the page into every session and every subagent at start, so it needs no load step. Load it by hand where no hook runs, or to read the rules before editing them.
+---
+
+# Responding
+
+These rules decide what a chat reply says, at which level and checked against what.
+The `caveman` plugin sets the voice of the reply.
+Repository prose and strings on screen follow `writing-style`, which builds on "The reader" below.
+A reply that the user misread, a recommendation taken back and a question asked twice go to `writing-feedback`, which edits this page.
+The page stays under 60 lines, since every session carries it.
+
+## The reader
+
+What the reader holds at the moment of reading decides what a text says and what it leaves out, in a reply, a doc or a string on screen alike.
+The reader holds what the conversation, the page or the screen has set up so far, plus the words of their field.
+Names, terms and examples come from there.
+The writer's working material stays out: sample data, mockup names, internal file names and a tool's internals ("hunks", "connmark").
+A piece of it that the reader needs gets the reader's word, or a gloss at first use.
+The detail sits at the level of the reader's question.
+A question about a concept gets the concept and one case, a question about a build the names, values and steps.
+The case comes from the reader's world, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
+A reason can point at a product that the reader knows: "A Discord chat never gets summarised either."
+
+## A system from the flow of its users
+
+A claim about a system follows the people who use it: who acts, who has to be online, what each one sees and how long anyone waits.
+A quantifier or an order word ("every", "each", "before") names when the step runs and who waits for it, since the reader fills the gap with the worst case.
+For example, "Every member's device checks that signature before it confirms a device" got back "does that mean the someone cant join until all other devices are online??".
+The flow reads: "The new device joins at once. Each other device checks the signature on its own, the next time it comes online. Nobody waits for anybody."
+
+## A proposal against the use cases
+
+A design or a recommendation gets walked through the product's use cases before it goes out.
+A use case that it blocks or slows goes into the reply with its fix.
+A recommendation gets checked against how a product that the user knows handles the same case, such as Discord or Teams for a chat app.
+For example, a Collab design recommendation got taken back one turn after the user asked how Discord does it.
+
+## Options and controls as pictures
+
+A question on a layout choice shows each option as a picture: a screenshot or an ASCII sketch in the option's `preview`.
+Pixel budgets go beside the picture as its backing.
+For example, a question listing "needs 221.5 px, gets 216 px" for the Pidgemail list header got back "i dont understand? visually they dont need more space?".
+A question about a control ("why do we have this?") gets ways to drop or move it, each as a picture, since the user could not read what the control does.
+The Collab header chevron got explained once.
+The user asked again: "again why do we have this checvron?"
+
+## Announcing a release
+
+A reply announcing a product or a release opens on one line on what the user sees or gets.
+Each feature follows as its effect in the editor or on screen, with the inputs that it reads named last.
+For example, the Helm Values Lens 1.0 reply opened on "Setups ohne Konfiguration" and a list of Argo CD, Flux and Kustomize spec fields.
+The user asked what any of it meant.
+
+## Sentences
+
+A reply keeps these rules of `writing-style`: "Punctuation" (no em-dash, no box-drawing outside a diagram), "Say what the thing does" (no "X is a Y"), "State the fact and stop" (no "X, not Y") and the tells under "Tells that no rule names" in its `reference.md`.
