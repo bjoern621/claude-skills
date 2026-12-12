@@ -1,11 +1,12 @@
 ---
 name: writing-feedback
-description: Turns the user's judgement of a text into a lasting edit of writing-style. Load when the user shows a text and judges it, asks whether it reads as AI-written, shows frustration with its wording or offers it as a sample of good writing, said outright or implied. The text may come from an agent, a person or another project.
+description: Turns the user's judgement of a text or a chat reply into a lasting edit of writing-style or responding. Load when the user shows a text and judges it, asks whether it reads as AI-written, shows frustration with its wording or offers it as a sample of good writing, said outright or implied. Load it as well when the user misreads a chat reply, asks a question a second time or makes the agent take back a recommendation. The text may come from an agent, a person or another project.
 ---
 
 # Writing feedback
 
-Each report sharpens `writing-style`, until its rules and examples converge into one style.
+Each report sharpens `writing-style`, or `responding` for a chat reply, until their rules and examples converge into one style.
+A chat reply makes a report once the user misreads it, asks the same question again or makes the agent take back a recommendation.
 A report holds a text, bad or good, and the user's verdict on it.
 Who wrote the text plays no role: an agent's comment, a colleague's README and a paragraph pasted from elsewhere count the same.
 
@@ -16,6 +17,7 @@ Its changes land on `main`, get pushed and get released without asking.
 
 Collect the text, the user's words about it and where it lives.
 Load `writing-style` and read the text sentence by sentence against it.
+A chat reply gets read against `responding` as well, which the session already carries.
 Name each pattern as a shape that recurs beyond this text, with the phrase that shows it.
 "Hangs a rejected option off the fact: 'never a branch'" names a pattern.
 "Sounds stiff" names none.
@@ -32,6 +34,7 @@ The search goes no further: no search across `~` or `/`.
 - Found elsewhere, or in a project unrelated to the current work: leave it.
   The rewrite goes into the reply.
 - A good sample stays as it stands.
+- A chat reply lives in the conversation: the rewrite goes into the next reply.
 
 ## 3. Hand the skill work to the background
 
@@ -69,7 +72,7 @@ No page of `writing-style` links a case, so the cases cost a writing session not
 
 ## 5. Find why the rules let it through
 
-Look up each pattern in `writing-style`: `SKILL.md`, the page for the kind of text and `reference.md`.
+Look up each pattern in `skills/responding/SKILL.md` and in `writing-style`: `SKILL.md`, the page for the kind of text and `reference.md`.
 Then pick the cause:
 
 | Cause | Sign | Fix |
@@ -83,7 +86,11 @@ Then pick the cause:
 | Held | A fresh reader with the skill fixes the pattern unprompted | None: the rule stays as written, and the case stays as a regression check |
 
 A covered pattern gets tested before it counts as a miss.
-A fresh subagent gets the `writing-style` files and the case text alone, and rewrites the text.
+A fresh subagent gets the rule files and the case text alone, and rewrites the text.
+The rule files hold `skills/responding/SKILL.md` and the `writing-style` files, or `skills/responding/SKILL.md` alone for a chat reply.
+For a chat reply, the case text holds the user's question and the facts behind the reply, without the reply or the verdict.
+The subagent writes the reply.
+Its brief names the repository copy of `responding` as the one that holds, since the start hook hands it the installed version.
 Its brief bars every other file, the source repository included, since that repository may already hold the fix: a checker on 2026-12-11 read the fixed tooltip there.
 Its brief states the facts behind the text in the terms of their source, such as the names in the code, since a brief in plain words hands it the fix.
 A pattern that it fixes unprompted takes the cause Held, since the skill already carries it and the writer went without.
@@ -106,9 +113,9 @@ Read the whole skill around a clash before calling it one: the section, its exam
 Once settled, rewrite every section that held the losing direction, as a whole.
 A point edit beside an untouched paragraph leaves the clash for the next reader.
 
-## 7. Edit writing-style
+## 7. Edit the rules
 
-A report edits `writing-style` only for a pattern that missed, or for a good sample that anchors a rule lacking one.
+A report edits `writing-style` or `responding` only for a pattern that missed, or for a good sample that anchors a rule lacking one.
 A report whose patterns all held goes to step 8 with its case alone.
 
 A rule states the class of problem at the level where it applies, so that the next instance in another product falls under it as well.
@@ -120,14 +127,20 @@ Each edit rewrites the section that it touches as a whole.
 The new point first looks for a rule that it widens or replaces, then merges into existing sentences, and adds a line last.
 A rule in the touched section that sits at incident level gets widened or cut in the same edit.
 A rule that the new one makes stale gets rewritten or deleted, never left beside it.
-One rule lives in one place: `SKILL.md` for every text, the kind's page for that kind, `reference.md` for edge cases and tells.
+One rule lives in one place:
+- `skills/responding/SKILL.md`: a chat reply, and the rules on the reader that every text shares
+- the `SKILL.md` of `writing-style`: every text in a repository or on screen
+- the kind's page: that kind
+- `reference.md`: edge cases and tells
+
 A good sample becomes a Good line beside a rule that lacks an anchor.
 Otherwise it stays in `cases/`.
 The rules that the cases show missed most often lead their section.
-`SKILL.md` must stay under 220 lines, so every addition there merges or replaces another line.
+`SKILL.md` of `writing-style` must stay under 220 lines, so every addition there merges or replaces another line.
+`skills/responding/SKILL.md` must stay under 60 lines, since its start hook puts it into every session.
 
 Then a fresh subagent checks the edit.
-It gets the `writing-style` files and the case texts alone, without patterns or rewrites, under the same bar on every other file.
+It gets the rule files of step 5 and the case texts alone, without patterns or rewrites, under the same bar on every other file.
 A Bad and Good pair quoting a case gives that case away, so the pair takes a sentence of its own making.
 It rewrites each bad case and judges each good one.
 It covers the new case and every case naming a rule that the edit touched, or all cases while `cases/` holds fewer than 20.
