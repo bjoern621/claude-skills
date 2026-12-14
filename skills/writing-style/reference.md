@@ -30,7 +30,7 @@ In a description, its parenthesis gets worded differently at each use on a page:
 A plain negative about one subject stays: `// nil when the profile sets no timeout.`
 An option that nobody proposed gets cut, rebuttal included: "A tempting approach would be", "You might think X, but", "To be clear".
 
-## An instruction or an obligation on the reader says so
+## An instruction, an obligation or a right says so
 
 A step toward an optional goal counts as an instruction as well: the goal in front leaves the choice to the reader.
 A sentence on what the system does without the reader keeps the system as subject: "The job scans the window and retries once."
@@ -42,6 +42,15 @@ For example, a Helm chart reads a ConfigMap of Kestra flows per entry:
 - Good: "Für einen abgeschalteten Eintrag darf die ConfigMap fehlen. Jeder Key muss auf `.yaml` enden und genau einen Flow als reines Kestra-YAML enthalten. Der Flow muss `id:` und `namespace:` auf oberster Ebene tragen. Der Key darf sonst beliebig heißen."
 
 The consequence keeps the indicative: "Fehlt sie, hängt der Pod in `ContainerCreating`, bis `activeDeadlineSeconds` den PostSync-Job scheitern lässt."
+
+A right does nothing itself.
+A description of it in the present tense makes its holder act all the time: "Posts in every channel" under a role claims that every holder posts.
+"can" names what the right lets its holder do, whether the reader holds it or someone else.
+"may" stays for a freedom inside a contract that the reader fulfils: "The key may take any name."
+A list of the rights of a role opens on "An editor can:", each bullet on the bare verb.
+- Bad: "Editor: Edits pages and uploads files." Good: "Editor: Can edit pages and upload files."
+- Bad: "Who edits this space" over the access setting. Good: "Who can edit this space"
+- Bad: "Viewer: Sees no drafts." Good: "Viewer: Cannot see drafts."
 
 ## Cut a restriction that narrows nothing
 

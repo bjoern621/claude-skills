@@ -85,15 +85,15 @@ A fact carries no "probably", "presumably" or "(not checked)".
 A guess stays apart from the facts, marked as a guess: "(is the peer disconnected?)".
 An open problem gets named as open, with its workaround and the issue that tracks it: "An own domain avoids this problem (tracked in Task-91)."
 
-**An instruction or an obligation on the reader says so.**
+**An instruction, an obligation or a right says so.**
 A step that the reader takes stands in the imperative, after the goal that it serves: "To restart on file changes, run Node with `--watch`."
 A tool reacting to a state hides the step: "Node restarts on file changes once `--watch` sits on its command line."
 A choice left to the reader names the reader: "`--format` lets you choose JSON or YAML", never "`--format` chooses between JSON and YAML".
-A contract that the reader fulfils (an input format, a key that a config needs, a resource that has to exist) takes "must", "must not", "may" and "should".
+A contract that the reader fulfils (an input format, a key that a config needs, a resource that has to exist) takes "must", "must not", "may" and "should", each "should" naming the cost of ignoring it.
 "Each key ends in `.yaml`. The key name plays no other role." becomes "Each key must end in `.yaml`. The key may take any name."
-A "should" names the cost of ignoring it.
+A right that a role, an access level or a grant gives its holder takes "can" and "cannot", in its description and in a label asking who holds it: "Can edit pages" under Editor, "Who can edit" over an access setting.
 What the system does on its own and the result of a broken contract stay indicative, with the system as subject: "Without the ConfigMap, the pod hangs in `ContainerCreating`."
-German takes "muss", "darf nicht", "darf" and "sollte", with "muss nicht" for "need not".
+German takes "muss", "darf nicht", "darf", "sollte" and "kann", with "muss nicht" for "need not".
 
 **Cut a restriction that narrows nothing.**
 Delete `only`, `just`, `simply` or `merely` and reread.
