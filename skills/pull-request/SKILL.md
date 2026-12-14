@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Shape of a pull request, merge request or issue: title, description, issue link, picture. Load before opening or filing one or editing its title or description. Also load it when the user says "write the issue".
+description: 'Shape of a pull request, merge request or issue: title, description, issue link, picture. Load before opening or filing one or editing its title or description. Also load it when the user says "write the issue".'
 ---
 
 # Pull request
