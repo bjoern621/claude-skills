@@ -1,6 +1,6 @@
 {
   "name": "bjoern",
-  "description": "Personal conventions: what a chat reply claims and checks, style for comments, docs, commit bodies, interface text and pull requests, plus merge request review rounds, follow-up work and autonomous runs.",
+  "description": "Personal conventions: what a chat reply claims and checks, style for comments, docs, commit bodies, interface text and pull requests, plus merge request review rounds, follow-up work, autonomous runs and sending files through PeerDrop.",
   "author": {
     "name": "Björn",
     "url": "https://github.com/bjoern621"

@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "bjoern",
-      "description": "Chat replies, writing conventions, pull request shape, merge request review rounds, follow-up work and autonomous runs.",
+      "description": "Chat replies, writing conventions, pull request shape, merge request review rounds, follow-up work, autonomous runs and sending files through PeerDrop.",
       "source": "./",
       "category": "productivity"
     }
