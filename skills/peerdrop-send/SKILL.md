@@ -42,7 +42,7 @@ Name a folder that holds secrets or bulk that the user may not mean to send in o
 
 The script lives in `~/git/PeerDrop`.
 - Missing checkout: `git clone https://github.com/bjoern621/PeerDrop ~/git/PeerDrop`.
-- No match for `rg -n '^  send:' ~/git/PeerDrop/Taskfile.yml`: the checkout predates the script.
+- No match for `rg -n '^\s+send:' ~/git/PeerDrop/Taskfile.yml`: the checkout predates the script.
   Run `git -C ~/git/PeerDrop pull --ff-only` when `git status --porcelain` shows nothing, otherwise ask the user.
 - Missing `~/git/PeerDrop/frontend/node_modules`: run `nix develop ~/git/PeerDrop --command npm ci --prefix ~/git/PeerDrop/frontend`.
 
