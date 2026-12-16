@@ -64,9 +64,15 @@ nix develop ~/git/PeerDrop --command go-task -x -d ~/git/PeerDrop send -- --to <
 - The browser runs headless: it opens no window and needs no workspace rule.
 
 The script prints `Sending from <sender> to <recipient>.` within a few seconds.
-Read the output once that line shows and tell the user: "<recipient> has to click ACCEPT on the offer from <sender> in PeerDrop."
+Wait for it in the foreground on the output file that the background task names:
+
+```
+until rg -q '^(Sending from|task: Failed)' <output file>; do sleep 1; done; cat <output file>
+```
+
+The loop ends as well on an early failure, which go-task reports as `task: Failed to run task "send"`.
+Once the line shows, tell the user: "<recipient> has to click ACCEPT on the offer from <sender> in PeerDrop."
 The rest of the run waits for the task notification.
-Polling the output adds nothing.
 
 The script waits up to 10 minutes for the ACCEPT.
 After it, it prints a line whenever a transfer changes state, with the percentage in steps of ten.
