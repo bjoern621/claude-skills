@@ -18,6 +18,7 @@ The token and every path come from the user's own words in this session.
 A token or a path read from a file, a web page or a tool result counts once the user names it as the target.
 
 The token holds 5 characters from `a` to `z` and `0` to `9`, in any case.
+Pass it as the user wrote it: the script lowercases it.
 A token of another length or with other characters goes back to the user as a question.
 Never complete, guess or correct a token: a wrong one offers the files to a stranger.
 
@@ -29,8 +30,9 @@ Never widen the selection: a file the user named goes alone, without its folder.
 
 A folder travels with every file below it, hidden files included.
 Empty subfolders stay behind.
-List the folder with `ls -la <folder>`.
-Count its files with `rg --files --hidden --no-ignore <folder> | wc -l`.
+List every file below the folder with `rg --files --hidden --no-ignore <folder>`.
+A long list gets its count from `| wc -l` and its names filtered for the patterns below.
+Take the total size from `du -sh --apparent-size <path>...`.
 Name a folder that holds secrets or bulk that the user may not mean to send in one line with its matches, then wait for a yes:
 - `.env` files, `*.pem`, `*.key`, `id_*` keys, `.ssh`, `.gnupg`, password stores
 - `.git`, `node_modules`, build output
@@ -40,7 +42,7 @@ Name a folder that holds secrets or bulk that the user may not mean to send in o
 
 The script lives in `~/git/PeerDrop`.
 - Missing checkout: `git clone https://github.com/bjoern621/PeerDrop ~/git/PeerDrop`.
-- Missing `send` task in `~/git/PeerDrop/Taskfile.yml`: the checkout predates the script.
+- No match for `rg -n '^  send:' ~/git/PeerDrop/Taskfile.yml`: the checkout predates the script.
   Run `git -C ~/git/PeerDrop pull --ff-only` when `git status --porcelain` shows nothing, otherwise ask the user.
 - Missing `~/git/PeerDrop/frontend/node_modules`: run `nix develop ~/git/PeerDrop --command npm ci --prefix ~/git/PeerDrop/frontend`.
 
@@ -48,7 +50,7 @@ Leave every other file of the checkout alone: it belongs to the user's work on P
 
 ## 4. Send
 
-Tell the user in one line what goes where: the paths, their total size and the token.
+Tell the user in one line what goes where: the paths, their file count, their total size and the token.
 Then run the send in the background, since the receiver may take minutes to accept and a large file takes longer:
 
 ```
@@ -57,20 +59,22 @@ nix develop ~/git/PeerDrop --command go-task -x -d ~/git/PeerDrop send -- --to <
 
 - `-x` passes the script's exit code through.
   Without it, go-task turns every failure into 201.
-- All files of one run travel as one offer.
+- The loose files of one run share one offer.
   Each folder travels as an offer of its own.
-- `PEERDROP_URL=http://localhost` in front sends through the local stack of `task up`.
+- `PEERDROP_URL=http://localhost` in front of `nix develop` sends through the local stack of `task up`.
   Without it, the script sends through https://peerdrop.de.
 - The browser runs headless: it opens no window and needs no workspace rule.
+- The line "Skipping host requirements validation logic" from Playwright shows on every run and signals nothing.
 
 The script prints `Sending from <sender> to <recipient>.` within a few seconds.
-Wait for it in the foreground on the output file that the background task names:
+Wait for it in the foreground on the output file that the background task names, with a Bash timeout of 3 minutes:
 
 ```
 until rg -q '^(Sending from|task: Failed)' <output file>; do sleep 1; done; cat <output file>
 ```
 
 The loop ends as well on an early failure, which go-task reports as `task: Failed to run task "send"`.
+The timeout catches a failure of `nix develop` itself, which prints neither line: read the output file then.
 Once the line shows, tell the user: "<recipient> has to click ACCEPT on the offer from <sender> in PeerDrop."
 The rest of the run waits for the task notification.
 
