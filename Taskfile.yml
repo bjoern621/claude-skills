@@ -7,5 +7,4 @@ includes:
     flatten: true
     vars:
       TAG_PREFIX: v
-      FORGE: github
       BRANCH: main
