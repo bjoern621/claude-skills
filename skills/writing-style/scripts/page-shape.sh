@@ -13,8 +13,8 @@ for f in "$@"; do
         continue
     fi
 
-    # Prose lines only: fences, fence bodies, table rows and headings excluded.
-    read -r prose_lines prose_words <<<"$(awk '
+    # Text lines alone, bullets included: fences, fence bodies, table rows and headings excluded.
+    read -r text_lines text_words <<<"$(awk '
         /^[[:space:]]*```/ { fence = !fence; next }
         fence { next }
         /^[[:space:]]*$/ { next }
@@ -36,14 +36,14 @@ for f in "$@"; do
         || echo 0)
     longest=$(awk '/^## /{if(c>m)m=c; c=0; next} {c++} END{if(c>m)m=c; print m+0}' "$f")
 
-    wpl=$(awk -v w="$prose_words" -v l="$prose_lines" 'BEGIN{ if(l) printf "%.1f", w/l; else print "0" }')
+    wpl=$(awk -v w="$text_words" -v l="$text_lines" 'BEGIN{ if(l) printf "%.1f", w/l; else print "0" }')
     wpd=$(awk -v w="$words" -v d="$diagrams" 'BEGIN{ if(d) printf "%d", w/d; else print "-" }')
 
     # A README gets a budget of its own, since its reader skims and its pictures carry what shows on screen.
     is_readme=0
     case "$(basename "$f")" in *README*|*readme*) is_readme=1 ;; esac
     pictures=$(rg -c '!\[[^]]*\]\(|<img ' "$f" 2>/dev/null || echo 0)
-    # Prose lines above the first picture, or -1 for a page without one.
+    # Text lines above the first picture, or -1 for a page without one.
     before_picture=$(awk '
         /!\[[^]]*\]\(|<img / { found = 1; exit }
         /^[[:space:]]*```/ { fence = !fence; next }
@@ -57,8 +57,8 @@ for f in "$@"; do
 
     printf '%s\n' "$f"
     printf '  words                 %s   (reference shape under 800, read the page over 1500)\n' "$words"
-    printf '  prose lines           %s\n' "$prose_lines"
-    printf '  words per prose line  %s   (reference shape under 15, read the page over 20)\n' "$wpl"
+    printf '  text lines            %s\n' "$text_lines"
+    printf '  words per text line   %s   (reference shape under 15, read the page over 20)\n' "$wpl"
     printf '  words per diagram     %s   (reference shape under 400, read the page over 1500, %s diagrams)\n' "$wpd" "$diagrams"
     printf '  code spans            %s, of which implementation %s   (reference shape 0)\n' "$spans" "$impl"
     printf '  longest section       %s lines   (reference shape under 30, read the page over 40)\n' "$longest"

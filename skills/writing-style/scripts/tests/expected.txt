@@ -1,6 +1,7 @@
 hits.md:5:3 title-case
 hits.md:7:24 comma-and
 hits.md:8:25 semicolon
+hits.md:9:1 prose-run
 hits.md:9:19 copula
 hits.md:10:14 copula
 hits.md:11:24 paired-negation
@@ -33,6 +34,7 @@ hits.md:35:20 two-sentences
 hits.md:36:1 chat-leftover
 hits.md:37:20 exclaim
 hits.md:38:1 long-sentence
+hits.md:55:1 prose-run
 commit.msg:3:56 comma-and
 commit.msg:4:26 two-sentences
 comments.ts:1:24 comma-and

@@ -6,8 +6,7 @@ Shape of a docs page, a wiki page, a README, an ADR, a report and a setup or con
 
 - One question per page.
   The first line names what the page does: "This document describes how to set up a local development environment."
-  The content starts on the next line.
-  The first three lines answer the question.
+  The diagram, list or table under it answers the question.
   Every section serves it.
   A section answering another question moves to another page.
 - One addressee, named in a line before writing.
@@ -30,23 +29,74 @@ Shape of a docs page, a wiki page, a README, an ADR, a report and a setup or con
   One screen per section.
 - An anchor names a heading or a config key, which survive edits.
 
-## Steps, snippets and figures
+## Diagrams, lists and tables
+
+A page of every kind here, a README and an ADR included, holds no paragraph of prose.
+Each fact sits in a diagram, a list or a table, under a heading that names the question that it answers.
+One lead sentence may open a page or a section, ending on a colon where a diagram, a list or a table follows it.
+A README keeps its line on what the software does and its line on the input, as "A README" below orders them.
+
+- A flow between actors or steps in time takes a diagram:
+  - `sequenceDiagram` for actors over time, such as a client, a server and a second device
+  - `stateDiagram-v2` for the lifecycle of one thing
+  - `flowchart` for parts that feed each other and for a decision tree
+  - `erDiagram` for data and its relations
+- Facts that a reader compares side by side take a table: a column per option and a row per property, or a row per item and a column per property.
+  A table of situations and results belongs on a reference page.
+- Rules and facts that stand alone take a bullet list, one point per bullet.
+- Steps that the reader takes in order take a numbered list.
+- The bullets under a diagram carry what the diagram cannot show: a reason, a limit, a rule over every step.
+  A step that the diagram draws stays out of them.
+- A figure gets one line on what it shows: the lead sentence above a diagram, the caption below a screenshot or a GIF.
+  A notation that the diagram type leaves open gets one more line: "'For all …' in the diagram stands for a loop."
+- The rules of SKILL.md on content decide what a diagram draws, such as the start state, the repeated step and the stop of a process.
+- A Markdown page on a forge draws its diagrams in Mermaid, which GitHub and GitLab render in place.
+  Each diagram gets rendered once with the Mermaid version of the place where it is read, since another version may refuse its syntax or draw it apart.
+  Where no renderer of that version runs locally, the preview of the forge settles it.
+
+For example, an upload told as a run of sentences:
+
+```
+The uploader splits the file into chunks.
+The server stores each chunk and answers with its hash.
+The uploader compares the hash and sends a chunk again where the hash differs.
+```
+
+takes a diagram, with the limit in a bullet under it:
+
+````
+```mermaid
+sequenceDiagram
+    participant U as Uploader
+    participant S as Server
+    loop Each chunk of the file
+        U->>S: Chunk
+        S-->>U: Hash of the stored chunk
+        opt The hash differs
+            U->>S: Chunk again
+        end
+    end
+```
+
+- The uploader gives up on a chunk after a few tries.
+````
+
+A commit body and a PR or MR description keep their own shape: SKILL.md and the `pull-request` skill.
+
+## Steps and snippets
 
 - A setup step opens with the condition that calls for it, then the command, then the result that the reader sees: "Clone the repository, if not done yet:"
 - A default names where to change it.
   An alternative names what it costs: "Services started without the debugger skip every breakpoint."
 - A snippet opens with its destination as a comment in its own language: `// eslint.config.js`.
-- A diagram for a flow.
-  Mermaid `sequenceDiagram` or `flowchart` comes first, two lines of consequence after it.
-- A figure gets one line on what it shows and one on how to read its notation: "'For all …' in the diagram stands for a loop."
-- A table for comparable data: three or more data points per row, or two variants of one thing with one row per property.
-  A table of situations and results belongs on a reference page.
 
 ## Decisions, reports and requirements
 
 - On a docs page, a decision takes one line.
   The reasoning behind it, the options that lost and every consequence after the first go to the ADR or the commit body.
-- An ADR or a report names the options weighed, the one picked and the consequence that it brings: "Several approaches came up, among them an external DNS provider, IPv6 multicast and a local DNS server inside the ICC. The choice fell on the last. As a consequence, the network answers only inside the ICC."
+- An ADR or a report names the options weighed, the one picked and the consequences that it brings.
+  The options take a table, a column per option, with a last row naming the verdict on each: "picked", or "loses:" and the drawback that loses it.
+  The consequences take bullets under a heading of their own: "The network answers only inside the ICC."
 - A report opens on its focus and closes with the next goals.
   It names where the work left the plan and why: "Unlike planned, implementation has not started, since another interim presentation took place."
 - A quality goal pairs a stimulus with a measurable response: "An SPV node sends 100 requests to the network. No single full node handles more than 50% of them."
@@ -105,6 +155,10 @@ Notes that announce the software to readers who never saw it, such as those of a
 - Every code span on the page holds contract vocabulary, a config file that the reader edits, a term that the page defines or a command that the reader runs.
   A page whose title names the code is exempt.
 - Every decision on a docs page takes one line.
+- No page or section holds more than its one lead sentence outside a diagram, a list or a table.
+  `style-check.sh` reads three plain lines in a row, blank lines between them included, as a `prose-run`.
+- Each flow between actors or steps in time sits in a diagram, rendered once with the Mermaid version of the place where it is read.
+- No bullet under a diagram repeats a step that the diagram draws.
 - Every capability claim has been checked against the code.
 - A README names what the reader sees in one line, before the hero picture and before any input that the software reads.
 - Each capability of a README that shows on screen carries a picture or a marked place for one.

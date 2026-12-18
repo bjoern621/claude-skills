@@ -39,6 +39,7 @@ location        | read | *                  | Form (comments.md)                
 todo            | fix  | code               | What earns a comment (comments.md)         | case:\<(TODO|FIXME|XXX|HACK)\>
 two-sentences   | fix  | doc,commit         | Line breaks                                | special
 title-case      | read | doc                | Tells that no rule names (reference.md)    | special
+prose-run       | read | doc                | Diagrams, lists and tables (docs.md)       | special
 transition      | read | doc,commit,pr      | Tells that no rule names (reference.md)    | re:(^[ \t]*|[.!?] )(additionally|furthermore|moreover|in addition|importantly|interestingly|notably|ultimately|overall|that said|außerdem|darüber hinaus|zudem)\>
 self-answer     | read | *                  | Tells that no rule names (reference.md)    | re:\? (because|since|weil)\>
 chat-leftover   | fix  | *                  | Tells that no rule names (reference.md)    | words:certainly, here is the, here is a, here is your, here's the, here's a, here's your, i hope this helps, hope this helps, let me know, feel free to, happy to help, great question, oaicite, as an ai, i'd be happy, absolutely, of course
@@ -177,7 +178,7 @@ check() {
         load()
         abbrev = "^(e\\.g|i\\.e|etc|vs|cf|approx|z\\.b|d\\.h|bzw|ca|usw|ggf|u\\.a|dr|mr|mrs|nr|no|fig|inc|st)$"
         limit = kind == "ui" || kind == "store" ? 25 : 30
-        fence = 0; front = 0; html = 0; block = ""; text = ""; sample = 0; stop = 0
+        fence = 0; front = 0; html = 0; block = ""; text = ""; sample = 0; stop = 0; plain = 0
     }
 
     # Returns the comment text of a code line, every other column turned to a space.
@@ -339,6 +340,12 @@ check() {
             }
             return
         }
+        # Counts plain lines across blank lines. A heading, a list, a table, a fence or any indented or marked line ends the run.
+        if (id[r] == "prose-run") {
+            if (heading || table || view ~ /^[ \t]/ || view ~ /^([-*+]|[0-9]+[.)])[ \t]/ || view ~ /^(>|<|!\[|\[!\[)/) { plain = 0; return }
+            if (++plain == 3) hit(r, match(view, /[^ \t]/), 1)
+            return
+        }
         if (id[r] == "title-case") {
             if (!heading) return
             n = split(trim(prose), parts, /[ \t]+/)
@@ -373,11 +380,11 @@ check() {
             }
             if (kind == "doc" && FNR == 1 && line == "---") { front = 1; next }
             if (front) { if (line == "---") front = 0; next }
-            if (line ~ /^[ \t]*(```|~~~)/) { fence = !fence; next }
+            if (line ~ /^[ \t]*(```|~~~)/) { fence = !fence; plain = 0; next }
             if (fence) next
             if (html) { if (line ~ /-->/) html = 0; next }
-            if (line ~ /<!--/ && line !~ /-->/) { html = 1; next }
-            if (line ~ /^(    |\t)/ && line !~ /^[ \t]*([-*+]|[0-9]+[.)])[ \t]/) next
+            if (line ~ /<!--/ && line !~ /-->/) { html = 1; plain = 0; next }
+            if (line ~ /^(    |\t)/ && line !~ /^[ \t]*([-*+]|[0-9]+[.)])[ \t]/) { plain = 0; next }
             if ((kind == "ui" || kind == "store") && line ~ /^[ \t]*$/) next
             view = mask(line, "<!--.*-->", " ")
             heading = kind == "doc" && view ~ /^#{1,6} /
@@ -396,7 +403,7 @@ check() {
             prose = blank(RLENGTH) substr(prose, RLENGTH + 1)
         if (heading && match(prose, /^#+/)) prose = blank(RLENGTH) substr(prose, RLENGTH + 1)
         if (table) gsub(/[|]/, " ", prose)
-        if (prose ~ /^[ \t]*$/) next
+        if (prose ~ /^[ \t]*$/) { if (view !~ /^[ \t]*$/) plain = 0; next }
         lc = tolower(prose)
 
         for (r = 1; r <= count; r++) {

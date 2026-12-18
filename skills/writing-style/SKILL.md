@@ -178,7 +178,7 @@ An issue reports what works, what fails and what should happen.
 ## Line breaks
 
 Markdown and commit bodies take one sentence per source line, whatever its width.
-A wiki page, an issue, a PR or MR description and a review note show every line break: a paragraph goes in as one line.
+A wiki page, an issue, a PR or MR description and a review note show every line break: each paragraph and each bullet goes in as one line.
 
 ## Pattern check
 

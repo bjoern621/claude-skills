@@ -36,3 +36,20 @@ Why does it restart? Because the settings changed.
 Certainly, the job retries once.
 The job retries once!
 The cache holds a day and the job retries once and the queue drains slowly and the worker sleeps and wakes and sleeps again until the queue holds no message and every worker has stopped.
+
+## Prose runs
+
+- A bullet holds one point.
+  Its second line stays in the bullet.
+  Its third line stays in it as well.
+
+A lead line opens the section.
+
+```mermaid
+flowchart LR
+```
+
+One line follows the fence.
+A second line follows it.
+
+A third line follows the blank.

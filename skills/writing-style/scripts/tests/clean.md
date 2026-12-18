@@ -2,10 +2,19 @@
 
 The job scans the window and retries once.
 The cache holds a day as well.
+
+## Code and quotes
+
 The job retries so that the queue drains.
 Pages 1–5 hold the index.
+
+## Spans and samples
+
 Values such as `a, and b` and `x; y` stay in code.
 The sample reads "A tag sits on a message, and a thread carries its tags." in quotes.
+
+## Abbreviations and links
+
 Providers such as Gmail, e.g. Outlook, sync daily.
 A [link, with its label](https://example.com/a;b) stays.
 <!-- An HTML comment, and it holds — anything. -->
