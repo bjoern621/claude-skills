@@ -1,12 +1,12 @@
 # Use in a repository
 
 The job scans the window and retries once.
-The cache holds a day as well.
+The cache keeps a day as well.
 
 ## Code and quotes
 
 The job retries so that the queue drains.
-Pages 1–5 hold the index.
+Pages 1–5 list the index.
 
 - Chapter 2 - Styling Text names the second chapter.
 - The loop counts to n - 1.
@@ -14,17 +14,21 @@ Pages 1–5 hold the index.
 
 ## Spans and samples
 
-Values such as `a, and b` and `x; y` stay in code.
+Values such as `a, and b` and `x; y` pass in code.
 The sample reads "A tag sits on a message, and a thread carries its tags." in quotes.
 
 ## Abbreviations and links
 
 Providers such as Gmail, e.g. Outlook, sync daily.
-A [link, with its label](https://example.com/a;b) stays.
+A [link, with its label](https://example.com/a;b) passes.
 <!-- An HTML comment, and it holds — anything. -->
 
-- A bullet holds one point.
+- A bullet makes one point.
 - **A whole bold line.**
+- Hold Ctrl to select a range.
+- We stay on the old version until the fix gets merged upstream.
+- The job waits on hold.
+- Its data goes live at noon.
 - **A bold lead opens the bullet.** The rest explains it.
 1. **A numbered step opens bold.** The rest follows.
 

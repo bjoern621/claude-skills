@@ -38,6 +38,7 @@ emoji           | fix  | *                  | Plain words for a reader outside t
 well            | fix  | *                  | Plain words for a reader outside the field | re:\<well\>
 hedge           | read | *                  | Flat facts                                 | words:probably, presumably, perhaps, maybe, might, possibly, likely, seems, seem to, appears to, i think, i believe, (not checked), (unverified), wahrscheinlich, vermutlich, vielleicht, eventuell, möglicherweise
 restriction     | read | *                  | Cut a restriction that narrows nothing     | words:only, just, simply, merely, nur, lediglich, bloß
+figurative      | read | doc,commit,pr,code | Say what the thing does                    | re:\<(holds?|sits?|lands?|carry|carries|stays?|lives?|sitzt|landet|trägt|lebt)\>
 so-connective   | read | *                  | Let a fact stand alone                     | re:, so\>|(^[ \t]*|[.!?] )so\>|\<(thus|hence|therefore|which means|this means|that means|daher|deshalb|somit|folglich)\>
 participle      | read | *                  | Let a fact stand alone                     | re:, (improving|ensuring|making|allowing|enabling|providing|reducing|increasing|keeping|leading to|resulting in|giving|helping|preventing|avoiding|highlighting|reflecting|underscoring|contributing|fostering|creating)\>
 time-word       | read | doc,code,ui,store  | Describe what stands                       | words:now, newly, currently, recently, soon, previously, formerly, used to, for now, at the moment, going forward, jetzt, aktuell, derzeit, momentan, kürzlich, bald, inzwischen, mittlerweile, bisher
@@ -297,6 +298,17 @@ check() {
         nfound = 0
     }
 
+    # Answers whether a verb such as "holds" or "lives" takes a thing as its subject, where the mechanism verb would say what it does.
+    # A person, an imperative and a noun ("on hold", "the land") pass. "live" counts before a place alone: "the rule lives in X".
+    function figurative(verb, before, after) {
+        if (before ~ /(^[ \t]*(([-*+]|[0-9]+[.)])[ \t]+)?|[.!?:;][ \t]+)$/) return 0
+        if (before ~ /\<(i|we|you|they|he|she|who|people|person|users?|readers?|someone|anyone|everyone|nobody|teams?|developers?|members?|guests?|customers?|ich|du|er|wir|ihr|man|jemand)( [[:alpha:]]+)? $/) return 0
+        if (before ~ /\<(a|an|the|on|this|that|its|their|no|any|each|every|of|to|ein|eine|einen|der|die|das|den)\> $/ && verb !~ /^(stays|carries|sits|holds|lands|sitzt|landet|trägt|lebt)$/) return 0
+        if (verb ~ /^lives?$/) return before !~ /\<(go|goes|went|going|gone|is|are|be|been)\> $/ && after ~ /^ (in|inside|at|on|under|beside|next|with|alongside|there|here|outside|within|behind)\>/
+        if (verb == "lebt") return after ~ /^ (in|im|bei|unter|neben|hinter)\>/
+        return 1
+    }
+
     # Answers whether a match stands outside the case that its rule allows.
     function counts(r, start, len,   before, after, word) {
         before = substr(lc, 1, start - 1)
@@ -314,6 +326,7 @@ check() {
         # A minus before a number and a separator between two names ("Kapitel 2 - Styling", "True Shadow - UI Glow") stand in for no dash.
         if (id[r] == "spaced-hyphen") return before ~ /[^ \t]$/ && after ~ /^[^ \t0-9]/ && !(substr(prose, 1, start - 1) ~ /(^|[^[:alnum:]])([[:upper:]][[:alnum:]]*|[0-9]+)$/ && substr(prose, start + len) ~ /^[[:upper:]]/)
         if (id[r] == "copula") return !table
+        if (id[r] == "figurative") return figurative(substr(lc, start, len), before, after)
         if (id[r] == "scaffolding" && substr(lc, start, len) == "note that") return before ~ /(^|[.!?:])[ \t]*$/
         if (id[r] == "scaffolding" && substr(lc, start, len) == "let'\''s") return after !~ /^ encrypt\>/
         if (id[r] == "time-word") return !changelog && !(substr(lc, start, len) == "soon" && before ~ /(^|[^[:alnum:]])as $/)

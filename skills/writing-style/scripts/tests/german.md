@@ -10,6 +10,7 @@
 - Der Server stellt die Daten zur Verfügung.
 - Die Datenbank bildet das Herzstück der Anwendung.
 - Zusätzlich prüft der Job die Signatur.
+- Die Regel sitzt in der Konfiguration.
 
 ## Ohne Treffer
 
@@ -18,3 +19,4 @@
 - Der Server läuft mit Version 3.5 und dem Patch 3.5.1 seit 14.30 Uhr.
 - Der Cache hält `3.5` Sekunden und 1.000 Einträge.
 - Der Job ergibt Sinn, weil der Server ihn braucht.
+- Er sitzt im Büro, und man lebt in Hamburg.
