@@ -1,0 +1,26 @@
+{
+ "arm": "minus:prune-content",
+ "task": "readme-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: B\n2: B\n3: same",
+ "cost": 0.048292
+}

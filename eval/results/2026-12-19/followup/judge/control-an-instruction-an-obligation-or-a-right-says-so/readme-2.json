@@ -1,0 +1,20 @@
+{
+ "arm": "control:an-instruction-an-obligation-or-a-right-says-so",
+ "task": "readme-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: A\n2: A",
+ "cost": 0.032959999999999996
+}

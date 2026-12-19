@@ -1,0 +1,26 @@
+{
+ "arm": "control:claim-first-reason-after",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: A\n2: B\n3: A",
+ "cost": 0.06739200000000001
+}

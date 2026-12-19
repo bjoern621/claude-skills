@@ -1,0 +1,20 @@
+{
+ "arm": "control:line-breaks",
+ "task": "commit-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: same\n2: same",
+ "cost": 0.02258
+}

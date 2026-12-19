@@ -1,0 +1,9 @@
+Upload files
+Drop files here. Each file must be 25 MB or smaller.
+Choose files
+Upload
+Cancel
+{fileName} ({fileSize}) is larger than 25 MB and cannot be uploaded. Compress or split the file, then add it again.
+The upload stopped because the network connection dropped. Check your connection, then try again.
+Try again
+{count, plural, one {# file} other {# files}} added to {projectName}

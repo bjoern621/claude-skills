@@ -1,0 +1,20 @@
+{
+ "arm": "control:pattern-check",
+ "task": "commit-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: B\n2: A",
+ "cost": 0.026296
+}

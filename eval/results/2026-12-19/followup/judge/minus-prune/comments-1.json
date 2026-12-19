@@ -1,0 +1,38 @@
+{
+ "arm": "minus:prune",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 4,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 5,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: A\n2: A\n3: A\n4: B\n5: B",
+ "cost": 0.112412
+}

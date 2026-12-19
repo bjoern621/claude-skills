@@ -1,0 +1,20 @@
+{
+ "arm": "control:behaviour",
+ "task": "readme-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: B\n2: same",
+ "cost": 0.03256
+}

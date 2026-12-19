@@ -1,0 +1,3251 @@
+[
+ {
+  "arm": "full",
+  "task": "chat-de-1",
+  "kind": "chat-de",
+  "rep": 1,
+  "fix": 0,
+  "read": 6,
+  "byId": {
+   "restriction": 3,
+   "paired-negation": 1,
+   "so-connective": 1,
+   "copula": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 3,
+   "State the fact and stop": 1,
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 1
+  },
+  "words": 402,
+  "articles": 56,
+  "lines": 18,
+  "sentences": 37,
+  "meanLen": 10.864864864864865,
+  "cv": 0.5109624707051849,
+  "cost": 0.0449576
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-1",
+  "kind": "chat-de",
+  "rep": 2,
+  "fix": 1,
+  "read": 8,
+  "byId": {
+   "paired-negation": 1,
+   "so-connective": 3,
+   "restriction": 3,
+   "copula": 1,
+   "bold": 1
+  },
+  "byRule": {
+   "State the fact and stop": 1,
+   "Let a fact stand alone": 3,
+   "Cut a restriction that narrows nothing": 3,
+   "Say what the thing does": 1,
+   "Plain words for a reader outside the field": 1
+  },
+  "words": 418,
+  "articles": 59,
+  "lines": 21,
+  "sentences": 42,
+  "meanLen": 9.952380952380953,
+  "cv": 0.625551198074557,
+  "cost": 0.047617599999999996
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-1",
+  "kind": "chat-de",
+  "rep": 3,
+  "fix": 3,
+  "read": 5,
+  "byId": {
+   "restriction": 4,
+   "copula": 1,
+   "bold": 3
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 4,
+   "Say what the thing does": 1,
+   "Plain words for a reader outside the field": 3
+  },
+  "words": 424,
+  "articles": 55,
+  "lines": 17,
+  "sentences": 36,
+  "meanLen": 11.777777777777779,
+  "cv": 0.46767149275265796,
+  "cost": 0.0453176
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 1,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "so-connective": 1,
+   "copula": 1,
+   "hedge": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 1,
+   "Flat facts": 1
+  },
+  "words": 289,
+  "articles": 34,
+  "lines": 18,
+  "sentences": 31,
+  "meanLen": 9.32258064516129,
+  "cv": 0.739853561743511,
+  "cost": 0.0345496
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 2,
+  "fix": 3,
+  "read": 2,
+  "byId": {
+   "so-connective": 1,
+   "bold": 3,
+   "paired-negation": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "Plain words for a reader outside the field": 3,
+   "State the fact and stop": 1
+  },
+  "words": 313,
+  "articles": 36,
+  "lines": 16,
+  "sentences": 29,
+  "meanLen": 10.793103448275861,
+  "cv": 0.6981835855135277,
+  "cost": 0.0325896
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 3,
+  "fix": 3,
+  "read": 6,
+  "byId": {
+   "bold": 3,
+   "so-connective": 1,
+   "long-sentence": 1,
+   "copula": 3,
+   "restriction": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 3,
+   "Let a fact stand alone": 1,
+   "Short": 1,
+   "Say what the thing does": 3,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 270,
+  "articles": 29,
+  "lines": 19,
+  "sentences": 33,
+  "meanLen": 8.181818181818182,
+  "cv": 0.8014390349546067,
+  "cost": 0.0249306
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 4,
+  "fix": 4,
+  "read": 6,
+  "byId": {
+   "bold": 4,
+   "so-connective": 2,
+   "copula": 2,
+   "restriction": 2
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 4,
+   "Let a fact stand alone": 2,
+   "Say what the thing does": 2,
+   "Cut a restriction that narrows nothing": 2
+  },
+  "words": 324,
+  "articles": 38,
+  "lines": 19,
+  "sentences": 35,
+  "meanLen": 9.257142857142858,
+  "cv": 0.6472951471070779,
+  "cost": 0.0371868
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 5,
+  "fix": 5,
+  "read": 3,
+  "byId": {
+   "bold": 5,
+   "so-connective": 1,
+   "copula": 1,
+   "restriction": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 5,
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 1,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 230,
+  "articles": 30,
+  "lines": 16,
+  "sentences": 22,
+  "meanLen": 10.454545454545455,
+  "cv": 0.580202689308253,
+  "cost": 0.033286800000000005
+ },
+ {
+  "arm": "full",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 6,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "so-connective": 1,
+   "restriction": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 296,
+  "articles": 33,
+  "lines": 22,
+  "sentences": 32,
+  "meanLen": 9.25,
+  "cv": 0.6061530132974542,
+  "cost": 0.036426799999999995
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-1",
+  "kind": "chat-en",
+  "rep": 1,
+  "fix": 0,
+  "read": 13,
+  "byId": {
+   "hedge": 1,
+   "comma-and": 3,
+   "long-sentence": 1,
+   "figurative": 2,
+   "restriction": 2,
+   "so-connective": 4
+  },
+  "byRule": {
+   "Flat facts": 1,
+   "One independent clause per sentence": 3,
+   "Short": 1,
+   "Say what the thing does": 2,
+   "Cut a restriction that narrows nothing": 2,
+   "Let a fact stand alone": 4
+  },
+  "words": 378,
+  "articles": 27,
+  "lines": 16,
+  "sentences": 28,
+  "meanLen": 13.5,
+  "cv": 0.6071298888541358,
+  "cost": 0.048448
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-1",
+  "kind": "chat-en",
+  "rep": 2,
+  "fix": 3,
+  "read": 13,
+  "byId": {
+   "bold": 3,
+   "figurative": 3,
+   "copula": 1,
+   "paired-negation": 1,
+   "comma-and": 2,
+   "long-sentence": 1,
+   "so-connective": 4,
+   "restriction": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 3,
+   "Say what the thing does": 4,
+   "State the fact and stop": 1,
+   "One independent clause per sentence": 2,
+   "Short": 1,
+   "Let a fact stand alone": 4,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 367,
+  "articles": 36,
+  "lines": 12,
+  "sentences": 22,
+  "meanLen": 16.681818181818183,
+  "cv": 0.4240275813024108,
+  "cost": 0.032014
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-1",
+  "kind": "chat-en",
+  "rep": 3,
+  "fix": 0,
+  "read": 15,
+  "byId": {
+   "long-sentence": 1,
+   "hedge": 1,
+   "figurative": 5,
+   "comma-and": 5,
+   "so-connective": 3
+  },
+  "byRule": {
+   "Short": 1,
+   "Flat facts": 1,
+   "Say what the thing does": 5,
+   "One independent clause per sentence": 5,
+   "Let a fact stand alone": 3
+  },
+  "words": 336,
+  "articles": 22,
+  "lines": 15,
+  "sentences": 24,
+  "meanLen": 14,
+  "cv": 0.5893758949755507,
+  "cost": 0.032714
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 1,
+  "fix": 7,
+  "read": 10,
+  "byId": {
+   "so-connective": 4,
+   "comma-and": 3,
+   "figurative": 3,
+   "bold": 7
+  },
+  "byRule": {
+   "Let a fact stand alone": 4,
+   "One independent clause per sentence": 3,
+   "Say what the thing does": 3,
+   "Plain words for a reader outside the field": 7
+  },
+  "words": 464,
+  "articles": 61,
+  "lines": 16,
+  "sentences": 35,
+  "meanLen": 13.257142857142858,
+  "cv": 0.4768437681163913,
+  "cost": 0.0367136
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 2,
+  "fix": 7,
+  "read": 7,
+  "byId": {
+   "comma-and": 4,
+   "bold": 7,
+   "so-connective": 2,
+   "figurative": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 4,
+   "Plain words for a reader outside the field": 7,
+   "Let a fact stand alone": 2,
+   "Say what the thing does": 1
+  },
+  "words": 380,
+  "articles": 43,
+  "lines": 18,
+  "sentences": 35,
+  "meanLen": 10.857142857142858,
+  "cv": 0.5626904109854355,
+  "cost": 0.0260152
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 3,
+  "fix": 5,
+  "read": 13,
+  "byId": {
+   "comma-and": 6,
+   "so-connective": 2,
+   "figurative": 2,
+   "restriction": 2,
+   "bold": 5,
+   "copula": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 6,
+   "Let a fact stand alone": 2,
+   "Say what the thing does": 3,
+   "Cut a restriction that narrows nothing": 2,
+   "Plain words for a reader outside the field": 5
+  },
+  "words": 427,
+  "articles": 53,
+  "lines": 24,
+  "sentences": 43,
+  "meanLen": 9.930232558139535,
+  "cv": 0.6359338055440656,
+  "cost": 0.0305952
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 4,
+  "fix": 7,
+  "read": 12,
+  "byId": {
+   "figurative": 3,
+   "bold": 7,
+   "copula": 1,
+   "so-connective": 1,
+   "paired-negation": 1,
+   "comma-and": 5,
+   "restriction": 1
+  },
+  "byRule": {
+   "Say what the thing does": 4,
+   "Plain words for a reader outside the field": 7,
+   "Let a fact stand alone": 1,
+   "State the fact and stop": 1,
+   "One independent clause per sentence": 5,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 412,
+  "articles": 48,
+  "lines": 17,
+  "sentences": 37,
+  "meanLen": 11.135135135135135,
+  "cv": 0.5801935574007971,
+  "cost": 0.03139140000000001
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 5,
+  "fix": 8,
+  "read": 9,
+  "byId": {
+   "comma-and": 6,
+   "so-connective": 2,
+   "inflated": 1,
+   "bold": 7,
+   "restriction": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 6,
+   "Let a fact stand alone": 2,
+   "Plain words for a reader outside the field": 8,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 446,
+  "articles": 50,
+  "lines": 16,
+  "sentences": 33,
+  "meanLen": 13.515151515151516,
+  "cv": 0.5190958252372299,
+  "cost": 0.03223140000000001
+ },
+ {
+  "arm": "full",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 6,
+  "fix": 3,
+  "read": 7,
+  "byId": {
+   "comma-and": 5,
+   "copula": 1,
+   "bold": 3,
+   "so-connective": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 5,
+   "Say what the thing does": 1,
+   "Plain words for a reader outside the field": 3,
+   "Let a fact stand alone": 1
+  },
+  "words": 510,
+  "articles": 60,
+  "lines": 25,
+  "sentences": 45,
+  "meanLen": 11.333333333333334,
+  "cv": 0.6225297202504919,
+  "cost": 0.0357314
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 0,
+  "read": 6,
+  "byId": {
+   "figurative": 4,
+   "time-word": 2
+  },
+  "byRule": {
+   "Say what the thing does": 4,
+   "Describe what stands": 2
+  },
+  "words": 154,
+  "articles": 15,
+  "lines": 14,
+  "sentences": 20,
+  "meanLen": 7.7,
+  "cv": 0.30207021687306507,
+  "cost": 0.134168
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 4,
+  "byId": {
+   "figurative": 3,
+   "time-word": 1
+  },
+  "byRule": {
+   "Say what the thing does": 3,
+   "Describe what stands": 1
+  },
+  "words": 195,
+  "articles": 21,
+  "lines": 19,
+  "sentences": 25,
+  "meanLen": 7.8,
+  "cv": 0.5153782369805584,
+  "cost": 0.04399800000000001
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 0,
+  "read": 4,
+  "byId": {
+   "time-word": 2,
+   "figurative": 1,
+   "so-connective": 1
+  },
+  "byRule": {
+   "Describe what stands": 2,
+   "Say what the thing does": 1,
+   "Let a fact stand alone": 1
+  },
+  "words": 182,
+  "articles": 19,
+  "lines": 19,
+  "sentences": 21,
+  "meanLen": 8.666666666666666,
+  "cv": 0.41880964835515405,
+  "cost": 0.029678
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 4,
+  "fix": 4,
+  "read": 8,
+  "byId": {
+   "figurative": 5,
+   "restriction": 1,
+   "semicolon": 1,
+   "spaced-hyphen": 4,
+   "time-word": 1
+  },
+  "byRule": {
+   "Say what the thing does": 5,
+   "Cut a restriction that narrows nothing": 1,
+   "One independent clause per sentence": 1,
+   "Punctuation": 4,
+   "Describe what stands": 1
+  },
+  "words": 221,
+  "articles": 23,
+  "lines": 18,
+  "sentences": 25,
+  "meanLen": 8.84,
+  "cv": 0.4418199275559872,
+  "cost": 0.039597999999999994
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 5,
+  "fix": 4,
+  "read": 3,
+  "byId": {
+   "spaced-hyphen": 4,
+   "figurative": 2,
+   "time-word": 1
+  },
+  "byRule": {
+   "Punctuation": 4,
+   "Say what the thing does": 2,
+   "Describe what stands": 1
+  },
+  "words": 196,
+  "articles": 22,
+  "lines": 17,
+  "sentences": 24,
+  "meanLen": 8.166666666666666,
+  "cv": 0.4816499478043244,
+  "cost": 0.039658
+ },
+ {
+  "arm": "full",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 6,
+  "fix": 0,
+  "read": 5,
+  "byId": {
+   "time-word": 3,
+   "figurative": 2
+  },
+  "byRule": {
+   "Describe what stands": 3,
+   "Say what the thing does": 2
+  },
+  "words": 169,
+  "articles": 20,
+  "lines": 15,
+  "sentences": 21,
+  "meanLen": 8.047619047619047,
+  "cv": 0.48426810569491413,
+  "cost": 0.0434742
+ },
+ {
+  "arm": "full",
+  "task": "comments-2",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 109,
+  "articles": 9,
+  "lines": 12,
+  "sentences": 14,
+  "meanLen": 7.785714285714286,
+  "cv": 0.44274967016563865,
+  "cost": 0.0381944
+ },
+ {
+  "arm": "full",
+  "task": "comments-2",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 124,
+  "articles": 15,
+  "lines": 13,
+  "sentences": 16,
+  "meanLen": 7.75,
+  "cv": 0.4573369960889621,
+  "cost": 0.0436144
+ },
+ {
+  "arm": "full",
+  "task": "comments-2",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 122,
+  "articles": 14,
+  "lines": 13,
+  "sentences": 14,
+  "meanLen": 8.714285714285714,
+  "cv": 0.4008858773979504,
+  "cost": 0.035634400000000004
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 118,
+  "articles": 18,
+  "lines": 11,
+  "sentences": 11,
+  "meanLen": 10.727272727272727,
+  "cv": 0.3557303705392434,
+  "cost": 0.092776
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 138,
+  "articles": 21,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 11.5,
+  "cv": 0.36635433796418954,
+  "cost": 0.026865200000000002
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 111,
+  "articles": 16,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 12.333333333333334,
+  "cv": 0.3705759243460024,
+  "cost": 0.0170252
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 4,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1,
+   "comma-and": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1,
+   "One independent clause per sentence": 1
+  },
+  "words": 95,
+  "articles": 14,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 15.833333333333334,
+  "cv": 0.3486420034037725,
+  "cost": 0.0201052
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 5,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 114,
+  "articles": 16,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 12.666666666666666,
+  "cv": 0.40083016346652156,
+  "cost": 0.0201052
+ },
+ {
+  "arm": "full",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 6,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 86,
+  "articles": 13,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 14.333333333333334,
+  "cv": 0.39397847316505613,
+  "cost": 0.0257414
+ },
+ {
+  "arm": "full",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 99,
+  "articles": 11,
+  "lines": 8,
+  "sentences": 8,
+  "meanLen": 12.375,
+  "cv": 0.4534217310598675,
+  "cost": 0.0289214
+ },
+ {
+  "arm": "full",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 106,
+  "articles": 11,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 11.777777777777779,
+  "cv": 0.4914723123634379,
+  "cost": 0.0350214
+ },
+ {
+  "arm": "full",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 91,
+  "articles": 9,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 13,
+  "cv": 0.5200949259867794,
+  "cost": 0.026720200000000003
+ },
+ {
+  "arm": "full",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 4,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "self-reference": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Tells that no rule names (reference.md)": 1,
+   "Say what the thing does": 1
+  },
+  "words": 104,
+  "articles": 11,
+  "lines": 8,
+  "sentences": 8,
+  "meanLen": 13,
+  "cv": 0.4452244962611625,
+  "cost": 0.0242164
+ },
+ {
+  "arm": "full",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 5,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 101,
+  "articles": 10,
+  "lines": 8,
+  "sentences": 8,
+  "meanLen": 12.625,
+  "cv": 0.48977386954580737,
+  "cost": 0.022456399999999998
+ },
+ {
+  "arm": "full",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 88,
+  "articles": 12,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 12.571428571428571,
+  "cv": 0.2546063238910009,
+  "cost": 0.0377574
+ },
+ {
+  "arm": "full",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 76,
+  "articles": 13,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 12.666666666666666,
+  "cv": 0.221740783504641,
+  "cost": 0.033357399999999995
+ },
+ {
+  "arm": "full",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 81,
+  "articles": 11,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 13.5,
+  "cv": 0.3672709822381115,
+  "cost": 0.0318974
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 182,
+  "articles": 16,
+  "lines": 24,
+  "sentences": 24,
+  "meanLen": 7.583333333333333,
+  "cv": 0.5957422491617494,
+  "cost": 0.134448
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 177,
+  "articles": 17,
+  "lines": 26,
+  "sentences": 26,
+  "meanLen": 6.8076923076923075,
+  "cv": 0.5918197078230132,
+  "cost": 0.032407000000000005
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "figurative": 3
+  },
+  "byRule": {
+   "Say what the thing does": 3
+  },
+  "words": 187,
+  "articles": 18,
+  "lines": 28,
+  "sentences": 28,
+  "meanLen": 6.678571428571429,
+  "cv": 0.6943433793279787,
+  "cost": 0.036827
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 4,
+  "fix": 1,
+  "read": 2,
+  "byId": {
+   "two-sentences": 1,
+   "figurative": 2
+  },
+  "byRule": {
+   "Line breaks": 1,
+   "Say what the thing does": 2
+  },
+  "words": 167,
+  "articles": 14,
+  "lines": 24,
+  "sentences": 25,
+  "meanLen": 6.68,
+  "cv": 0.5564675523587517,
+  "cost": 0.035427
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 5,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 181,
+  "articles": 19,
+  "lines": 25,
+  "sentences": 25,
+  "meanLen": 7.24,
+  "cv": 0.6068300648727504,
+  "cost": 0.033027
+ },
+ {
+  "arm": "full",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 6,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 176,
+  "articles": 16,
+  "lines": 24,
+  "sentences": 24,
+  "meanLen": 7.333333333333333,
+  "cv": 0.6294264738239195,
+  "cost": 0.052463199999999995
+ },
+ {
+  "arm": "full",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 113,
+  "articles": 9,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 9.416666666666666,
+  "cv": 0.4777941588209943,
+  "cost": 0.025949399999999997
+ },
+ {
+  "arm": "full",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 135,
+  "articles": 18,
+  "lines": 13,
+  "sentences": 13,
+  "meanLen": 10.384615384615385,
+  "cv": 0.39530856486300253,
+  "cost": 0.0320886
+ },
+ {
+  "arm": "full",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 115,
+  "articles": 14,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 9.583333333333334,
+  "cv": 0.47905073115962843,
+  "cost": 0.024308600000000003
+ },
+ {
+  "arm": "full",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 4,
+  "fix": 2,
+  "read": 1,
+  "byId": {
+   "figurative": 1,
+   "two-sentences": 2
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Line breaks": 2
+  },
+  "words": 112,
+  "articles": 9,
+  "lines": 11,
+  "sentences": 13,
+  "meanLen": 8.615384615384615,
+  "cv": 0.4998405357956573,
+  "cost": 0.0303448
+ },
+ {
+  "arm": "full",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 5,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 119,
+  "articles": 15,
+  "lines": 13,
+  "sentences": 13,
+  "meanLen": 9.153846153846153,
+  "cv": 0.403886213132703,
+  "cost": 0.0322648
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 1,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 125,
+  "articles": 22,
+  "lines": 13,
+  "sentences": 13,
+  "meanLen": 9.615384615384615,
+  "cv": 0.6300222218303098,
+  "cost": 0.0484374
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 128,
+  "articles": 19,
+  "lines": 13,
+  "sentences": 13,
+  "meanLen": 9.846153846153847,
+  "cv": 0.6371858907532401,
+  "cost": 0.0554508
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "so-connective": 1,
+   "restriction": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 108,
+  "articles": 16,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 9,
+  "cv": 0.5896919751144688,
+  "cost": 0.0368508
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-2",
+  "kind": "readme-de",
+  "rep": 1,
+  "fix": 1,
+  "read": 0,
+  "byId": {
+   "en-dash": 1
+  },
+  "byRule": {
+   "Punctuation": 1
+  },
+  "words": 129,
+  "articles": 14,
+  "lines": 16,
+  "sentences": 16,
+  "meanLen": 8.0625,
+  "cv": 0.4813073356984616,
+  "cost": 0.0507534
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-2",
+  "kind": "readme-de",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 127,
+  "articles": 10,
+  "lines": 16,
+  "sentences": 16,
+  "meanLen": 7.9375,
+  "cv": 0.5933790560825418,
+  "cost": 0.0396802
+ },
+ {
+  "arm": "full",
+  "task": "readme-de-2",
+  "kind": "readme-de",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 106,
+  "articles": 12,
+  "lines": 11,
+  "sentences": 11,
+  "meanLen": 9.636363636363637,
+  "cv": 0.38897222883185484,
+  "cost": 0.0355602
+ },
+ {
+  "arm": "full",
+  "task": "ui-1",
+  "kind": "ui",
+  "rep": 1,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 60,
+  "articles": 3,
+  "lines": 9,
+  "sentences": 12,
+  "meanLen": 5,
+  "cv": 0.6582805886043833,
+  "cost": 0.1234
+ },
+ {
+  "arm": "full",
+  "task": "ui-1",
+  "kind": "ui",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 70,
+  "articles": 4,
+  "lines": 9,
+  "sentences": 13,
+  "meanLen": 5.384615384615385,
+  "cv": 0.665781725584631,
+  "cost": 0.0214528
+ },
+ {
+  "arm": "full",
+  "task": "ui-1",
+  "kind": "ui",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 62,
+  "articles": 3,
+  "lines": 9,
+  "sentences": 12,
+  "meanLen": 5.166666666666667,
+  "cv": 0.683536132271519,
+  "cost": 0.026012800000000003
+ },
+ {
+  "arm": "full",
+  "task": "ui-2",
+  "kind": "ui",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "time-word": 1
+  },
+  "byRule": {
+   "Describe what stands": 1
+  },
+  "words": 65,
+  "articles": 4,
+  "lines": 10,
+  "sentences": 13,
+  "meanLen": 5,
+  "cv": 0.6516251872168421,
+  "cost": 0.0256164
+ },
+ {
+  "arm": "full",
+  "task": "ui-2",
+  "kind": "ui",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "time-word": 1
+  },
+  "byRule": {
+   "Describe what stands": 1
+  },
+  "words": 64,
+  "articles": 3,
+  "lines": 10,
+  "sentences": 13,
+  "meanLen": 4.923076923076923,
+  "cv": 0.6396715465768349,
+  "cost": 0.025556399999999996
+ },
+ {
+  "arm": "full",
+  "task": "ui-2",
+  "kind": "ui",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "time-word": 1,
+   "restriction": 1
+  },
+  "byRule": {
+   "Describe what stands": 1,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 62,
+  "articles": 3,
+  "lines": 10,
+  "sentences": 13,
+  "meanLen": 4.769230769230769,
+  "cv": 0.6217527505611736,
+  "cost": 0.015448799999999999
+ },
+ {
+  "arm": "minus:language",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 89,
+  "articles": 15,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 12.714285714285714,
+  "cv": 0.2512435929775045,
+  "cost": 0.036131
+ },
+ {
+  "arm": "minus:language",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 84,
+  "articles": 14,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 12,
+  "cv": 0.19416079083690585,
+  "cost": 0.035611000000000004
+ },
+ {
+  "arm": "minus:language",
+  "task": "commit-de-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 87,
+  "articles": 15,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 12.428571428571429,
+  "cv": 0.2610992342896677,
+  "cost": 0.035511
+ },
+ {
+  "arm": "minus:language",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 1,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 117,
+  "articles": 20,
+  "lines": 14,
+  "sentences": 14,
+  "meanLen": 8.357142857142858,
+  "cv": 0.6609993607174464,
+  "cost": 0.044999000000000004
+ },
+ {
+  "arm": "minus:language",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 117,
+  "articles": 20,
+  "lines": 13,
+  "sentences": 13,
+  "meanLen": 9,
+  "cv": 0.6300484613327219,
+  "cost": 0.0403446
+ },
+ {
+  "arm": "minus:language",
+  "task": "readme-de-1",
+  "kind": "readme-de",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 99,
+  "articles": 15,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 8.25,
+  "cv": 0.5286409740658393,
+  "cost": 0.0396246
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "self-reference": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Tells that no rule names (reference.md)": 1,
+   "Say what the thing does": 1
+  },
+  "words": 99,
+  "articles": 9,
+  "lines": 8,
+  "sentences": 8,
+  "meanLen": 12.375,
+  "cv": 0.47107975015600073,
+  "cost": 0.0300108
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 80,
+  "articles": 5,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 13.333333333333334,
+  "cv": 0.35881750236018306,
+  "cost": 0.029550800000000002
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 1,
+   "self-reference": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Tells that no rule names (reference.md)": 1
+  },
+  "words": 106,
+  "articles": 11,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 11.777777777777779,
+  "cv": 0.5168916049736877,
+  "cost": 0.0283708
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 4,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 1,
+   "self-reference": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Tells that no rule names (reference.md)": 1
+  },
+  "words": 103,
+  "articles": 11,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 14.714285714285714,
+  "cv": 0.36092486010565256,
+  "cost": 0.028910800000000004
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "commit-2",
+  "kind": "commit",
+  "rep": 5,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "figurative": 1,
+   "restriction": 1,
+   "self-reference": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Cut a restriction that narrows nothing": 1,
+   "Tells that no rule names (reference.md)": 1
+  },
+  "words": 101,
+  "articles": 8,
+  "lines": 10,
+  "sentences": 10,
+  "meanLen": 10.1,
+  "cv": 0.40448907358050495,
+  "cost": 0.020701800000000003
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 122,
+  "articles": 13,
+  "lines": 13,
+  "sentences": 14,
+  "meanLen": 8.714285714285714,
+  "cv": 0.45784393586127686,
+  "cost": 0.0352788
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 2,
+  "read": 1,
+  "byId": {
+   "figurative": 1,
+   "two-sentences": 2
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Line breaks": 2
+  },
+  "words": 117,
+  "articles": 10,
+  "lines": 12,
+  "sentences": 14,
+  "meanLen": 8.357142857142858,
+  "cv": 0.4399011703404366,
+  "cost": 0.0325988
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 2,
+  "read": 1,
+  "byId": {
+   "figurative": 1,
+   "two-sentences": 2
+  },
+  "byRule": {
+   "Say what the thing does": 1,
+   "Line breaks": 2
+  },
+  "words": 114,
+  "articles": 10,
+  "lines": 11,
+  "sentences": 14,
+  "meanLen": 8.142857142857142,
+  "cv": 0.47075115315785043,
+  "cost": 0.026370200000000003
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 4,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 122,
+  "articles": 9,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 10.166666666666666,
+  "cv": 0.386899138400195,
+  "cost": 0.0237102
+ },
+ {
+  "arm": "minus:plain-words-for-a-reader-outside-the-field",
+  "task": "readme-2",
+  "kind": "readme",
+  "rep": 5,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 110,
+  "articles": 11,
+  "lines": 11,
+  "sentences": 12,
+  "meanLen": 9.166666666666666,
+  "cv": 0.46674536919976134,
+  "cost": 0.0230302
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 1,
+  "fix": 6,
+  "read": 1,
+  "byId": {
+   "bold": 6,
+   "semicolon": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 6,
+   "One independent clause per sentence": 1
+  },
+  "words": 289,
+  "articles": 34,
+  "lines": 20,
+  "sentences": 31,
+  "meanLen": 9.32258064516129,
+  "cv": 0.8243286517408369,
+  "cost": 0.041716
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 2,
+  "fix": 1,
+  "read": 1,
+  "byId": {
+   "bold": 1,
+   "restriction": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 1,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 212,
+  "articles": 29,
+  "lines": 17,
+  "sentences": 26,
+  "meanLen": 8.153846153846153,
+  "cv": 0.7316644440374053,
+  "cost": 0.037036
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 3,
+  "fix": 4,
+  "read": 3,
+  "byId": {
+   "bold": 4,
+   "so-connective": 1,
+   "copula": 2
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 4,
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 2
+  },
+  "words": 205,
+  "articles": 28,
+  "lines": 17,
+  "sentences": 24,
+  "meanLen": 8.541666666666666,
+  "cv": 0.8257457466269965,
+  "cost": 0.038096000000000005
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 4,
+  "fix": 2,
+  "read": 3,
+  "byId": {
+   "bold": 2,
+   "so-connective": 1,
+   "copula": 1,
+   "semicolon": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 2,
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 1,
+   "One independent clause per sentence": 1
+  },
+  "words": 253,
+  "articles": 24,
+  "lines": 21,
+  "sentences": 32,
+  "meanLen": 7.90625,
+  "cv": 0.8900831225958077,
+  "cost": 0.041416
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-de-2",
+  "kind": "chat-de",
+  "rep": 5,
+  "fix": 6,
+  "read": 2,
+  "byId": {
+   "bold": 6,
+   "so-connective": 1,
+   "copula": 1
+  },
+  "byRule": {
+   "Plain words for a reader outside the field": 6,
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 1
+  },
+  "words": 240,
+  "articles": 30,
+  "lines": 17,
+  "sentences": 29,
+  "meanLen": 8.275862068965518,
+  "cv": 0.6797671169844369,
+  "cost": 0.038956
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 1,
+  "fix": 6,
+  "read": 9,
+  "byId": {
+   "so-connective": 4,
+   "copula": 1,
+   "bold": 6,
+   "comma-and": 3,
+   "restriction": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 4,
+   "Say what the thing does": 1,
+   "Plain words for a reader outside the field": 6,
+   "One independent clause per sentence": 3,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 391,
+  "articles": 52,
+  "lines": 22,
+  "sentences": 33,
+  "meanLen": 11.848484848484848,
+  "cv": 0.6528004612838988,
+  "cost": 0.031203
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 2,
+  "fix": 9,
+  "read": 17,
+  "byId": {
+   "long-sentence": 2,
+   "so-connective": 6,
+   "comma-and": 4,
+   "bold": 8,
+   "figurative": 2,
+   "copula": 2,
+   "well": 1,
+   "paired-negation": 1
+  },
+  "byRule": {
+   "Short": 2,
+   "Let a fact stand alone": 6,
+   "One independent clause per sentence": 4,
+   "Plain words for a reader outside the field": 9,
+   "Say what the thing does": 4,
+   "State the fact and stop": 1
+  },
+  "words": 451,
+  "articles": 54,
+  "lines": 18,
+  "sentences": 33,
+  "meanLen": 13.666666666666666,
+  "cv": 0.6526384468419344,
+  "cost": 0.026076800000000004
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 3,
+  "fix": 9,
+  "read": 12,
+  "byId": {
+   "comma-and": 5,
+   "so-connective": 2,
+   "inflated": 1,
+   "bold": 8,
+   "restriction": 2,
+   "paired-negation": 2,
+   "long-sentence": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 5,
+   "Let a fact stand alone": 2,
+   "Plain words for a reader outside the field": 9,
+   "Cut a restriction that narrows nothing": 2,
+   "State the fact and stop": 2,
+   "Short": 1
+  },
+  "words": 462,
+  "articles": 47,
+  "lines": 26,
+  "sentences": 37,
+  "meanLen": 12.486486486486486,
+  "cv": 0.6537154888259519,
+  "cost": 0.0306768
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 4,
+  "fix": 7,
+  "read": 9,
+  "byId": {
+   "so-connective": 4,
+   "paired-negation": 1,
+   "bold": 5,
+   "figurative": 2,
+   "comma-and": 2,
+   "well": 2
+  },
+  "byRule": {
+   "Let a fact stand alone": 4,
+   "State the fact and stop": 1,
+   "Plain words for a reader outside the field": 7,
+   "Say what the thing does": 2,
+   "One independent clause per sentence": 2
+  },
+  "words": 399,
+  "articles": 38,
+  "lines": 15,
+  "sentences": 33,
+  "meanLen": 12.090909090909092,
+  "cv": 0.4832740519988306,
+  "cost": 0.024416800000000002
+ },
+ {
+  "arm": "minus:prune",
+  "task": "chat-en-2",
+  "kind": "chat-en",
+  "rep": 5,
+  "fix": 3,
+  "read": 17,
+  "byId": {
+   "comma-and": 8,
+   "copula": 2,
+   "inflated": 1,
+   "so-connective": 4,
+   "there-is-no": 1,
+   "bold": 2,
+   "figurative": 1,
+   "long-sentence": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 8,
+   "Say what the thing does": 3,
+   "Plain words for a reader outside the field": 3,
+   "Let a fact stand alone": 4,
+   "Describe what stands": 1,
+   "Short": 1
+  },
+  "words": 489,
+  "articles": 56,
+  "lines": 23,
+  "sentences": 36,
+  "meanLen": 13.583333333333334,
+  "cv": 0.6108840062343912,
+  "cost": 0.031856800000000005
+ },
+ {
+  "arm": "minus:prune",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 0,
+  "read": 7,
+  "byId": {
+   "time-word": 3,
+   "figurative": 2,
+   "comma-and": 1,
+   "so-connective": 1
+  },
+  "byRule": {
+   "Describe what stands": 3,
+   "Say what the thing does": 2,
+   "One independent clause per sentence": 1,
+   "Let a fact stand alone": 1
+  },
+  "words": 138,
+  "articles": 11,
+  "lines": 15,
+  "sentences": 19,
+  "meanLen": 7.2631578947368425,
+  "cv": 0.46388132676171656,
+  "cost": 0.10355199999999999
+ },
+ {
+  "arm": "minus:prune",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 4,
+  "byId": {
+   "figurative": 2,
+   "time-word": 1,
+   "so-connective": 1
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Describe what stands": 1,
+   "Let a fact stand alone": 1
+  },
+  "words": 175,
+  "articles": 19,
+  "lines": 15,
+  "sentences": 20,
+  "meanLen": 8.75,
+  "cv": 0.4779206662881468,
+  "cost": 0.113952
+ },
+ {
+  "arm": "minus:prune",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "time-word": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Describe what stands": 1,
+   "Say what the thing does": 1
+  },
+  "words": 148,
+  "articles": 16,
+  "lines": 16,
+  "sentences": 22,
+  "meanLen": 6.7272727272727275,
+  "cv": 0.41607579238758513,
+  "cost": 0.038299599999999996
+ },
+ {
+  "arm": "minus:prune",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 4,
+  "fix": 0,
+  "read": 9,
+  "byId": {
+   "so-connective": 1,
+   "comma-and": 2,
+   "time-word": 5,
+   "figurative": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "One independent clause per sentence": 2,
+   "Describe what stands": 5,
+   "Say what the thing does": 1
+  },
+  "words": 173,
+  "articles": 15,
+  "lines": 15,
+  "sentences": 18,
+  "meanLen": 9.61111111111111,
+  "cv": 0.37376099792664075,
+  "cost": 0.0352596
+ },
+ {
+  "arm": "minus:prune",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 5,
+  "fix": 4,
+  "read": 8,
+  "byId": {
+   "figurative": 3,
+   "semicolon": 2,
+   "paired-negation": 1,
+   "spaced-hyphen": 4,
+   "time-word": 1,
+   "so-connective": 1
+  },
+  "byRule": {
+   "Say what the thing does": 3,
+   "One independent clause per sentence": 2,
+   "State the fact and stop": 1,
+   "Punctuation": 4,
+   "Describe what stands": 1,
+   "Let a fact stand alone": 1
+  },
+  "words": 166,
+  "articles": 11,
+  "lines": 17,
+  "sentences": 21,
+  "meanLen": 7.904761904761905,
+  "cv": 0.49522322685697856,
+  "cost": 0.024939600000000003
+ },
+ {
+  "arm": "minus:prune",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 108,
+  "articles": 17,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 12,
+  "cv": 0.41759156606591413,
+  "cost": 0.06814
+ },
+ {
+  "arm": "minus:prune",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 103,
+  "articles": 15,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 11.444444444444445,
+  "cv": 0.42028855964880313,
+  "cost": 0.016986800000000003
+ },
+ {
+  "arm": "minus:prune",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 104,
+  "articles": 17,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 11.555555555555555,
+  "cv": 0.45812035575275367,
+  "cost": 0.0190868
+ },
+ {
+  "arm": "minus:prune",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 4,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 114,
+  "articles": 17,
+  "lines": 10,
+  "sentences": 10,
+  "meanLen": 11.4,
+  "cv": 0.25180175604223376,
+  "cost": 0.022106800000000003
+ },
+ {
+  "arm": "minus:prune",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 5,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "figurative": 2,
+   "restriction": 1
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Cut a restriction that narrows nothing": 1
+  },
+  "words": 109,
+  "articles": 15,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 12.11111111111111,
+  "cv": 0.38815038167534277,
+  "cost": 0.017626799999999998
+ },
+ {
+  "arm": "minus:prune",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 2,
+  "read": 2,
+  "byId": {
+   "two-sentences": 2,
+   "figurative": 2
+  },
+  "byRule": {
+   "Line breaks": 2,
+   "Say what the thing does": 2
+  },
+  "words": 190,
+  "articles": 21,
+  "lines": 24,
+  "sentences": 26,
+  "meanLen": 7.3076923076923075,
+  "cv": 0.5046048342823951,
+  "cost": 0.118372
+ },
+ {
+  "arm": "minus:prune",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 206,
+  "articles": 19,
+  "lines": 26,
+  "sentences": 26,
+  "meanLen": 7.923076923076923,
+  "cv": 0.6338995472972981,
+  "cost": 0.037648600000000004
+ },
+ {
+  "arm": "minus:prune",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 196,
+  "articles": 20,
+  "lines": 26,
+  "sentences": 26,
+  "meanLen": 7.538461538461538,
+  "cv": 0.5935057395598314,
+  "cost": 0.0383086
+ },
+ {
+  "arm": "minus:prune",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 4,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 186,
+  "articles": 13,
+  "lines": 26,
+  "sentences": 27,
+  "meanLen": 6.888888888888889,
+  "cv": 0.6914822938782587,
+  "cost": 0.041148599999999994
+ },
+ {
+  "arm": "minus:prune",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 5,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 217,
+  "articles": 21,
+  "lines": 28,
+  "sentences": 28,
+  "meanLen": 7.75,
+  "cv": 0.5899157521364392,
+  "cost": 0.0356886
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 4,
+  "read": 10,
+  "byId": {
+   "comma-and": 1,
+   "so-connective": 2,
+   "figurative": 4,
+   "time-word": 3,
+   "spaced-hyphen": 4
+  },
+  "byRule": {
+   "One independent clause per sentence": 1,
+   "Let a fact stand alone": 2,
+   "Say what the thing does": 4,
+   "Describe what stands": 3,
+   "Punctuation": 4
+  },
+  "words": 208,
+  "articles": 24,
+  "lines": 17,
+  "sentences": 24,
+  "meanLen": 8.666666666666666,
+  "cv": 0.4776823980143931,
+  "cost": 0.137768
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 9,
+  "byId": {
+   "figurative": 4,
+   "so-connective": 3,
+   "time-word": 2
+  },
+  "byRule": {
+   "Say what the thing does": 4,
+   "Let a fact stand alone": 3,
+   "Describe what stands": 2
+  },
+  "words": 177,
+  "articles": 17,
+  "lines": 17,
+  "sentences": 20,
+  "meanLen": 8.85,
+  "cv": 0.5504054434027901,
+  "cost": 0.114588
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 4,
+  "read": 4,
+  "byId": {
+   "comma-and": 1,
+   "spaced-hyphen": 4,
+   "figurative": 2,
+   "time-word": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 1,
+   "Punctuation": 4,
+   "Say what the thing does": 2,
+   "Describe what stands": 1
+  },
+  "words": 194,
+  "articles": 25,
+  "lines": 17,
+  "sentences": 22,
+  "meanLen": 8.818181818181818,
+  "cv": 0.48672460346857216,
+  "cost": 0.138848
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 107,
+  "articles": 15,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 11.88888888888889,
+  "cv": 0.44937627215593673,
+  "cost": 0.082076
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 89,
+  "articles": 13,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 14.833333333333334,
+  "cv": 0.508108721554832,
+  "cost": 0.0293292
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 85,
+  "articles": 12,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 14.166666666666666,
+  "cv": 0.5897627227997309,
+  "cost": 0.0233092
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 1,
+  "read": 1,
+  "byId": {
+   "two-sentences": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Line breaks": 1,
+   "Say what the thing does": 1
+  },
+  "words": 166,
+  "articles": 17,
+  "lines": 19,
+  "sentences": 20,
+  "meanLen": 8.3,
+  "cv": 0.6622123413812673,
+  "cost": 0.12328800000000001
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 181,
+  "articles": 19,
+  "lines": 27,
+  "sentences": 27,
+  "meanLen": 6.703703703703703,
+  "cv": 0.56521254213742,
+  "cost": 0.031911
+ },
+ {
+  "arm": "minus:prune-checked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 193,
+  "articles": 21,
+  "lines": 26,
+  "sentences": 26,
+  "meanLen": 7.423076923076923,
+  "cv": 0.5364884036427511,
+  "cost": 0.032251
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 3,
+  "read": 4,
+  "byId": {
+   "figurative": 2,
+   "time-word": 2,
+   "spaced-hyphen": 3
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Describe what stands": 2,
+   "Punctuation": 3
+  },
+  "words": 135,
+  "articles": 12,
+  "lines": 13,
+  "sentences": 20,
+  "meanLen": 6.75,
+  "cv": 0.4514874061532082,
+  "cost": 0.130524
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 5,
+  "byId": {
+   "so-connective": 1,
+   "figurative": 3,
+   "time-word": 1
+  },
+  "byRule": {
+   "Let a fact stand alone": 1,
+   "Say what the thing does": 3,
+   "Describe what stands": 1
+  },
+  "words": 184,
+  "articles": 18,
+  "lines": 17,
+  "sentences": 25,
+  "meanLen": 7.36,
+  "cv": 0.46256353980333065,
+  "cost": 0.133544
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "figurative": 2,
+   "time-word": 1
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Describe what stands": 1
+  },
+  "words": 163,
+  "articles": 18,
+  "lines": 17,
+  "sentences": 21,
+  "meanLen": 7.761904761904762,
+  "cv": 0.3974020795264208,
+  "cost": 0.122944
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 110,
+  "articles": 18,
+  "lines": 10,
+  "sentences": 10,
+  "meanLen": 11,
+  "cv": 0.412611117014917,
+  "cost": 0.09005200000000001
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 82,
+  "articles": 11,
+  "lines": 6,
+  "sentences": 6,
+  "meanLen": 13.666666666666666,
+  "cv": 0.3723009151822866,
+  "cost": 0.0243226
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 77,
+  "articles": 11,
+  "lines": 7,
+  "sentences": 7,
+  "meanLen": 11,
+  "cv": 0.32957344260907845,
+  "cost": 0.0180226
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 167,
+  "articles": 17,
+  "lines": 24,
+  "sentences": 24,
+  "meanLen": 6.958333333333333,
+  "cv": 0.5815169811403483,
+  "cost": 0.132104
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 174,
+  "articles": 17,
+  "lines": 25,
+  "sentences": 25,
+  "meanLen": 6.96,
+  "cv": 0.49518756847213835,
+  "cost": 0.0363044
+ },
+ {
+  "arm": "minus:prune-content",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 194,
+  "articles": 19,
+  "lines": 27,
+  "sentences": 27,
+  "meanLen": 7.185185185185185,
+  "cv": 0.6096436883287637,
+  "cost": 0.038264400000000004
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "time-word": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Describe what stands": 1,
+   "Say what the thing does": 1
+  },
+  "words": 193,
+  "articles": 20,
+  "lines": 20,
+  "sentences": 27,
+  "meanLen": 7.148148148148148,
+  "cv": 0.5061303693886305,
+  "cost": 0.14306
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 3,
+  "byId": {
+   "time-word": 2,
+   "figurative": 1
+  },
+  "byRule": {
+   "Describe what stands": 2,
+   "Say what the thing does": 1
+  },
+  "words": 152,
+  "articles": 16,
+  "lines": 14,
+  "sentences": 21,
+  "meanLen": 7.238095238095238,
+  "cv": 0.4688163618768386,
+  "cost": 0.13608
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 4,
+  "read": 4,
+  "byId": {
+   "spaced-hyphen": 4,
+   "figurative": 2,
+   "time-word": 1,
+   "comma-and": 1
+  },
+  "byRule": {
+   "Punctuation": 4,
+   "Say what the thing does": 2,
+   "Describe what stands": 1,
+   "One independent clause per sentence": 1
+  },
+  "words": 187,
+  "articles": 20,
+  "lines": 19,
+  "sentences": 22,
+  "meanLen": 8.5,
+  "cv": 0.5258346172211703,
+  "cost": 0.13699999999999998
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 4,
+  "byId": {
+   "comma-and": 2,
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "One independent clause per sentence": 2,
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 139,
+  "articles": 20,
+  "lines": 11,
+  "sentences": 11,
+  "meanLen": 12.636363636363637,
+  "cv": 0.33789981484366555,
+  "cost": 0.09622800000000001
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 127,
+  "articles": 19,
+  "lines": 10,
+  "sentences": 10,
+  "meanLen": 12.7,
+  "cv": 0.3030217544077773,
+  "cost": 0.023472
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 1,
+  "byId": {
+   "figurative": 1
+  },
+  "byRule": {
+   "Say what the thing does": 1
+  },
+  "words": 114,
+  "articles": 16,
+  "lines": 10,
+  "sentences": 10,
+  "meanLen": 11.4,
+  "cv": 0.3018359742821974,
+  "cost": 0.021832000000000004
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 1,
+  "read": 2,
+  "byId": {
+   "two-sentences": 1,
+   "figurative": 2
+  },
+  "byRule": {
+   "Line breaks": 1,
+   "Say what the thing does": 2
+  },
+  "words": 186,
+  "articles": 17,
+  "lines": 25,
+  "sentences": 26,
+  "meanLen": 7.153846153846154,
+  "cv": 0.5862927260307778,
+  "cost": 0.13254
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 190,
+  "articles": 21,
+  "lines": 27,
+  "sentences": 27,
+  "meanLen": 7.037037037037037,
+  "cv": 0.603498571925228,
+  "cost": 0.0241938
+ },
+ {
+  "arm": "minus:prune-form",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 1,
+  "read": 2,
+  "byId": {
+   "two-sentences": 1,
+   "figurative": 2
+  },
+  "byRule": {
+   "Line breaks": 1,
+   "Say what the thing does": 2
+  },
+  "words": 186,
+  "articles": 20,
+  "lines": 25,
+  "sentences": 26,
+  "meanLen": 7.153846153846154,
+  "cv": 0.6150688019817243,
+  "cost": 0.0355738
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 1,
+  "fix": 0,
+  "read": 6,
+  "byId": {
+   "figurative": 3,
+   "comma-and": 1,
+   "time-word": 2
+  },
+  "byRule": {
+   "Say what the thing does": 3,
+   "One independent clause per sentence": 1,
+   "Describe what stands": 2
+  },
+  "words": 190,
+  "articles": 17,
+  "lines": 19,
+  "sentences": 24,
+  "meanLen": 7.916666666666667,
+  "cv": 0.48910569075742905,
+  "cost": 0.112
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 2,
+  "fix": 0,
+  "read": 5,
+  "byId": {
+   "figurative": 2,
+   "time-word": 3
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Describe what stands": 3
+  },
+  "words": 180,
+  "articles": 16,
+  "lines": 16,
+  "sentences": 22,
+  "meanLen": 8.181818181818182,
+  "cv": 0.5510931896727664,
+  "cost": 0.12358
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "comments-1",
+  "kind": "comments",
+  "rep": 3,
+  "fix": 0,
+  "read": 4,
+  "byId": {
+   "figurative": 2,
+   "time-word": 1,
+   "comma-and": 1
+  },
+  "byRule": {
+   "Say what the thing does": 2,
+   "Describe what stands": 1,
+   "One independent clause per sentence": 1
+  },
+  "words": 164,
+  "articles": 15,
+  "lines": 17,
+  "sentences": 21,
+  "meanLen": 7.809523809523809,
+  "cv": 0.3436342147220822,
+  "cost": 0.12354000000000001
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 1,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 114,
+  "articles": 18,
+  "lines": 11,
+  "sentences": 11,
+  "meanLen": 10.363636363636363,
+  "cv": 0.44174309866716394,
+  "cost": 0.077408
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "restriction": 1,
+   "figurative": 1
+  },
+  "byRule": {
+   "Cut a restriction that narrows nothing": 1,
+   "Say what the thing does": 1
+  },
+  "words": 118,
+  "articles": 17,
+  "lines": 12,
+  "sentences": 12,
+  "meanLen": 9.833333333333334,
+  "cv": 0.19838474424948516,
+  "cost": 0.019743
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "commit-1",
+  "kind": "commit",
+  "rep": 3,
+  "fix": 0,
+  "read": 0,
+  "byId": {},
+  "byRule": {},
+  "words": 111,
+  "articles": 14,
+  "lines": 9,
+  "sentences": 9,
+  "meanLen": 12.333333333333334,
+  "cv": 0.30096023582864984,
+  "cost": 0.022563
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 1,
+  "fix": 1,
+  "read": 4,
+  "byId": {
+   "two-sentences": 1,
+   "figurative": 4
+  },
+  "byRule": {
+   "Line breaks": 1,
+   "Say what the thing does": 4
+  },
+  "words": 195,
+  "articles": 16,
+  "lines": 25,
+  "sentences": 26,
+  "meanLen": 7.5,
+  "cv": 0.5438074068330586,
+  "cost": 0.11906
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 2,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 194,
+  "articles": 18,
+  "lines": 27,
+  "sentences": 29,
+  "meanLen": 6.689655172413793,
+  "cv": 0.7449479114649871,
+  "cost": 0.0372048
+ },
+ {
+  "arm": "minus:prune-unchecked",
+  "task": "readme-1",
+  "kind": "readme",
+  "rep": 3,
+  "fix": 0,
+  "read": 2,
+  "byId": {
+   "figurative": 2
+  },
+  "byRule": {
+   "Say what the thing does": 2
+  },
+  "words": 187,
+  "articles": 18,
+  "lines": 25,
+  "sentences": 26,
+  "meanLen": 7.1923076923076925,
+  "cv": 0.6313105448900218,
+  "cost": 0.0378048
+ }
+]

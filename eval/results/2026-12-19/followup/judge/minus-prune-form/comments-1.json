@@ -1,0 +1,26 @@
+{
+ "arm": "minus:prune-form",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: same\n2: same\n3: A",
+ "cost": 0.061892
+}

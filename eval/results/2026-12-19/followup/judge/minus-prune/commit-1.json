@@ -1,0 +1,38 @@
+{
+ "arm": "minus:prune",
+ "task": "commit-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 4,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  },
+  {
+   "rep": 5,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: A\n2: A\n3: B\n4: A\n5: B",
+ "cost": 0.07072
+}

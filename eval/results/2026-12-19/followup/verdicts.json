@@ -1,0 +1,42 @@
+[
+ {
+  "skill": "writing-style",
+  "section": "Language",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Plain words for a reader outside the field",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "group prune (14 sections)",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "group prune-checked (7 sections)",
+  "verdict": "works (checker, all checks, judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "group prune-content (4 sections)",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "group prune-form (3 sections)",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "group prune-unchecked (7 sections)",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "group prune (2 sections)",
+  "verdict": "no measurable difference"
+ }
+]
