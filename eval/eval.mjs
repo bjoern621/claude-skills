@@ -93,21 +93,29 @@ function units(text) {
     return { lines, units: out };
 }
 
-function findUnit(skill, slug) {
+const GROUPS = JSON.parse(read(path.join(ROOT, "eval/groups.json")));
+
+// Resolves the name after "minus:" to the units of one skill that the arm removes.
+// A name in eval/groups.json lists several sections, from one skill or both: each skill loses the ones in its own text.
+function removedUnits(skill, name) {
     const { lines, units: all } = units(skillText(skill));
-    const unit = all.find((u) => u.slug === slug);
-    if (!unit) fail(`${skill} has no section ${slug}, see "node eval/eval.mjs sections"`);
-    return { lines, unit, text: lines.slice(unit.start, unit.end).join("\n").trim() };
+    const slugs = GROUPS[name] ?? [name];
+    for (const slug of slugs)
+        if (!["writing-style", "responding"].some((s) => units(skillText(s)).units.some((u) => u.slug === slug)))
+            fail(`no skill has a section ${slug}, see "node eval/eval.mjs sections"`);
+    const picked = all.filter((u) => slugs.includes(u.slug));
+    if (picked.length === 0) fail(`${skill} has no section of ${name}`);
+    return { lines, units: picked, text: picked.map((u) => lines.slice(u.start, u.end).join("\n").trim()).join("\n\n") };
 }
 
-// Builds the system prompt of an arm: none, full, caveman (full plus the caveman skill) or minus:<section>.
+// Builds the system prompt of an arm: none, full, caveman (full plus the caveman skill) or minus:<section or group>.
 function systemPrompt(arm, kind) {
     if (arm === "none") return "";
     const k = KINDS[kind];
     let main = skillText(k.skill);
     if (arm.startsWith("minus:")) {
-        const { lines, unit } = findUnit(k.skill, arm.slice(6));
-        main = [...lines.slice(0, unit.start), ...lines.slice(unit.end)].join("\n");
+        const { lines, units: gone } = removedUnits(k.skill, arm.slice(6));
+        main = lines.filter((_, i) => !gone.some((u) => i >= u.start && i < u.end)).join("\n");
     } else if (arm !== "full" && arm !== "caveman") {
         fail(`unknown arm ${arm}`);
     }
@@ -423,7 +431,11 @@ function parseVerdicts(result, count) {
     return verdicts.slice(0, count);
 }
 
+// Shift between the two full-skill reps that a control pair compares.
+const CONTROL_REP_SHIFT = 3;
+
 // Asks a blind judge, per ablated section and task, which output of each rep pair follows the removed section better.
+// With --control <sections>, it also pairs full rep r with full rep r + 3 on the same rule, to show how often the judge picks a winner between two samples of one arm.
 async function judge(opts) {
     if (!opts.out) fail("judge needs --out");
     const out = path.resolve(opts.out);
@@ -447,7 +459,20 @@ async function judge(opts) {
                 .sort((a, b) => a - b);
             if (common.length === 0) continue;
             const dest = path.join(out, "judge", dir, `${id}.json`);
-            if (!fs.existsSync(dest)) jobs.push({ arm, dir, task: tasks[id], common, dest });
+            if (!fs.existsSync(dest)) jobs.push({ arm, name: arm.slice(6), task: tasks[id], common, other: (r) => [dir, r], dest });
+        }
+    }
+    for (const name of opts.control ? opts.control.split(",") : []) {
+        const dir = `control-${name}`;
+        for (const id of Object.keys(tasks)) {
+            const skill = KINDS[tasks[id].kind].skill;
+            if (!units(skillText(skill)).units.some((u) => (GROUPS[name] ?? [name]).includes(u.slug))) continue;
+            const full = new Set(reps("full", id));
+            const common = [...full].filter((r) => r <= CONTROL_REP_SHIFT && full.has(r + CONTROL_REP_SHIFT)).sort((a, b) => a - b);
+            if (common.length === 0) continue;
+            const dest = path.join(out, "judge", dir, `${id}.json`);
+            if (!fs.existsSync(dest))
+                jobs.push({ arm: `control:${name}`, name, task: tasks[id], common, other: (r) => ["full", r + CONTROL_REP_SHIFT], dest });
         }
     }
     if (opts["dry-run"] !== undefined) {
@@ -456,13 +481,13 @@ async function judge(opts) {
     }
     console.log(`${jobs.length} judge calls to make`);
     let done = 0;
-    await pool(jobs, Number(opts.jobs ?? DEFAULT_JOBS), async ({ arm, dir, task, common, dest }) => {
-        const rule = findUnit(KINDS[task.kind].skill, arm.slice(6)).text;
+    await pool(jobs, Number(opts.jobs ?? DEFAULT_JOBS), async ({ arm, name, task, common, other, dest }) => {
+        const rule = removedUnits(KINDS[task.kind].skill, name).text;
         const textOf = (d, r) => outputText(JSON.parse(read(path.join(rawDir, d, `${task.id}.${r}.json`))));
         const pairs = common.map((rep) => {
             const first = fullFirst(`${arm}/${task.id}/${rep}`);
             const full = textOf("full", rep);
-            const abl = textOf(dir, rep);
+            const abl = textOf(...other(rep));
             return { rep, a: first ? full : abl, b: first ? abl : full, aIs: first ? "full" : "minus" };
         });
         const tmp = `${dest}.call`;
@@ -483,6 +508,7 @@ async function judge(opts) {
                 verdict: verdicts[i],
                 winner: verdicts[i] === "same" ? "same" : (verdicts[i] === "A") === (p.aIs === "full") ? "full" : "minus",
             }));
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
             fs.writeFileSync(dest, JSON.stringify({ arm, task: task.id, result, raw: call.result, cost: call.total_cost_usd }, null, 1));
             fs.rmSync(tmp);
         }
@@ -515,6 +541,7 @@ const apart = (a, b) => a.n > 0 && b.n > 0 && (a.min > b.max || a.max < b.min);
 
 // The checks whose rule column names a section: the section title itself, or the rules that responding borrows.
 function checksOf(skill, unit) {
+    if (unit.group) return [...new Set(unit.group.flatMap((u) => checksOf(skill, u)))];
     const borrowed = BORROWED_RULES[`${skill}/${unit.slug}`];
     if (borrowed) return borrowed;
     const list = spawnSync("bash", [STYLE_CHECK, "--list"], { encoding: "utf8" }).stdout;
@@ -580,18 +607,25 @@ function report(opts) {
     lines.push("|---|---|---|---|---|---|---|---|---|");
     const verdicts = [];
     for (const skill of ["writing-style", "responding"]) {
-        for (const unit of units(skillText(skill)).units) {
+        const skillUnits = units(skillText(skill)).units;
+        const groups = Object.entries(GROUPS)
+            .map(([name, slugs]) => ({ slug: name, group: skillUnits.filter((u) => slugs.includes(u.slug)) }))
+            .filter((g) => g.group.length > 0)
+            .map((g) => ({ ...g, title: `group ${g.slug} (${g.group.length} sections)` }));
+        for (const unit of [...skillUnits, ...groups]) {
             const arm = `minus:${unit.slug}`;
             const ids = tasksOf(arm).filter((id) => KINDS[loadTask(id).kind].skill === skill);
             if (ids.length === 0) continue;
+            const armReps = new Set(records.filter((r) => r.arm === arm).map((r) => r.rep));
+            const fullRecords = records.filter((r) => r.arm !== "full" || armReps.has(r.rep));
             const checks = checksOf(skill, unit);
             const own = (r) => checks.reduce((a, c) => a + (r.byRule[c] ?? 0), 0);
-            const fullOwn = stats(repSeries(records, "full", ids, per1000Words(own)));
+            const fullOwn = stats(repSeries(fullRecords, "full", ids, per1000Words(own)));
             const ablOwn = stats(repSeries(records, arm, ids, per1000Words(own)));
             const total = (r) => r.fix + r.read;
-            const fullTot = stats(repSeries(records, "full", ids, per1000Words(total)));
+            const fullTot = stats(repSeries(fullRecords, "full", ids, per1000Words(total)));
             const ablTot = stats(repSeries(records, arm, ids, per1000Words(total)));
-            const jr = judged.filter((j) => j.arm === arm).flatMap((j) => j.result);
+            const jr = judged.filter((j) => j.arm === arm && ids.includes(j.task)).flatMap((j) => j.result);
             const count = (w) => jr.filter((x) => x.winner === w).length;
             const repsJudged = [...new Set(jr.map((x) => x.rep))];
             const nets = repsJudged.map((rep) =>
@@ -620,6 +654,29 @@ function report(opts) {
         }
     }
     fs.writeFileSync(path.join(out, "verdicts.json"), JSON.stringify(verdicts, null, 1));
+
+    const control = judged.filter((j) => j.arm.startsWith("control:"));
+    if (control.length) {
+        lines.push("", "## Judge control", "");
+        lines.push(
+            `Each pair holds two full-skill outputs of one task, rep r against rep r + ${CONTROL_REP_SHIFT}, judged on the rule of the section.`,
+            "First/second/same: pairs where the judge picked rep r, rep r + 3 or neither.",
+            "A lean counts as it would for an ablation: every rep leaning one way.",
+            "",
+        );
+        lines.push("| Section | Tasks | First/second/same | Calls with one winner for every pair | Would read as a difference |", "|---|---|---|---|---|");
+        for (const name of [...new Set(control.map((j) => j.arm.slice(8)))]) {
+            const js = control.filter((j) => j.arm === `control:${name}`);
+            const jr = js.flatMap((j) => j.result);
+            const c = (w) => jr.filter((x) => x.winner === w).length;
+            const nets = [...new Set(jr.map((x) => x.rep))].map((rep) =>
+                jr.filter((x) => x.rep === rep).reduce((a, x) => a + (x.winner === "full" ? 1 : x.winner === "minus" ? -1 : 0), 0),
+            );
+            const lean = nets.length >= 3 && (nets.every((n) => n > 0) || nets.every((n) => n < 0));
+            const sweeps = js.filter((j) => j.result.every((x) => x.winner === j.result[0].winner && x.winner !== "same")).length;
+            lines.push(`| ${name} | ${js.length} | ${c("full")}/${c("minus")}/${c("same")} | ${sweeps} of ${js.length} | ${lean ? "yes" : "no"} |`);
+        }
+    }
     const calls = read(path.join(out, "calls.log"))
         .split("\n")
         .filter((l) => /^\d{4}-/.test(l));

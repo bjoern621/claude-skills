@@ -1,0 +1,49 @@
+{
+ "prune": [
+  "the-reader-s-context",
+  "say-what-the-thing-does",
+  "one-independent-clause-per-sentence",
+  "state-the-fact-and-stop",
+  "short",
+  "flat-facts",
+  "cut-a-restriction-that-narrows-nothing",
+  "let-a-fact-stand-alone",
+  "describe-what-stands",
+  "keep-that-in-a-relative-clause",
+  "punctuation",
+  "terms-and-names",
+  "facts-and-scope",
+  "completion-criteria",
+  "the-reader",
+  "a-system-from-the-flow-of-its-users"
+ ],
+ "prune-checked": [
+  "say-what-the-thing-does",
+  "one-independent-clause-per-sentence",
+  "state-the-fact-and-stop",
+  "cut-a-restriction-that-narrows-nothing",
+  "let-a-fact-stand-alone",
+  "describe-what-stands",
+  "punctuation"
+ ],
+ "prune-content": [
+  "say-what-the-thing-does",
+  "state-the-fact-and-stop",
+  "let-a-fact-stand-alone",
+  "describe-what-stands"
+ ],
+ "prune-form": [
+  "one-independent-clause-per-sentence",
+  "cut-a-restriction-that-narrows-nothing",
+  "punctuation"
+ ],
+ "prune-unchecked": [
+  "the-reader-s-context",
+  "short",
+  "flat-facts",
+  "keep-that-in-a-relative-clause",
+  "terms-and-names",
+  "facts-and-scope",
+  "completion-criteria"
+ ]
+}
