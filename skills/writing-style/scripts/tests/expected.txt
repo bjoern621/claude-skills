@@ -73,6 +73,10 @@ german.md:12:3 transition
 german.md:13:13 figurative
 commit.msg:3:56 comma-and
 commit.msg:4:26 two-sentences
+commit.msg:5:1 self-reference
+commit.msg:5:30 unquantified
+commit.msg:6:1 test-scoreboard
+commit.msg:6:26 hedge
 comments.ts:1:24 comma-and
 comments.ts:2:67 semicolon
 comments.ts:7:16 so-connective

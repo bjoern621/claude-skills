@@ -36,7 +36,7 @@ all-caps        | read | *                  | Plain words for a reader outside t
 bold            | fix  | doc,commit,pr      | Plain words for a reader outside the field | special
 emoji           | fix  | *                  | Plain words for a reader outside the field | re:([🀀-🯿]|[☀-➿]|[⬀-⯿])+
 well            | fix  | *                  | Plain words for a reader outside the field | re:\<well\>
-hedge           | read | *                  | Flat facts                                 | words:probably, presumably, perhaps, maybe, might, possibly, likely, seems, seem to, appears to, i think, i believe, (not checked), (unverified), wahrscheinlich, vermutlich, vielleicht, eventuell, möglicherweise
+hedge           | read | *                  | Flat facts                                 | words:probably, presumably, perhaps, maybe, might, possibly, likely, seems, seem to, appears to, i think, i believe, (not checked), (unverified), wahrscheinlich, vermutlich, vielleicht, eventuell, möglicherweise, hopefully, should fix, should now, should work, should resolve, should help, should be fixed, hoffentlich, sollte jetzt, sollte nun
 restriction     | read | *                  | Cut a restriction that narrows nothing     | words:only, just, simply, merely, nur, lediglich, bloß
 figurative      | read | doc,commit,pr,code | Say what the thing does                    | re:\<(holds?|sits?|lands?|carry|carries|stays?|lives?|sitzt|landet|trägt|lebt)\>
 so-connective   | read | *                  | Let a fact stand alone                     | re:, so\>|(^[ \t]*|[.!?] )so\>|\<(thus|hence|therefore|which means|this means|that means|daher|deshalb|somit|folglich)\>
@@ -53,6 +53,9 @@ self-answer     | read | *                  | Tells that no rule names (referenc
 chat-leftover   | fix  | *                  | Tells that no rule names (reference.md)    | words:certainly, i hope this helps, hope this helps, happy to help, great question, oaicite, as an ai, i'd be happy
 chat-phrase     | read | *                  | Tells that no rule names (reference.md)    | words:here is the, here is a, here is your, here's the, here's a, here's your, let me know, feel free to, absolutely, of course
 exclaim         | read | doc,commit,pr,code | Tells that no rule names (reference.md)    | re:[[:alnum:])]!( |$)
+self-reference  | read | commit,pr          | Tells that no rule names (reference.md)    | words:this commit, this change, this patch, this pr, this pull request, this mr, this merge request, dieser commit, diese änderung
+test-scoreboard | read | commit,pr          | Tells that no rule names (reference.md)    | re:\<all ([0-9]+ )?((unit|integration|e2e) )?(tests|checks|specs) (pass|passed|passing|are passing|are green|green)\>|\<[0-9]+ ((unit|integration|e2e) )?(tests|checks|specs) (pass|passed|passing)\>|\<[0-9]+/[0-9]+ ((tests|checks) )?(pass|passed|passing)\>|\<alle ([0-9]+ )?tests (laufen|sind grün|grün|bestanden)\>
+unquantified    | read | commit,pr          | Tells that no rule names (reference.md)    | words:significantly, dramatically, drastically, greatly, substantially, considerably, vastly, massively, much faster, much better, improves performance, improved performance, better performance, performance improvements, more efficient, more performant, deutlich, erheblich, wesentlich
 ui-punctuation  | fix  | ui                 | Shape (interface.md)                       | re:[;!]
 store-semicolon | fix  | store              | Shape (interface.md)                       | re:;
 problem-word    | read | ui,store           | Words (interface.md)                       | words:error, failed, invalid, illegal, fatal
