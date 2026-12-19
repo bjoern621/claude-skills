@@ -1,0 +1,62 @@
+== added (exit 1)
+added negation: "never" in "The job never retries a failed upload."
+added hedge: "probably" in "A build probably takes 30 seconds."
+added code: `make test`
+== count (exit 1)
+dropped negation: "never" in "The writer never adds a newline."
+dropped number: 5 minutes
+== crossed (exit 1)
+dropped hedge: "may" in "The sync may stall on a full disk."
+added hedge: "Some" in "Some hosts answer fast."
+flipped negation: "The import skips no rows." became "The import skips rows."
+flipped negation: "The export writes a header." became "The export writes no header."
+== hedge (exit 1)
+dropped hedge: "probably" in "The sync probably stalls on a full disk."
+dropped hedge: "about" in "A build takes about 30 seconds."
+dropped hedge: "ca." in "Der Import dauert ca. 5 Minuten."
+== kept (exit 0)
+== literal (exit 1)
+changed quote: "Export as PDF…" became "Export as PDF..."
+dropped code: `make test`
+changed url: https://example.com/guide became https://example.org/guide
+changed code: `make test` became `make check`
+== moved (exit 1)
+flipped negation: "The cache never expires." became "The cache expires."
+flipped negation: "The job retries once." became "The job never retries once."
+== negation (exit 1)
+dropped negation: "never" in "The job never retries."
+dropped negation: "nicht" in "Der Server startet nicht ohne Konfiguration."
+dropped negation: "ohne" in "Der Server startet nicht ohne Konfiguration."
+dropped negation: "None" in "None of the hosts answer without a token."
+dropped negation: "without" in "None of the hosts answer without a token."
+== number (exit 1)
+dropped number: 14 days
+changed number: 4 GB became 8 GB
+dropped number: 50 %
+added number: 2
+== split (exit 0)
+== every item of kept.draft.txt against an empty rewrite on stdin (exit 1)
+dropped negation: "doesn’t" in "The sync doesn’t touch the node list."
+dropped negation: "keine" in "Der Import liest keine Anhänge, das Knie bleibt heil."
+dropped negation: "niemals" in "Der Dienst startet niemals ohne Token, ungefähr 3 Sekunden nach dem Boot."
+dropped negation: "ohne" in "Der Dienst startet niemals ohne Token, ungefähr 3 Sekunden nach dem Boot."
+dropped hedge: "ungefähr" in "Der Dienst startet niemals ohne Token, ungefähr 3 Sekunden nach dem Boot."
+dropped number: 3 Sekunden
+dropped quote: "Settings"
+dropped code: `retries`
+dropped number: 2
+dropped number: 200ms
+dropped url: https://example.com/ci
+dropped negation: "can't" in "The cache can't grow past 4 GB, the log never past 1 GB."
+dropped number: 4 GB
+dropped negation: "never" in "The cache can't grow past 4 GB, the log never past 1 GB."
+dropped number: 1 GB
+== number.draft.txt on stdin (exit 1)
+dropped number: 14 days
+changed number: 4 GB became 8 GB
+dropped number: 50 %
+added number: 2
+== one operand (exit 2)
+== stdin for both (exit 2)
+== a missing file (exit 2)
+== an option (exit 2)

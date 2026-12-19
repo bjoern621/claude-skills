@@ -1,0 +1,5 @@
+- Sessions expire after two weeks.
+- A request times out after 200 ms.
+- The plan costs $12 per month and holds 8 GB.
+- Uploads stop at half the quota.
+- The worker keeps 3 retries, logs in UTF-8 and sends 2 pings.

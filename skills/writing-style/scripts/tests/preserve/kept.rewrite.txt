@@ -1,0 +1,8 @@
+The sync does not touch the node list.
+Der Import liest keinen Anhang.
+Das Knie bleibt heil.
+Der Dienst startet niemals ohne Token, ungefähr 3 Sekunden nach dem Boot.
+Open "Settings" and set `retries` to 2 for a slow host.
+A build takes 200 ms on https://example.com/ci.
+The cache cannot grow past 4 GB.
+The log never grows past 1 GB.

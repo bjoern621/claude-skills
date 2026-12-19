@@ -1,0 +1,2 @@
+The job runs at night.
+It never retries a failed upload.

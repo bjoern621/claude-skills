@@ -1,0 +1,9 @@
+Pick "Export as PDF..." in the File menu.
+Run `make build` before a push.
+The guide lives at https://example.org/guide.
+Die Schaltfläche heißt "Speichern".
+
+```
+make build
+make check
+```

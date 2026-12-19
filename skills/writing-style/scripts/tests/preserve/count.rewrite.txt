@@ -1,0 +1,4 @@
+The parser never reads tabs.
+The writer adds a newline.
+The linter never stops at the first error.
+Each run and each retry takes 5 minutes.
