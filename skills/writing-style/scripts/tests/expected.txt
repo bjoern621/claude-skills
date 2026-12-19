@@ -37,6 +37,16 @@ hits.md:38:1 long-sentence
 hits.md:55:1 prose-run
 hits.md:59:1 chat-phrase
 hits.md:60:10 emoji
+german.md:3:23 quote-pair
+german.md:4:3 de-apostrophe
+german.md:5:19 de-decimal
+german.md:6:3 de-calque
+german.md:7:7 de-anglicism
+german.md:8:23 de-anglicism
+german.md:9:17 de-anglicism
+german.md:10:31 noun-verb
+german.md:11:17 noun-verb
+german.md:12:3 transition
 commit.msg:3:56 comma-and
 commit.msg:4:26 two-sentences
 comments.ts:1:24 comma-and

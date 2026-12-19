@@ -21,7 +21,7 @@ expect() {
 }
 
 actual=$({
-    for f in hits.md commit.msg comments.ts comments.py; do bash "$check" "$f"; done
+    for f in hits.md german.md commit.msg comments.ts comments.py; do bash "$check" "$f"; done
     bash "$check" --as ui strings.txt
     bash "$check" --as store store.txt
 } | hits)

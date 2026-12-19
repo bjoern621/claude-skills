@@ -16,6 +16,11 @@ en-dash         | fix  | *                  | Punctuation                       
 spaced-hyphen   | fix  | *                  | Punctuation                                | re:[ ]--?[ ]
 box-drawing     | fix  | doc,commit,pr,ui,store | Punctuation                                | re:[─-╿]
 curly-quote     | fix  | *                  | Punctuation                                | re:[‘’“”]
+quote-pair      | fix  | *                  | Language                                   | re:„[^“”]*”
+de-apostrophe   | fix  | *                  | Language                                   | case:\<[[:upper:]][[:alpha:]]*['’]s [[:upper:]]
+de-decimal      | read | *                  | Language                                   | re:\<[0-9]+[.][0-9][0-9]?\>
+de-calque       | fix  | *                  | Language                                   | words:am ende des tages, am ende vom tag
+de-anglicism    | read | *                  | Language                                   | re:\<(macht|machen|machte|machten) sinn\>|\<sinn mach(t|en|te|ten)\>|\<einmal mehr\>|\<in (1[89]|20)[0-9][0-9]\>
 nested-parens   | read | *                  | Punctuation                                | re:\([^()]*\(
 comma-and       | read | *                  | One independent clause per sentence        | re:, (and|or|but)\>
 semicolon       | read | doc,commit,pr,code | One independent clause per sentence        | re:;
@@ -25,6 +30,7 @@ long-sentence   | read | doc,commit,pr,ui,store | Short                         
 inflated        | fix  | doc,commit,pr,code,ui | Plain words for a reader outside the field | words:leverage, leverages, leveraged, leveraging, utilize, utilizes, utilized, utilizing, utilization, robust, robustly, seamless, seamlessly, streamline, streamlines, streamlined, facilitate, facilitates, empower, empowers, enhance, enhances, enhanced, comprehensive, cutting-edge, state-of-the-art, best-in-class, world-class, powerful, elegant, elegantly, delve, delves, crucial, pivotal, paramount, holistic, synergy, paradigm, myriad, plethora, tapestry, testament, unlock the power, unlock the full, unlocks the power, unlocks the full, unlocks new, unleash, foster, fosters, bolster, bolsters, elevate, elevates, showcase, showcases, embark, endeavor, meticulous, meticulously, intricate, nuanced, vibrant, game-changer, game-changing, supercharge, effortless, effortlessly, easily, straightforward, blazing, blazingly, revolutionize, transformative, actionable, in order to, a wide range of, a variety of, numerous, plays a key role, plays a crucial role, ever-evolving, nahtlos, umfassend, leistungsstark, zahlreiche, vielfältig
 scaffolding     | fix  | *                  | Plain words for a reader outside the field | words:note that, please note, it's worth noting, it is worth noting, worth mentioning, it's important to, it is important to, it should be noted, keep in mind, bear in mind, at its core, in essence, in summary, to summarize, in conclusion, simply put, in other words, as mentioned, as noted above, as described above, needless to say, when it comes to, at the end of the day, first and foremost, a tempting approach would be, you might think, to be clear, let's, here's how, here's why, here's what, the key takeaway, the bottom line, beachte, beachten sie, hinweis:, es ist wichtig, im wesentlichen, letztendlich
 filler          | fix  | *                  | Plain words for a reader outside the field | words:basically, really, actually, essentially, literally, eigentlich
+noun-verb       | read | *                  | Plain words for a reader outside the field | re:\<zur verfügung\>|\<zum einsatz\>|\<in anspruch\>|\<verwendung (find|fand|gefunden)|\<(findet|finden|fand|fanden)\>[^.!?;:]{0,60}\<verwendung\>|\<(verfügt|verfügen|verfügte) über\>|\<(stellt|stellen|stellte)\>[^.!?;:]{0,60}\<dar\>|\<(bildet|bilden) das herzstück
 all-caps        | read | *                  | Plain words for a reader outside the field | case:\<(NOT|NO|NEVER|ALWAYS|MUST|SHOULD|ONLY|ALL|EVERY|ANY|DO|DON'T|IMPORTANT|CRITICAL|WARNING|NOTE|REQUIRED|NICHT|NIE|IMMER|KEIN|KEINE|NUR)\>
 bold            | fix  | doc,commit,pr      | Plain words for a reader outside the field | special
 emoji           | fix  | *                  | Plain words for a reader outside the field | re:([🀀-🯿]|[☀-➿]|[⬀-⯿])+
@@ -40,7 +46,7 @@ todo            | fix  | code               | What earns a comment (comments.md)
 two-sentences   | fix  | doc,commit         | Line breaks                                | special
 title-case      | read | doc                | Tells that no rule names (reference.md)    | special
 prose-run       | read | doc                | Diagrams, lists and tables (docs.md)       | special
-transition      | read | doc,commit,pr      | Tells that no rule names (reference.md)    | re:(^[ \t]*|[.!?] )(additionally|furthermore|moreover|in addition|importantly|interestingly|notably|ultimately|overall|that said|außerdem|darüber hinaus|zudem)\>
+transition      | read | doc,commit,pr      | Tells that no rule names (reference.md)    | re:(^[ \t]*|[.!?] )(additionally|furthermore|moreover|in addition|importantly|interestingly|notably|ultimately|overall|that said|außerdem|darüber hinaus|zudem|des weiteren|ferner|zusätzlich|zusammenfassend|abschließend)\>
 self-answer     | read | *                  | Tells that no rule names (reference.md)    | re:\? (because|since|weil)\>
 chat-leftover   | fix  | *                  | Tells that no rule names (reference.md)    | words:certainly, i hope this helps, hope this helps, happy to help, great question, oaicite, as an ai, i'd be happy
 chat-phrase     | read | *                  | Tells that no rule names (reference.md)    | words:here is the, here is a, here is your, here's the, here's a, here's your, let me know, feel free to, absolutely, of course
@@ -120,7 +126,7 @@ export STYLE_CHECK_RULES=$rules
 
 # Reads one text and prints a line per hit: file:line:col id: excerpt [class: rule].
 check() {
-    LC_ALL=C.UTF-8 gawk -v kind="$1" -v style="$2" -v name="$3" -v only="$only" -v changelog="$5" '
+    LC_ALL=C.UTF-8 gawk -v kind="$1" -v style="$2" -v name="$3" -v only="$only" -v changelog="$5" -v path="$4" '
     function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
     function blank(n) { return sprintf("%" n "s", "") }
     function xs(n,   s) { s = sprintf("%" n "s", ""); gsub(/ /, "x", s); return s }
@@ -175,8 +181,26 @@ check() {
         for (w in want) if (!(w in known)) { printf "style-check: no rule %s\n", w > "/dev/stderr"; exit 2 }
     }
 
+    # Counts the German and the English function words of a line into de_words and en_words.
+    # Words that both languages use, such as "die", "in" and "an", count for neither.
+    # A word with an umlaut or ß counts as German, for a short subject such as "Routes geändert".
+    function tally(s,   n, i, w, parts) {
+        de_words = 0; en_words = 0
+        n = split(tolower(s), parts, /[^[:alpha:]]+/)
+        for (i = 1; i <= n; i++) {
+            w = parts[i]
+            if (w ~ /^(der|das|und|ist|nicht|mit|für|eine|einen|einem|einer|ein|dem|den|des|sich|auch|wird|werden|sind|zu|von|im|auf|bei|oder|wenn|dass|als|nach|noch|aber|wie|kein|keine|über|durch|ich|du|wir|sie|es)$/ || w ~ /[äöüß]/) de_words++
+            else if (w ~ /^(the|and|is|not|with|for|of|to|that|this|are|be|it|on|or|by|from|as|when|you|we|they|can|its|has|have)$/) en_words++
+        }
+    }
+
     BEGIN {
         load()
+        # A text counts as German where its German function words outnumber its English ones.
+        de_file = 0
+        while ((getline l < path) > 0) { tally(l); de_file += de_words - en_words }
+        close(path)
+        de_file = de_file > 0
         abbrev = "^(e\\.g|i\\.e|etc|vs|cf|approx|z\\.b|d\\.h|bzw|ca|usw|ggf|u\\.a|dr|mr|mrs|nr|no|fig|inc|st)$"
         limit = kind == "ui" || kind == "store" ? 25 : 30
         fence = 0; front = 0; html = 0; block = ""; text = ""; sample = 0; stop = 0; plain = 0
@@ -274,6 +298,11 @@ check() {
     function counts(r, start, len,   before, after, word) {
         before = substr(lc, 1, start - 1)
         after = substr(lc, start + len)
+        if (id[r] ~ /^de-/ && !de) return 0
+        # "Let'\''s Encrypt" names a product.
+        if (id[r] == "de-apostrophe") return substr(lc, start, 4) !~ /^let.$/
+        # A version, a section number, a time ("14.30 Uhr") and the last part of a dotted number keep their point.
+        if (id[r] == "de-decimal") return before !~ /(\<v|version|kapitel|abschnitt|§|[0-9][.]) ?$/ && after !~ /^([.][0-9]| ?uhr\>)/
         if (id[r] == "well") return before !~ /(^|[^[:alnum:]])as $/
         if (id[r] == "so-connective") return after !~ /^ that\>/
         if (id[r] == "en-dash") return !(before ~ /[0-9]$/ && after ~ /^[0-9]/)
@@ -283,6 +312,7 @@ check() {
         if (id[r] == "spaced-hyphen") return before ~ /[^ \t]$/ && after ~ /^[^ \t0-9]/ && !(substr(prose, 1, start - 1) ~ /(^|[^[:alnum:]])([[:upper:]][[:alnum:]]*|[0-9]+)$/ && substr(prose, start + len) ~ /^[[:upper:]]/)
         if (id[r] == "copula") return !table
         if (id[r] == "scaffolding" && substr(lc, start, len) == "note that") return before ~ /(^|[.!?:])[ \t]*$/
+        if (id[r] == "scaffolding" && substr(lc, start, len) == "let'\''s") return after !~ /^ encrypt\>/
         if (id[r] == "time-word") return !changelog && !(substr(lc, start, len) == "soon" && before ~ /(^|[^[:alnum:]])as $/)
         return 1
     }
@@ -349,7 +379,8 @@ check() {
             return
         }
         if (id[r] == "title-case") {
-            if (!heading) return
+            # A German heading capitalises its nouns.
+            if (!heading || de) return
             n = split(trim(prose), parts, /[ \t]+/)
             upper = 0; lower = 0
             for (i = 2; i <= n; i++) {
@@ -407,6 +438,9 @@ check() {
         if (table) gsub(/[|]/, " ", prose)
         if (prose ~ /^[ \t]*$/) { if (view !~ /^[ \t]*$/) plain = 0; next }
         lc = tolower(prose)
+        # A line follows the text unless its own words name the other language.
+        tally(prose)
+        de = de_words > en_words && (de_words >= 2 || en_words == 0) || de_file && !(en_words >= 2 && en_words > de_words)
 
         for (r = 1; r <= count; r++) {
             if (type[r] == "special") special(r)
@@ -417,6 +451,10 @@ check() {
     ' "$4"
 }
 
+# stdin goes to a file first, since the check reads a text twice: once for its language, once for its hits.
+stdin=""
+trap '[ -n "$stdin" ] && rm -f "$stdin"' EXIT
+
 out=""
 for f in "${files[@]}"; do
     if [ "$f" != "-" ] && [ ! -f "$f" ]; then
@@ -424,13 +462,19 @@ for f in "${files[@]}"; do
         exit 2
     fi
     name=$f
-    [ "$f" = "-" ] && name=stdin
+    text=$f
+    if [ "$f" = "-" ]; then
+        name=stdin
+        stdin=$(mktemp)
+        cat > "$stdin"
+        text=$stdin
+    fi
     kind=$(kind_of "$f")
     style=""
     [ "$kind" = code ] && style=$(comment_style "$f")
     changelog=0
     case $f in *[Cc][Hh][Aa][Nn][Gg][Ee]*) changelog=1 ;; esac
-    result=$(check "$kind" "$style" "$name" "$f" "$changelog") || exit 2
+    result=$(check "$kind" "$style" "$name" "$text" "$changelog") || exit 2
     [ -n "$result" ] && out+="$result"$'\n'
 done
 

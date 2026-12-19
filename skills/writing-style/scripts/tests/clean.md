@@ -10,6 +10,7 @@ Pages 1–5 hold the index.
 
 - Chapter 2 - Styling Text names the second chapter.
 - The loop counts to n - 1.
+- Peter's Project ran in 2024 on 3.5 cores at the end of a long run.
 
 ## Spans and samples
 
