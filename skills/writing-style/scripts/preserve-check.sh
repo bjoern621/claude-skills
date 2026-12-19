@@ -16,6 +16,7 @@
 # - Numbers written as words ("three") stay out.
 # - "about" and "around" count as hedges before a number alone.
 set -uo pipefail
+text_awk="$(dirname "${BASH_SOURCE[0]}")/lib/text.awk"
 
 usage() {
     printf 'Usage: preserve-check.sh <draft> <rewrite>\n' >&2
@@ -47,9 +48,7 @@ operand() {
     esac
 }
 
-LC_ALL=C.UTF-8 gawk '
-function trim(t) { gsub(/^[ \t]+|[ \t]+$/, "", t); return t }
-function blank(n) { return sprintf("%" n "s", "") }
+LC_ALL=C.UTF-8 gawk -f "$text_awk" -e '
 function words(list, into,   n, i, w) { n = split(list, w, " "); for (i = 1; i <= n; i++) into[w[i]] = 1 }
 
 BEGIN {
@@ -58,7 +57,6 @@ BEGIN {
     words("about around", approximator)
     words("% ‰ °c °f € $ £ eur usd ms µs ns s sec secs second seconds min mins minute minutes h hr hrs hour hours day days week weeks month months year years b byte bytes kb mb gb tb kib mib gib tib bit bits px pt em rem dp mm cm m km kg g mg w kw v hz khz mhz ghz fps rpm x times percent line lines word words character characters file files row rows item items request requests core cores sekunde sekunden minuten stunde stunden tag tage tagen woche wochen monat monate monaten jahr jahre jahren prozent zeile zeilen wort wörter zeichen datei dateien mal", unit)
     words("the and for with that this from are was were has have had its you your our their they them then than when will can into also but all any each per via one und oder der die das den dem des ein eine einen einem einer mit von für ist sind wird werden auch wenn dass bei aus nach zum zur sich", stopword)
-    abbrev = "^(e\\.g|i\\.e|etc|vs|cf|approx|z\\.b|d\\.h|bzw|ca|usw|ggf|u\\.a|dr|mr|mrs|nr|no|fig|inc|st)$"
     value["number"] = value["quote"] = value["code"] = value["url"] = 1
 }
 
@@ -105,29 +103,15 @@ function take(text, m, kind, re,   off, rest, st, len, o, key) {
 }
 
 # Splits one paragraph, list item, heading or table row into sentences.
-function block(text,   m, n, i, j, a, c, pre) {
+function block(text,   m, n, i, from, to) {
     m = text
     if (match(m, /^[ \t]*([-*+>]|[0-9]+[.)]|#+)[ \t]+/)) m = blank(RLENGTH) substr(m, RLENGTH + 1)
     np = 0
     m = take(text, m, "code", "`[^`]+`")
     m = take(text, m, "url", "https?://[^ \t<>\"`)\\]]+")
     m = take(text, m, "quote", "\"[^\"]+\"|“[^”]+”|„[^“”]+[“”]")
-    n = length(m); a = 1
-    for (i = 1; i <= n; i++) {
-        c = substr(m, i, 1)
-        if (c !~ /[.!?]/) continue
-        j = i
-        while (j < n && substr(m, j + 1, 1) == ")") j++
-        if (j < n && substr(m, j + 1, 1) !~ /[ \t]/) continue
-        if (c == "." && j < n) {
-            if (substr(m, j + 1) ~ /^[ \t]+[[:lower:][:digit:]]/) continue
-            pre = substr(m, a, i - a)
-            if (match(pre, /[[:alnum:].]+$/) && tolower(substr(pre, RSTART)) ~ abbrev) continue
-        }
-        sentence(text, m, a, j)
-        a = j + 1; i = j
-    }
-    if (a <= n) sentence(text, m, a, n)
+    n = sentences(m, from, to)
+    for (i = 1; i <= n; i++) sentence(text, m, from[i], to[i])
 }
 
 function push(kind, key, disp, pos) { nt++; tkind[nt] = kind; tkey[nt] = key; tdisp[nt] = disp; tpos[nt] = pos }
@@ -137,7 +121,7 @@ function sentence(text, m, a, b,   orig, seg, low, ns, i, j, off, rest, st, len,
     orig = trim(substr(text, a, b - a + 1))
     sub(/^([-*+>]|[0-9]+[.)]|#+)[ \t]+/, "", orig)
     if (orig == "") return
-    ns = ++sentences[s]; sent[s, ns] = orig
+    ns = ++nsentences[s]; sent[s, ns] = orig
     nt = 0
     for (i = 1; i <= np; i++) if (ppos[i] >= a && ppos[i] <= b) push(pkind[i], pkey[i], pdisp[i], ppos[i])
     seg = substr(m, a, b - a + 1)
@@ -205,10 +189,10 @@ function shared(p, i, q, j,   n, k, w, hits) {
 # A draft sentence pairs with the rewrite sentence that holds most of its words,
 # and with each rewrite sentence whose words it mostly holds, as after a split.
 function align(   d, r, best, most, h, n) {
-    for (d = 1; d <= sentences[1]; d++) {
+    for (d = 1; d <= nsentences[1]; d++) {
         n = split(clist[1, d], tmp, " ")
         best = 0; most = 0
-        for (r = 1; r <= sentences[2]; r++) {
+        for (r = 1; r <= nsentences[2]; r++) {
             h = shared(1, d, 2, r)
             if (h > most) { most = h; best = r }
             if (split(clist[2, r], tmp, " ") > 0 && 2 * shared(2, r, 1, d) >= split(clist[2, r], tmp, " ")) pair(d, r)

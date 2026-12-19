@@ -5,6 +5,7 @@
 # Without --as, a file whose name gives no kind of text, such as data.json, README or notes.txt, passes unread.
 # A hit marks a sentence to read against its rule. Reading settles it with a fix or the case that the rule allows.
 set -uo pipefail
+text_awk="$(dirname "${BASH_SOURCE[0]}")/lib/text.awk"
 
 # One row per check: id | class | kinds of text | rule in the skill | pattern.
 # fix: the match breaks the rule wherever it stands. read: the match marks a candidate that reading settles.
@@ -140,9 +141,7 @@ export STYLE_CHECK_RULES=$rules
 
 # Reads one text and prints a line per hit: file:line:col id: excerpt [class: rule].
 check() {
-    LC_ALL=C.UTF-8 gawk -v kind="$1" -v style="$2" -v name="$3" -v only="$only" -v changelog="$5" -v path="$4" '
-    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
-    function blank(n) { return sprintf("%" n "s", "") }
+    LC_ALL=C.UTF-8 gawk -v kind="$1" -v style="$2" -v name="$3" -v only="$only" -v changelog="$5" -v path="$4" -f "$text_awk" -e '
     function xs(n,   s) { s = sprintf("%" n "s", ""); gsub(/ /, "x", s); return s }
 
     # Replaces every match of re in s by x or by spaces, keeping each column in place.
@@ -215,7 +214,6 @@ check() {
         while ((getline l < path) > 0) { tally(l); de_file += de_words - en_words }
         close(path)
         de_file = de_file > 0
-        abbrev = "^(e\\.g|i\\.e|etc|vs|cf|approx|z\\.b|d\\.h|bzw|ca|usw|ggf|u\\.a|dr|mr|mrs|nr|no|fig|inc|st)$"
         limit = kind == "ui" || kind == "store" ? 25 : 30
         fence = 0; front = 0; html = 0; block = ""; text = ""; sample = 0; stop = 0; plain = 0
     }
@@ -309,28 +307,6 @@ check() {
         for (i = 1; i <= nfound; i++) print substr(found[i], 18)
     }
 
-    # Splits s into sentences, writing the column where each starts and ends into from and to, and returns their count.
-    # A period ends a sentence before a space and a word that opens with a capital, unless it closes an abbreviation such as "e.g.".
-    function sentences(s, from, to,   n, len, i, j, c, a, pre) {
-        n = 0; len = length(s); a = 1
-        for (i = 1; i <= len; i++) {
-            c = substr(s, i, 1)
-            if (c !~ /[.!?]/) continue
-            j = i
-            while (j < len && substr(s, j + 1, 1) ~ /[.!?)"'\'']/) j++
-            if (j < len && substr(s, j + 1, 1) !~ /[ \t]/) continue
-            if (c == "." && j < len) {
-                if (substr(s, j + 1) ~ /^[ \t]+[[:lower:][:digit:]]/) continue
-                pre = substr(s, a, i - a)
-                if (match(pre, /[[:alnum:].]+$/) && tolower(substr(pre, RSTART)) ~ abbrev) continue
-            }
-            if (substr(s, a, j - a + 1) ~ /[[:alnum:]]/) { from[++n] = a; to[n] = j }
-            a = j + 1; i = j
-        }
-        if (substr(s, a) ~ /[[:alnum:]]/) { from[++n] = a; to[n] = len }
-        return n
-    }
-
     function wordcount(s,   parts, n, i, w) {
         n = split(s, parts, /[ \t]+/)
         for (i = 1; i <= n; i++) if (parts[i] ~ /[[:alnum:]]/) w++
@@ -338,11 +314,13 @@ check() {
     }
 
     # Reports a paragraph of 8 or more sentences whose lengths vary less than a quarter of their mean, at its first line.
-    function rhythm(   n, i, from, to, len, sum, mean, v) {
-        n = sentences(para, from, to)
+    function rhythm(   n, m, i, from, to, len, sum, mean, v, w) {
+        m = sentences(para, from, to)
+        n = 0
+        for (i = 1; i <= m; i++) if ((w = wordcount(substr(para, from[i], to[i] - from[i] + 1))) > 0) len[++n] = w
         if (n >= 8) {
             sum = 0
-            for (i = 1; i <= n; i++) { len[i] = wordcount(substr(para, from[i], to[i] - from[i] + 1)); sum += len[i] }
+            for (i = 1; i <= n; i++) sum += len[i]
             mean = sum / n; v = 0
             for (i = 1; i <= n; i++) v += (len[i] - mean) ^ 2
             if (sqrt(v / n) < 0.25 * mean) report(para_rule, para_first, para_col, sprintf("%d sentences of %.0f words on average", n, mean))
@@ -470,6 +448,7 @@ check() {
             n = sentences(prose, from, to)
             for (i = 1; i <= n; i++) {
                 s = substr(lc, from[i], to[i] - from[i] + 1)
+                if (s !~ /[[:alnum:]]/) continue
                 if (s ~ /^[ \t]*(no|not|never|nothing|none|nor|nicht|kein|keine|keinen|keiner|nie|nichts)\>/ && wordcount(s) <= 5) {
                     if (++neg_run == 2) hit(r, from[i] + match(s, /[^ \t]/) - 1, 1)
                 } else neg_run = 0
