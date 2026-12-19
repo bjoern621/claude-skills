@@ -1,0 +1,9 @@
+Upload files
+Drop files here, or choose them from your computer. Each file can be up to 25 MB.
+Choose files
+Upload
+Cancel
+{filename} is larger than 25 MB and wasn't uploaded. Your other files will still upload.
+{filename} didn't finish uploading because the connection was lost.
+Try again
+{count} files uploaded

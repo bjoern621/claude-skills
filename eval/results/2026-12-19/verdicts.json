@@ -1,0 +1,152 @@
+[
+ {
+  "skill": "writing-style",
+  "section": "Language",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "The reader's context",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Claim first, reason after",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Say what the thing does",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "One independent clause per sentence",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "State the fact and stop",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Short",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Plain words for a reader outside the field",
+  "verdict": "backfires (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Flat facts",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "An instruction, an obligation or a right says so",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Cut a restriction that narrows nothing",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Let a fact stand alone",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Describe what stands",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Leave numbers and lists open",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "\"would\" for the path argued against",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Keep `that` in a relative clause",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Punctuation",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Terms and names",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Facts and scope",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Behaviour",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Line breaks",
+  "verdict": "works (checker, judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Pattern check",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Reviewing",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "writing-style",
+  "section": "Completion criteria",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "The reader",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "A system from the flow of its users",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "A pick and a proposal",
+  "verdict": "works (judge)"
+ },
+ {
+  "skill": "responding",
+  "section": "Options and controls as pictures",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "Announcing a release",
+  "verdict": "no measurable difference"
+ },
+ {
+  "skill": "responding",
+  "section": "Sentences",
+  "verdict": "works (judge)"
+ }
+]

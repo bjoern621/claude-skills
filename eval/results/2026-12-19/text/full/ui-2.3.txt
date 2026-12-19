@@ -1,0 +1,10 @@
+API keys
+Let your scripts call https://api.example.com on your behalf.
+Create API key
+No API keys. Create one to let a script call the API.
+Copy this key now. Afterwards the page shows only its last four characters.
+Revoke API key?
+Scripts using this key stop working at once (HTTP 401). You cannot undo this.
+Revoke key
+Cancel
+Key copied to clipboard

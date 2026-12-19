@@ -1,0 +1,26 @@
+{
+ "arm": "minus:line-breaks",
+ "task": "commit-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: B\n2: A\n3: A",
+ "cost": 0.0056798
+}

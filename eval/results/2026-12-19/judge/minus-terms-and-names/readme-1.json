@@ -1,0 +1,26 @@
+{
+ "arm": "minus:terms-and-names",
+ "task": "readme-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "A",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: A\n2: B\n3: B",
+ "cost": 0.057812
+}

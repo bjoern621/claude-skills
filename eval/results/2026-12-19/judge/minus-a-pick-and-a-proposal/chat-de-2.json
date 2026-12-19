@@ -1,0 +1,26 @@
+{
+ "arm": "minus:a-pick-and-a-proposal",
+ "task": "chat-de-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: same\n2: same\n3: same",
+ "cost": 0.07017999999999999
+}

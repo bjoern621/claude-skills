@@ -1,0 +1,26 @@
+{
+ "arm": "minus:claim-first-reason-after",
+ "task": "readme-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: A\n2: B\n3: A",
+ "cost": 0.042828
+}

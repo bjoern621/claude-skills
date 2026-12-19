@@ -1,0 +1,26 @@
+{
+ "arm": "minus:sentences",
+ "task": "chat-en-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  }
+ ],
+ "raw": "1: same\n2: same\n3: B",
+ "cost": 0.0612
+}

@@ -1,0 +1,26 @@
+{
+ "arm": "minus:punctuation",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: B\n2: same\n3: B",
+ "cost": 0.059736
+}

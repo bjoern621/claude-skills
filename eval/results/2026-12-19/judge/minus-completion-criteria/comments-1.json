@@ -1,0 +1,26 @@
+{
+ "arm": "minus:completion-criteria",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: B\n2: A\n3: B",
+ "cost": 0.065028
+}

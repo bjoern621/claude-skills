@@ -1,0 +1,26 @@
+{
+ "arm": "minus:the-reader",
+ "task": "chat-en-2",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "B",
+   "winner": "full"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: same\n2: B\n3: B",
+ "cost": 0.065924
+}

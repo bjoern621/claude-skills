@@ -1,0 +1,9 @@
+Upload files
+Drop files here or
+Choose files
+Upload
+Cancel
+{filename} is larger than 25 MB and can't be uploaded. Your other files will still upload.
+{filename} didn't finish uploading because the connection was lost.
+Try again
+{count} files uploaded

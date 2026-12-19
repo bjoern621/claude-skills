@@ -1,0 +1,26 @@
+{
+ "arm": "minus:one-independent-clause-per-sentence",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: same\n2: same\n3: same",
+ "cost": 0.05704
+}

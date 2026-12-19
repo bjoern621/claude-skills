@@ -1,0 +1,26 @@
+{
+ "arm": "minus:flat-facts",
+ "task": "comments-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "full",
+   "verdict": "same",
+   "winner": "same"
+  },
+  {
+   "rep": 2,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "full",
+   "verdict": "B",
+   "winner": "minus"
+  }
+ ],
+ "raw": "1: same\n2: B\n3: B",
+ "cost": 0.06022
+}

@@ -1,0 +1,26 @@
+{
+ "arm": "minus:plain-words-for-a-reader-outside-the-field",
+ "task": "commit-1",
+ "result": [
+  {
+   "rep": 1,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  },
+  {
+   "rep": 2,
+   "aIs": "minus",
+   "verdict": "A",
+   "winner": "minus"
+  },
+  {
+   "rep": 3,
+   "aIs": "minus",
+   "verdict": "same",
+   "winner": "same"
+  }
+ ],
+ "raw": "1: A\n2: A\n3: same",
+ "cost": 0.032428
+}
