@@ -357,8 +357,6 @@ check() {
         if (id[r] == "spaced-hyphen") return before ~ /[^ \t]$/ && after ~ /^[^ \t0-9]/ && !(substr(prose, 1, start - 1) ~ /(^|[^[:alnum:]])([[:upper:]][[:alnum:]]*|[0-9]+)$/ && substr(prose, start + len) ~ /^[[:upper:]]/)
         if (id[r] == "copula") return !table
         if (id[r] == "announce-heading") return heading
-        # A byte order mark may open a file.
-        if (id[r] == "invisible") return !(FNR == 1 && start == 1 && substr(lc, 1, 1) == "\ufeff")
         if (id[r] == "figurative") return figurative(substr(lc, start, len), before, after)
         if (id[r] == "scaffolding" && substr(lc, start, len) == "note that") return before ~ /(^|[.!?:])[ \t]*$/
         if (id[r] == "scaffolding" && substr(lc, start, len) == "let'\''s") return after !~ /^ encrypt\>/
@@ -473,6 +471,8 @@ check() {
     {
         line = $0
         sub(/\r$/, "", line)
+        # A byte order mark may open a file.
+        if (FNR == 1) sub(/^\ufeff/, "", line)
         heading = 0; table = 0; item = 0
         if (stop) next
 
