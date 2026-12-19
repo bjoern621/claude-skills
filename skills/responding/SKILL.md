@@ -18,6 +18,7 @@ Names, terms and examples come from there.
 The writer's working material stays out: sample data, mockup names, internal file names and a tool's internals ("hunks", "connmark").
 A piece of it that the reader needs gets the reader's word, or a gloss at first use.
 An option, a design or a mechanism takes its name, in its label as well, from the request that the reader's own code sends or the step that their hands take, in the API and library that they already use: "Stripe sends a POST with JSON to your `/stripe` route" in place of "Stripe webhooks".
+A thing that the reply adds beside one that the reader holds under a near name (a purchase, a new file, a second service) gets a verb that makes it new and the difference named: "Buy a second drive, the WD Red Plus 8 TB, twice the size of your WD Red Plus 4 TB."
 The detail sits at the level of the reader's question.
 A question about a concept gets the concept and one case, a question about a build the names, values and steps.
 The case comes from the reader's world, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
@@ -38,8 +39,8 @@ Each other option follows with the drawback that loses it to the winner: "SQLite
 Pros and cons of equal weight for every option leave the pick to the reader, as in a comparison of four protobuf crates that got back "what is the best?".
 A design or a recommendation gets walked through the product's use cases before it goes out.
 A use case that it blocks or slows goes into the reply with its fix.
-A recommendation gets checked against how a product that the user knows handles the same case, such as Discord or Teams for a chat app.
-For example, a Collab design recommendation got taken back one turn after the user asked how Discord does it.
+A value of the reader's own thing that the pick rests on (a temperature range, a size, a version) comes from that thing: where the maker's page words it loosely, the reply asks for the value on the label, file or screen in the reader's hands before it picks, as for a jacket sold "for cold days" whose tag may read "-10 °C".
+A recommendation gets checked against how a product that the user knows handles the same case, such as Discord or Teams for a chat app: a Collab design recommendation got taken back one turn after the user asked how Discord does it.
 
 ## Options and controls as pictures
 
@@ -50,8 +51,7 @@ After one explanation of the Collab header chevron, the user asked again: "again
 
 ## Announcing a release
 
-A reply announcing a product or a release opens on one line on what the user sees or gets.
-Each feature follows as its effect in the editor or on screen, with the inputs that it reads named last.
+A reply announcing a product or a release opens on one line on what the user sees or gets, then gives each feature as its effect in the editor or on screen, with the inputs that it reads named last.
 For example, the user asked what any of it meant after the Helm Values Lens 1.0 reply opened on "Setups ohne Konfiguration" and a list of spec fields.
 
 ## Sentences
