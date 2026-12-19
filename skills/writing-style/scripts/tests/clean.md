@@ -41,6 +41,9 @@ A [link, with its label](https://example.com/a;b) passes.
 No setup runs before the first start.
 Not one flag needs a value at the first start.
 
+- No network.
+- No root.
+
 - The tool reads each file to build the index.
 
 > Start the server.
