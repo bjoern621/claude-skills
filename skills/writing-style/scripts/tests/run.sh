@@ -30,6 +30,12 @@ expect "every fixture hit matches expected.txt" "$(cat expected.txt)" "$actual"
 out=$(bash "$check" clean.md)
 expect "clean.md passes with no output and exit 0" "0:" "$?:$out"
 
+out=$(bash "$check" data.csv)
+expect "a data file passes unread" "0:" "$?:$out"
+
+bash "$check" --as doc data.csv >/dev/null
+expect "--as reads a data file as the kind it names" "1" "$?"
+
 bash "$check" hits.md >/dev/null
 expect "a hit exits 1" "1" "$?"
 

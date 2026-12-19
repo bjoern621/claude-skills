@@ -2,6 +2,7 @@
 # Pattern check for the writing-style rules that a match can find.
 # Usage: style-check.sh [--as doc|commit|pr|code|ui|store] [--rule <id>[,<id> ...]] [--list] [file ...]
 # No file or "-" reads stdin, as a commit message unless --as names another kind.
+# Without --as, a file whose name gives no kind of text, such as data.json, README or notes.txt, passes unread.
 # A hit marks a sentence to read against its rule. Reading settles it with a fix or the case that the rule allows.
 set -uo pipefail
 
@@ -9,7 +10,7 @@ set -uo pipefail
 # fix: the match breaks the rule wherever it stands. read: the match marks a candidate that reading settles.
 # re: a gawk regex on the lowercased prose. case: the same on the prose as written.
 # words: whole words and phrases, split by ", ". special: the awk program below holds the check.
-# Kinds: doc (Markdown, plain text), commit, pr (PR, MR, issue or wiki body), code (comments alone), ui (one string per line), store (one store listing per line).
+# Kinds: doc (Markdown, reStructuredText), commit, pr (PR, MR, issue or wiki body), code (comments alone), ui (one string per line), store (one store listing per line).
 rules=$(cat <<'EOF'
 em-dash         | fix  | *                  | Punctuation                                | re:—
 en-dash         | fix  | *                  | Punctuation                                | re:–
@@ -113,12 +114,14 @@ comment_style() {
     esac
 }
 
+# Prints the kind of a text, or nothing for a file that holds data or no text, such as JSON, a log, a lock file or an image.
 kind_of() {
     if [ -n "$as" ]; then echo "$as"; return; fi
+    [ "$1" = - ] || LC_ALL=C gawk -b 'BEGIN { RS = "^$" } { exit index($0, "\0") > 0 }' "$1" || return 0
     case $1 in
     - | *COMMIT_EDITMSG | *MERGE_MSG | *TAG_EDITMSG | *SQUASH_MSG | *.msg) echo commit ;;
-    *.md | *.markdown | *.mdx | *.txt | *.rst) echo doc ;;
-    *) if [ -n "$(comment_style "$1")" ]; then echo code; else echo doc; fi ;;
+    *.md | *.markdown | *.mdx | *.rst) echo doc ;;
+    *) [ -z "$(comment_style "$1")" ] || echo code ;;
     esac
 }
 
@@ -464,6 +467,8 @@ for f in "${files[@]}"; do
         printf '%s: not a file\n' "$f" >&2
         exit 2
     fi
+    kind=$(kind_of "$f")
+    [ -n "$kind" ] || continue
     name=$f
     text=$f
     if [ "$f" = "-" ]; then
@@ -472,7 +477,6 @@ for f in "${files[@]}"; do
         cat > "$stdin"
         text=$stdin
     fi
-    kind=$(kind_of "$f")
     style=""
     [ "$kind" = code ] && style=$(comment_style "$f")
     changelog=0

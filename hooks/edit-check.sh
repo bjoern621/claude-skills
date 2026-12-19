@@ -38,12 +38,6 @@ main() {
     file=$(printf '%s' "$payload" | json_get tool_input.file_path) || exit 0
     [ -f "$file" ] || exit 0
 
-    # style-check.sh reads a file of unknown kind as a doc, which flags the data in these formats.
-    case ${file##*/} in
-    *.json | *.csv | *.tsv | *.lock | *.ipynb | *.patch | *.diff | *.log) exit 0 ;;
-    esac
-    LC_ALL=C gawk -b 'BEGIN { RS = "^$" } { exit index($0, "\0") > 0 }' "$file" || exit 0
-
     lines=""
     if [ "$tool" = Edit ]; then
         lines=$(printf '%s' "$payload" | json_scalars tool_response.structuredPatch | gawk "$added_lines_awk") || exit 0
