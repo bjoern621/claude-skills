@@ -7,7 +7,8 @@ Serves personal Claude Code skills as a plugin marketplace.
 `bjoern`: chat replies, writing conventions and their upkeep from feedback, pull request shape, merge request review rounds, follow-up work, autonomous runs and sending files through PeerDrop.
 Ships the skills below and a reminder hook that runs on each prompt and each file edit.
 A start hook puts `responding` into each new session and subagent and again after a compaction.
-A second hook holds each distinct `git commit` once per session, until the message has been checked against its sources and run through the pattern check.
+A second hook holds each distinct `git commit` once per session, until the message has been checked against its sources.
+It runs the pattern check of `writing-style` on the message of a commit made with `-m` or `-F` and denies every attempt while a `fix` hit stands.
 
 `responding`: what a chat reply claims, at which level and checked against what.
 A claim about a system names who acts and who waits.

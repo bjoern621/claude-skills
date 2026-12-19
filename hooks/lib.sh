@@ -114,5 +114,17 @@ BEGIN { RS = "^$" }
 END { exit found ? 0 : 1 }
 '
 
+# Runs a command with a time limit of $1 seconds, where the timeout tool exists.
+# A command past the limit ends with status 124.
+with_timeout() {
+    local limit=$1
+    shift
+    if command -v timeout >/dev/null; then
+        timeout "$limit" "$@"
+    else
+        "$@"
+    fi
+}
+
 # Path of the style check that the writing-style skill ships beside these hooks.
 style_check="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/skills/writing-style/scripts/style-check.sh"
