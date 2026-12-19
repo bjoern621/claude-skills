@@ -17,6 +17,7 @@ The reader holds what the conversation, the page or the screen has set up so far
 Names, terms and examples come from there.
 The writer's working material stays out: sample data, mockup names, internal file names and a tool's internals ("hunks", "connmark").
 A piece of it that the reader needs gets the reader's word, or a gloss at first use.
+An option, a design or a mechanism takes its name, in its label as well, from the request that the reader's own code sends or the step that their hands take, in the API and library that they already use: "Stripe sends a POST with JSON to your `/stripe` route" in place of "Stripe webhooks".
 The detail sits at the level of the reader's question.
 A question about a concept gets the concept and one case, a question about a build the names, values and steps.
 The case comes from the reader's world, with named actors and the sizes that the format fixes: "Chunk 1 can end on the first two bytes of a four-byte code point. Chunk 2 starts with the other two."
@@ -42,9 +43,8 @@ For example, a Collab design recommendation got taken back one turn after the us
 
 ## Options and controls as pictures
 
-A question on a layout choice shows each option as a picture: a screenshot or an ASCII sketch in the option's `preview`.
-Pixel budgets go beside the picture as its backing.
-For example, a question listing "needs 221.5 px, gets 216 px" for the Pidgemail list header got back "i dont understand? visually they dont need more space?".
+A question between layouts or between flows shows each option as a picture in its `preview`: a screenshot or an ASCII sketch of a layout, the numbered steps of a flow with who sends what to whom.
+Pixel budgets go beside the picture as its backing: a question listing "needs 221.5 px, gets 216 px" for the Pidgemail list header got back "i dont understand? visually they dont need more space?".
 A question about a control ("why do we have this?") gets ways to drop or move it, each as a picture, since the user could not read what the control does.
 After one explanation of the Collab header chevron, the user asked again: "again why do we have this checvron?"
 
