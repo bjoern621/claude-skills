@@ -71,6 +71,9 @@ hits.md:72:20 invisible
 hits.md:73:9 two-sentences
 hits.md:73:11 negation-run
 hits.md:75:1 rhythm
+hits.md:84:13 two-sentences
+hits.md:85:44 two-sentences
+hits.md:86:22 two-sentences
 german.md:3:23 quote-pair
 german.md:4:3 de-apostrophe
 german.md:5:19 de-decimal

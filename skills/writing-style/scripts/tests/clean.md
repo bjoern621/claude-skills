@@ -59,3 +59,6 @@ Not one flag needs a value at the first start.
 ```sh
 echo "a — b; c, and d"
 ```
+
+- Der Cache hält z. B. die letzte Antwort.
+- Which file? the one that the build reads.

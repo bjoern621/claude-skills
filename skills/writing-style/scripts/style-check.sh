@@ -144,6 +144,22 @@ check() {
     LC_ALL=C.UTF-8 gawk -v kind="$1" -v style="$2" -v name="$3" -v only="$only" -v changelog="$5" -v path="$4" -f "$text_awk" -e '
     function xs(n,   s) { s = sprintf("%" n "s", ""); gsub(/ /, "x", s); return s }
 
+    # Returns the width of a bold lead sentence that opens a line or a bullet, such as "**Claim first, reason after.**", or 0.
+    function bold_lead(s) {
+        return match(s, /^[ \t]*([-*+][ \t]+|[0-9]+[.)][ \t]+)?\*\*[^*]+[.!?]\*\*/) ? RLENGTH : 0
+    }
+
+    # Splits masked prose into sentences as sentences() does.
+    # A masked span such as code reads as a capital there, since the text that it hides opens with a backtick or a quote.
+    function prose_sentences(s, from, to,   out) {
+        out = ""
+        while (match(s, /xxx+/)) {
+            out = out substr(s, 1, RSTART - 1) toupper(substr(s, RSTART, RLENGTH))
+            s = substr(s, RSTART + RLENGTH)
+        }
+        return sentences(out s, from, to)
+    }
+
     # Replaces every match of re in s by x or by spaces, keeping each column in place.
     function mask(s, re, fill,   out, len) {
         out = ""
@@ -315,7 +331,7 @@ check() {
 
     # Reports a paragraph of 8 or more sentences whose lengths vary less than a quarter of their mean, at its first line.
     function rhythm(   n, m, i, from, to, len, sum, mean, v, w) {
-        m = sentences(para, from, to)
+        m = prose_sentences(para, from, to)
         n = 0
         for (i = 1; i <= m; i++) if ((w = wordcount(substr(para, from[i], to[i] - from[i] + 1))) > 0) len[++n] = w
         if (n >= 8) {
@@ -383,42 +399,33 @@ check() {
         }
     }
 
-    function special(r,   s, start, word, parts, n, i, upper, lower, w, from, to) {
+    function special(r,   s, start, word, parts, n, i, upper, lower, w, from, to, lead) {
         if (id[r] == "bold") {
             if (prose ~ /^[ \t]*\*\*[^*]+\*\*[ \t]*$/) return
-            # A bold lead sentence may open a line or a bullet: "**Claim first, reason after.**".
             s = prose
-            if (match(s, /^[ \t]*([-*+][ \t]+|[0-9]+[.)][ \t]+)?\*\*[^*]+[.!?]\*\*/)) s = blank(RLENGTH) substr(s, RLENGTH + 1)
+            if (n = bold_lead(s)) s = blank(n) substr(s, n + 1)
             if (match(s, /\*\*[^*]+\*\*/)) hit(r, RSTART, RLENGTH)
             return
         }
         if (id[r] == "two-sentences") {
             if (heading || table) return
-            start = 1
-            while (start <= length(prose)) {
-                s = blank(start - 1) substr(prose, start)
-                if (!match(s, /[[:alnum:])"'\''\]][.?!]["'\'')]? +[[:upper:]]/)) return
-                start = RSTART + 1
-                word = substr(prose, 1, RSTART)
-                match(word, /[^ \t(]+$/)
-                word = tolower(substr(word, RSTART))
-                if (word !~ abbrev && word !~ /\./ && length(word) > 1) { hit(r, start, 1); return }
+            # A bold lead sentence may share its line with the sentence that it leads.
+            lead = bold_lead(prose)
+            n = prose_sentences(prose, from, to)
+            w = 0
+            for (i = 1; i <= n; i++) {
+                if (substr(prose, from[i], to[i] - from[i] + 1) !~ /[[:alnum:]]/) continue
+                if (w && to[w] != lead) { match(substr(prose, from[w], to[w] - from[w] + 1), /[.!?][.!?)\]"'\''*_`]*$/); hit(r, from[w] + RSTART - 1, 1); return }
+                w = i
             }
             return
         }
         if (id[r] == "long-sentence") {
             if (heading || table) return
-            s = prose
-            start = 0
-            while (s != "") {
-                if (match(s, /[.?!]+([ \t]|$)/)) { word = substr(s, 1, RSTART); i = RSTART + RLENGTH - 1 }
-                else { word = s; i = length(s) }
-                n = split(word, parts, /[ \t]+/)
-                w = 0
-                for (upper = 1; upper <= n; upper++) if (parts[upper] ~ /[[:alnum:]]/) w++
-                if (w > limit) { hit(r, start + match(word, /[^ \t]/), 1); return }
-                start += i
-                s = substr(s, i + 1)
+            n = prose_sentences(prose, from, to)
+            for (i = 1; i <= n; i++) {
+                s = substr(prose, from[i], to[i] - from[i] + 1)
+                if (wordcount(s) > limit) { hit(r, from[i] + match(s, /[^ \t]/) - 1, 1); return }
             }
             return
         }
@@ -443,7 +450,7 @@ check() {
             if (neg_last != FNR - 1 || heading || table || item) neg_run = 0
             neg_last = FNR
             if (heading || table || item) return
-            n = sentences(prose, from, to)
+            n = prose_sentences(prose, from, to)
             for (i = 1; i <= n; i++) {
                 s = substr(lc, from[i], to[i] - from[i] + 1)
                 if (s !~ /[[:alnum:]]/) continue

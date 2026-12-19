@@ -80,3 +80,7 @@ The cache keeps the last tree for the next run.
 The watcher sees each change and starts a new pass.
 The logger writes one line for each pass it sees.
 The runner stops once the queue runs out of work.
+
+The job ends. `make` starts it again.
+Read [the guide](https://example.com/guide). It covers the setup.
+**Keep the lead short. Split a long one.** The body follows.
