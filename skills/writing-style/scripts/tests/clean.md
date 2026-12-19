@@ -25,6 +25,10 @@ A [link, with its label](https://example.com/a;b) stays.
 
 - A bullet holds one point.
 - **A whole bold line.**
+- **A bold lead opens the bullet.** The rest explains it.
+1. **A numbered step opens bold.** The rest follows.
+
+**A bold lead opens the line.** The rest explains it.
 
 | Term  | Meaning                 |
 | ----- | ----------------------- |

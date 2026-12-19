@@ -58,3 +58,5 @@ A third line follows the blank.
 
 Let me know when the job fails.
 The flag 🇺🇦 counts as one emoji.
+- **Bold term** opens the bullet without a stop.
+The line shows **a bold claim.** in the middle.

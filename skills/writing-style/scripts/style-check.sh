@@ -339,7 +339,10 @@ check() {
     function special(r,   s, start, word, parts, n, i, upper, lower, w) {
         if (id[r] == "bold") {
             if (prose ~ /^[ \t]*\*\*[^*]+\*\*[ \t]*$/) return
-            if (match(prose, /\*\*[^*]+\*\*/)) hit(r, RSTART, RLENGTH)
+            # A bold lead sentence may open a line or a bullet: "**Claim first, reason after.**".
+            s = prose
+            if (match(s, /^[ \t]*([-*+][ \t]+|[0-9]+[.)][ \t]+)?\*\*[^*]+[.!?]\*\*/)) s = blank(RLENGTH) substr(s, RLENGTH + 1)
+            if (match(s, /\*\*[^*]+\*\*/)) hit(r, RSTART, RLENGTH)
             return
         }
         if (id[r] == "two-sentences") {

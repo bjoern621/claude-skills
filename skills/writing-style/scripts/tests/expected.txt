@@ -37,6 +37,8 @@ hits.md:38:1 long-sentence
 hits.md:55:1 prose-run
 hits.md:59:1 chat-phrase
 hits.md:60:10 emoji
+hits.md:61:3 bold
+hits.md:62:16 bold
 german.md:3:23 quote-pair
 german.md:4:3 de-apostrophe
 german.md:5:19 de-decimal
