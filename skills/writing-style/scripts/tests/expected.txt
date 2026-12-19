@@ -60,6 +60,17 @@ hits.md:62:16 bold
 hits.md:63:10 figurative
 hits.md:63:29 comma-and
 hits.md:63:47 figurative
+hits.md:65:1 announce-heading
+hits.md:67:1 count-lead-in
+hits.md:68:1 despite
+hits.md:69:1 prose-run
+hits.md:69:16 padding
+hits.md:71:1 negation-run
+hits.md:72:5 invisible
+hits.md:72:20 invisible
+hits.md:73:9 two-sentences
+hits.md:73:11 negation-run
+hits.md:75:1 rhythm
 german.md:3:23 quote-pair
 german.md:4:3 de-apostrophe
 german.md:5:19 de-decimal

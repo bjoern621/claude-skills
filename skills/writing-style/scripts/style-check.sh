@@ -53,9 +53,16 @@ self-answer     | read | *                  | Tells that no rule names (referenc
 chat-leftover   | fix  | *                  | Tells that no rule names (reference.md)    | words:certainly, i hope this helps, hope this helps, happy to help, great question, oaicite, as an ai, i'd be happy
 chat-phrase     | read | *                  | Tells that no rule names (reference.md)    | words:here is the, here is a, here is your, here's the, here's a, here's your, let me know, feel free to, absolutely, of course
 exclaim         | read | doc,commit,pr,code | Tells that no rule names (reference.md)    | re:[[:alnum:])]!( |$)
+invisible       | fix  | *                  | Tells that no rule names (reference.md)    | re:[\u200b-\u200d\u2060\ufeff\u00ad]
 self-reference  | read | commit,pr          | Tells that no rule names (reference.md)    | words:this commit, this change, this patch, this pr, this pull request, this mr, this merge request, dieser commit, diese änderung
 test-scoreboard | read | commit,pr          | Tells that no rule names (reference.md)    | re:\<all ([0-9]+ )?((unit|integration|e2e) )?(tests|checks|specs) (pass|passed|passing|are passing|are green|green)\>|\<[0-9]+ ((unit|integration|e2e) )?(tests|checks|specs) (pass|passed|passing)\>|\<[0-9]+/[0-9]+ ((tests|checks) )?(pass|passed|passing)\>|\<alle ([0-9]+ )?tests (laufen|sind grün|grün|bestanden)\>
 unquantified    | read | commit,pr          | Tells that no rule names (reference.md)    | words:significantly, dramatically, drastically, greatly, substantially, considerably, vastly, massively, much faster, much better, improves performance, improved performance, better performance, performance improvements, more efficient, more performant, deutlich, erheblich, wesentlich
+announce-heading | read | doc                | Tells that no rule names (reference.md)    | re:^[ \t]*(conclusion|in conclusion|in summary|final thoughts|closing thoughts|wrapping up|the bottom line|key takeaways|key benefits|why (this|it) matters|let's [[:alpha:]]+|here's [[:alpha:]]+|fazit|abschließende gedanken)\>[^[:alnum:]]*$
+count-lead-in   | read | doc,commit,pr      | Tells that no rule names (reference.md)    | re:^[^[:alnum:]]*(two|three|four|five|six|seven|zwei|drei|vier|fünf|sechs)( (key|main|major|core|big|simple|important|wichtige|zentrale))? [[:alpha:]]+(s|e|en|n)\>[^.!?]*:[ \t]*$
+despite         | fix  | doc,commit,pr      | Tells that no rule names (reference.md)    | re:\<despite (these|those|the|its|their|this|such|all|some|any) ([[:alpha:]]+ )?(challenges|limitations|issues|drawbacks|setbacks|difficulties|hurdles|obstacles|shortcomings|concerns)\>|\<trotz (dieser|der|aller|ihrer|seiner) ([[:alpha:]]+ )?(herausforderungen|einschränkungen|schwierigkeiten|hürden)\>
+padding         | read | doc,commit,pr      | Plain words for a reader outside the field | words:various, respective, a number of, a wide variety of, a range of, diverse, diversen, vielfältige, vielfältigen
+negation-run    | read | doc,commit,pr      | Tells that no rule names (reference.md)    | special
+rhythm          | read | doc,pr             | Tells that no rule names (reference.md)    | special
 ui-punctuation  | fix  | ui                 | Shape (interface.md)                       | re:[;!]
 store-semicolon | fix  | store              | Shape (interface.md)                       | re:;
 problem-word    | read | ui,store           | Words (interface.md)                       | words:error, failed, invalid, illegal, fatal
@@ -290,15 +297,57 @@ check() {
         return out
     }
 
-    function hit(r, start, len) {
-        found[++nfound] = sprintf("%06d %s:%d:%d %s: %s [%s: %s]", start, name, FNR, start, id[r], excerpt(view, start, len), class[r], rule[r])
+    function hit(r, start, len) { report(r, FNR, start, excerpt(view, start, len)) }
+
+    # Keeps a hit until the end of the text, since a check over a paragraph reports at its first line after reading its last.
+    function report(r, at, start, text) {
+        found[++nfound] = sprintf("%09d %06d %s:%d:%d %s: %s [%s: %s]", at, start, name, at, start, id[r], text, class[r], rule[r])
     }
 
     function flush(   i) {
         asort(found)
-        for (i = 1; i <= nfound; i++) print substr(found[i], 8)
-        delete found
-        nfound = 0
+        for (i = 1; i <= nfound; i++) print substr(found[i], 18)
+    }
+
+    # Splits s into sentences, writing the column where each starts and ends into from and to, and returns their count.
+    # A period ends a sentence before a space and a word that opens with a capital, unless it closes an abbreviation such as "e.g.".
+    function sentences(s, from, to,   n, len, i, j, c, a, pre) {
+        n = 0; len = length(s); a = 1
+        for (i = 1; i <= len; i++) {
+            c = substr(s, i, 1)
+            if (c !~ /[.!?]/) continue
+            j = i
+            while (j < len && substr(s, j + 1, 1) ~ /[.!?)"'\'']/) j++
+            if (j < len && substr(s, j + 1, 1) !~ /[ \t]/) continue
+            if (c == "." && j < len) {
+                if (substr(s, j + 1) ~ /^[ \t]+[[:lower:][:digit:]]/) continue
+                pre = substr(s, a, i - a)
+                if (match(pre, /[[:alnum:].]+$/) && tolower(substr(pre, RSTART)) ~ abbrev) continue
+            }
+            if (substr(s, a, j - a + 1) ~ /[[:alnum:]]/) { from[++n] = a; to[n] = j }
+            a = j + 1; i = j
+        }
+        if (substr(s, a) ~ /[[:alnum:]]/) { from[++n] = a; to[n] = len }
+        return n
+    }
+
+    function wordcount(s,   parts, n, i, w) {
+        n = split(s, parts, /[ \t]+/)
+        for (i = 1; i <= n; i++) if (parts[i] ~ /[[:alnum:]]/) w++
+        return w + 0
+    }
+
+    # Reports a paragraph of 8 or more sentences whose lengths vary less than a quarter of their mean, at its first line.
+    function rhythm(   n, i, from, to, len, sum, mean, v) {
+        n = sentences(para, from, to)
+        if (n >= 8) {
+            sum = 0
+            for (i = 1; i <= n; i++) { len[i] = wordcount(substr(para, from[i], to[i] - from[i] + 1)); sum += len[i] }
+            mean = sum / n; v = 0
+            for (i = 1; i <= n; i++) v += (len[i] - mean) ^ 2
+            if (sqrt(v / n) < 0.25 * mean) report(para_rule, para_first, para_col, sprintf("%d sentences of %.0f words on average", n, mean))
+        }
+        para = ""
     }
 
     # Answers whether a verb such as "holds" or "lives" takes a thing as its subject, where the mechanism verb would say what it does.
@@ -329,6 +378,9 @@ check() {
         # A minus before a number and a separator between two names ("Kapitel 2 - Styling", "True Shadow - UI Glow") stand in for no dash.
         if (id[r] == "spaced-hyphen") return before ~ /[^ \t]$/ && after ~ /^[^ \t0-9]/ && !(substr(prose, 1, start - 1) ~ /(^|[^[:alnum:]])([[:upper:]][[:alnum:]]*|[0-9]+)$/ && substr(prose, start + len) ~ /^[[:upper:]]/)
         if (id[r] == "copula") return !table
+        if (id[r] == "announce-heading") return heading
+        # A byte order mark may open a file.
+        if (id[r] == "invisible") return !(FNR == 1 && start == 1 && substr(lc, 1, 1) == "\ufeff")
         if (id[r] == "figurative") return figurative(substr(lc, start, len), before, after)
         if (id[r] == "scaffolding" && substr(lc, start, len) == "note that") return before ~ /(^|[.!?:])[ \t]*$/
         if (id[r] == "scaffolding" && substr(lc, start, len) == "let'\''s") return after !~ /^ encrypt\>/
@@ -355,7 +407,7 @@ check() {
         }
     }
 
-    function special(r,   s, start, word, parts, n, i, upper, lower, w) {
+    function special(r,   s, start, word, parts, n, i, upper, lower, w, from, to) {
         if (id[r] == "bold") {
             if (prose ~ /^[ \t]*\*\*[^*]+\*\*[ \t]*$/) return
             # A bold lead sentence may open a line or a bullet: "**Claim first, reason after.**".
@@ -400,6 +452,30 @@ check() {
             if (++plain == 3) hit(r, match(view, /[^ \t]/), 1)
             return
         }
+        # Gathers the lines of a paragraph. A blank line, a heading, a table, a list item and any skipped line end it. A PR body holds one paragraph per line.
+        if (id[r] == "rhythm") {
+            para_rule = r
+            if (para != "" && (FNR != para_last + 1 || heading || table || item || kind == "pr")) rhythm()
+            if (heading || table || item || view ~ /^[ \t]*(<|!\[|\[!\[|\[[^]]+\]:)/) return
+            if (para == "") { para_first = FNR; para_col = match(prose, /[^ \t]/) }
+            para = para " " prose
+            para_last = FNR
+            return
+        }
+        # Marks the second of two short sentences in a row that open on a negation: "No setup. No config."
+        if (id[r] == "negation-run") {
+            if (neg_last != FNR - 1 || heading || table || item) neg_run = 0
+            neg_last = FNR
+            if (heading || table || item) return
+            n = sentences(prose, from, to)
+            for (i = 1; i <= n; i++) {
+                s = substr(lc, from[i], to[i] - from[i] + 1)
+                if (s ~ /^[ \t]*(no|not|never|nothing|none|nor|nicht|kein|keine|keinen|keiner|nie|nichts)\>/ && wordcount(s) <= 5) {
+                    if (++neg_run == 2) hit(r, from[i] + match(s, /[^ \t]/) - 1, 1)
+                } else neg_run = 0
+            }
+            return
+        }
         if (id[r] == "title-case") {
             # A German heading capitalises its nouns.
             if (!heading || de) return
@@ -418,7 +494,7 @@ check() {
     {
         line = $0
         sub(/\r$/, "", line)
-        heading = 0; table = 0
+        heading = 0; table = 0; item = 0
         if (stop) next
 
         if (kind == "code") {
@@ -444,6 +520,7 @@ check() {
             view = mask(line, "<!--.*-->", " ")
             heading = kind == "doc" && view ~ /^#{1,6} /
             table = view ~ /^[ \t]*\|/
+            item = view ~ /^[ \t]*(>[ \t]*)*([-*+]|[0-9]+[.)])[ \t]/
             if (table && view ~ /^[ \t|:-]+$/) next
         }
 
@@ -468,6 +545,10 @@ check() {
             if (type[r] == "special") special(r)
             else scan(r, type[r] == "case" ? prose : lc)
         }
+    }
+
+    END {
+        if (para != "") rhythm()
         flush()
     }
     ' "$4"

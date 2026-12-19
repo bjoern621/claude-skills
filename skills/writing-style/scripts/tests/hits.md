@@ -61,3 +61,22 @@ The flag 🇺🇦 counts as one emoji.
 - **Bold term** opens the bullet without a stop.
 The line shows **a bold claim.** in the middle.
 The rule lives in the config, and the default stays off.
+
+## Key takeaways
+
+Three reasons stand behind the change:
+Despite these challenges, the build passes.
+The tool reads various files to build the index.
+Not fast.
+Not slow.
+Zero​width and soft­hyphen hide here.
+No setup. No config.
+
+The parser reads the file from the disk first.
+The lexer splits the text into a list of tokens.
+The checker walks the tree and marks each bad node.
+The printer writes the result back to the open file.
+The cache keeps the last tree for the next run.
+The watcher sees each change and starts a new pass.
+The logger writes one line for each pass it sees.
+The runner stops once the queue runs out of work.

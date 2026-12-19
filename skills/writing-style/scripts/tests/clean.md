@@ -34,6 +34,24 @@ A [link, with its label](https://example.com/a;b) passes.
 
 **A bold lead opens the line.** The rest explains it.
 
+## Overview
+
+- The change has one reason:
+
+No setup runs before the first start.
+Not one flag needs a value at the first start.
+
+- The tool reads each file to build the index.
+
+> Start the server.
+> It reads the config file from the folder that `--config` names and falls back to the working folder.
+> Then it opens the port.
+> A client that connects before the cache has loaded gets an empty list for the first few seconds of the session.
+> Reload the page.
+> The list fills in.
+> Logs go to the journal under the unit name, one line per request with its path, status code and duration in milliseconds.
+> Stop it with Ctrl+C.
+
 | Term  | Meaning                 |
 | ----- | ----------------------- |
 | cache | is a store of mail      |
