@@ -8,6 +8,9 @@ The cache holds a day as well.
 The job retries so that the queue drains.
 Pages 1–5 hold the index.
 
+- Chapter 2 - Styling Text names the second chapter.
+- The loop counts to n - 1.
+
 ## Spans and samples
 
 Values such as `a, and b` and `x; y` stay in code.

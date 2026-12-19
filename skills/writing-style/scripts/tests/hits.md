@@ -53,3 +53,8 @@ One line follows the fence.
 A second line follows it.
 
 A third line follows the blank.
+
+## Calibrated cases
+
+Let me know when the job fails.
+The flag 🇺🇦 counts as one emoji.
