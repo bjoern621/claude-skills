@@ -1,0 +1,3 @@
+The job retries a failed upload.
+A build takes 30 seconds.
+Run the tests before a push.

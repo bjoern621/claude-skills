@@ -1,0 +1,37 @@
+The pool timeout defaults to 5 s. | When the connection idles, Node closes it.
+The socket stays usable for up to 60 s. | Sometimes nginx picks it.
+Die Wiederholung endet nach 1800 s. | Kein Fehler bleibt.
+At the same moment Node closes it. | nginx gets a closed socket.
+The proxy does not retry these. | nginx does not retry POST.
+The value must not be negative. | 0 disables the limit.
+Oban (Elixir), River (Go). | 37signals moved its jobs.
+Press Tab. | Then type the name.
+The run ends here. | **Note** the exit code.
+Use a proxy, e.g. nginx with gzip, i.e. one more hop.
+Der Proxy gilt z. B. für nginx und u. a. für Caddy.
+Der Job läuft ggf. nachts bzw. am Wochenende.
+Siehe Nr. 5 und Abschnitt 3.
+Der Import dauert ca. 3 Min. und bricht dann ab.
+Each upload takes max. 5 MB, as Smith et al. found.
+Der Wert liegt bei 3,5 GB oder 3.5 GB.
+Run `tail -f ...` once, then wait... and retry.
+The line shows **a bold claim.** in the middle.
+The rewrite "It panics." goes on the internal one.
+Der Lauf startet am 19. 12. 2026 oder am 3. oder 4. des Monats.
+Acme Ltd. and its partners ship it on Dec. 19 with the fix.
+Der Satz gilt gem. den Regeln aus der Hauptstr. 5.
+In 2017 A. Vaswani showed the model.
+Which file? the one that the build reads.
+Der Broker prüft den Zustand je Lauf. | 420 Dateien bleiben ohne Fehler.
+Nothing shows while the setting is off. | 1.17.1 still suggested keys.
+Er startet am 4. Tag, eingereicht am 10. August, und das 99. Perzentil folgt.
+Der Prozess endet mit 137. | Es gibt 17 bis 18. | Weiter mit Schritt 2. | Auch dann.
+Die Liste gilt für Nutzer A. | Für andere Listen gilt sie nicht.
+Ich habe Version X. | Hat sich etwas geändert?
+It stays between -15 and +15 °C. | Rule: keep it.
+Each piece runs until Ctrl+C. | A new piece starts beside it.
+Benannt nach John D. C. Little, John L. Gustafson und R. R. Bowker.
+Ein Titel wie z. B. Der Herr der Ringe passt.
+Pulsar schafft 1000 msg/s. | Der Median liegt tiefer.
+Raise the timeout above nginx's. | This is the fix.
+Der Text beginnt auf PDF-S. 13 und endet auf S. 88.

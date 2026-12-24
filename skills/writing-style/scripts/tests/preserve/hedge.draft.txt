@@ -1,0 +1,7 @@
+The sync probably stalls on a full disk.
+A build takes about 30 seconds.
+Read more about the cache in the docs.
+Some tests may fail on a slow runner.
+Der Import dauert ca. 5 Minuten.
+Das liegt vermutlich am Proxy.
+The report comes out in May.

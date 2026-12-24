@@ -1,0 +1,5 @@
+The job never retries.
+The export doesn't keep the comments.
+Der Import liest keine Anhänge.
+Der Server startet nicht ohne Konfiguration.
+None of the hosts answer without a token.

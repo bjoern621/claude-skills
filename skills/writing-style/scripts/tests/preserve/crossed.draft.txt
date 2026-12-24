@@ -1,0 +1,5 @@
+The sync may stall on a full disk.
+Hosts answer fast.
+The import skips no rows.
+The export writes a header.
+Der Import liest nie Anhänge.

@@ -1,0 +1,3 @@
+The job never retries a failed upload.
+A build probably takes 30 seconds.
+Run `make test` before a push.
