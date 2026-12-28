@@ -51,6 +51,14 @@ A sentence that the reader stops to admire or decode gets rewritten.
 
 ## Per surface
 
+- Label or heading (a row, a field, a tab, a group of rows): what the thing is to the reader at the step of the flow that shows it.
+  Leave out the store, the table or the module that supplies the rows: the reader chose a step and never saw a table.
+  A heading that repeats the step in which the reader stands goes, such as the name of the open filter over its own values.
+  Sibling headings answer one question about the rows.
+  A person, a file or a tag appears under one of them alone.
+  Headings that would show one thing twice go, such as "Names" over "Numbers" for the same people.
+  In a music app, under the filter "Artist is", "Library" over some artists and "Artist" over the others becomes "Following" and "Other artists", or no heading.
+  A hint beside the list names its rows by the words of those labels: "Pick a library entry or a name" becomes "Pick an artist".
 - Status (a pill, a badge, a banner, a notification, a status bar): what the state means for the reader.
   It names the state that is in effect afterwards.
   A verb for the step that led there, such as "sent", "received", "recorded" or "ended", gives way to that state.
