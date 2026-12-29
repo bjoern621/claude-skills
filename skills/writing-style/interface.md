@@ -21,6 +21,8 @@ A sentence that the reader stops to admire or decode gets rewritten.
   A device names the fixed part that it reached, such as the server.
   Leave out what other devices do next, since this one cannot see them.
   "The other phone gets the playlist once it connects." becomes "The playlist is in your cloud library."
+  A thing that the product keeps the same on every device of the reader belongs to the reader, and a string about it names no device.
+  With playlists in a cloud library, "This phone has no playlists." becomes "Your library has no playlists."
 - Actions take the imperative: "Pick a different backup schedule."
 - Facts and trades, with the decision left to the reader.
   A sentence contains no opinion, joke, aside or verdict on a choice.
@@ -82,6 +84,9 @@ A sentence that the reader stops to admire or decode gets rewritten.
   A sentence on how the feature computes its result from the data hides that the data leaves: "Plans your route from your position and your destination with the Mapbox Directions API." becomes those two lines under "Plans your route."
 - Error or refusal: problem, cause, fix, with exact names and the reader's own values.
   The fix appears where one exists.
+  It names the one step that the product offers in the reader's state, and the button beside it starts that step.
+  A feature that takes over a step rewrites every string that sent the reader to the old step, in the change that ships the feature.
+  Once a sign-in restores a backup, "Copy the backup file from your old phone." becomes "Sign in to restore your backup."
   "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
 - A wait names no exact seconds: "Try again in a moment."
 - Disabled control: why and what enables it.
