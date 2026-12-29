@@ -68,6 +68,7 @@ A sentence that the reader stops to admire or decode gets rewritten.
   A text beside it, such as a notification's body, names the step.
   "Upload finished" beside "Download finished" becomes "Playlist up to date" on both.
   It says whether anything is left for the reader to do and by when.
+  A step that waits for the reader leads the status, as an instruction: "Backup paused" becomes "Enter your password to go on with the backup".
   "Vote recorded" becomes "You're done until the next poll."
   A countdown names what the time is left for: "2 days left" becomes "2 days left to vote".
   It shows while that deadline applies to the reader.
