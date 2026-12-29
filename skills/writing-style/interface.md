@@ -11,7 +11,7 @@ A string that an agent reads (a tool description, a prompt) follows `writing-for
 Copy reads like a competent colleague talking and passes unnoticed.
 A sentence that the reader stops to admire or decode gets rewritten.
 - Full short sentences in everyday words.
-  A fragment fits on a surface made for one: a chip, a table cell, a list note.
+  A fragment fits on a surface made for one: a chip, a table cell, a list note, a labelled line of a disclosure.
 - The person reading gets "you" where a string tells them what they own, owe or may do.
   Elsewhere they go unnamed.
   Leave out "the user", "the customer", "we", "I" and "this app".
@@ -76,6 +76,10 @@ A sentence that the reader stops to admire or decode gets rewritten.
 - Confirmation (a dialog asking before an action runs): what the action changes and for whom, then whether it comes back, one fact per item.
   "Removes the backups and stops the schedule." becomes "Removes the backups." beside "Stops the schedule."
   A line on what the action leaves alone follows "Shape": "Other subscribers keep getting it." under "Unsubscribe?" goes.
+- Disclosure (the text at a control that hands the reader's data to someone else: a consent, a permission, a share, a usage report): what the reader gets, in one sentence, then each fact about the data as a label with its value, one per line.
+  A label names what happens to the data and where: "Sent to Mapbox: your position and each address that you search for." above "Kept there: up to 7 days."
+  The label names the company that the reader agrees to and leaves out the product, the model and the version that it runs.
+  A sentence on how the feature computes its result from the data hides that the data leaves: "Plans your route from your position and your destination with the Mapbox Directions API." becomes those two lines under "Plans your route."
 - Error or refusal: problem, cause, fix, with exact names and the reader's own values.
   The fix appears where one exists.
   "The converter is not installed, so the importer cannot read this format. Install it or export as CSV."
