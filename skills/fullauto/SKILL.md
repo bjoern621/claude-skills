@@ -36,6 +36,7 @@ Before any feature work:
 3. List red pipelines on the default branch and on merge requests.
    Group the failed jobs by their decisive log line: ten red Renovate MRs often share one cause.
 4. Check every device and service that the work needs, such as `adb devices` or a dev backend.
+5. Read the host's free memory.
 
 A device or account waiting on the user (USB debugging unauthorized, a sign-in, a token) goes to the user in the first reply, while the rest starts.
 
@@ -51,6 +52,14 @@ Without a priority from the user, propose an order in one message, with a reason
 Blockers start meanwhile.
 Leave a ticket waiting on something outside the run (an account, a signing key, a third party's permission) out of the order and list it as waiting.
 
+Once the tickets run dry, the order continues with work that needs no decision of the user, such as:
+- a release of what merged, where the grant names releases
+- a walk of the app on each platform
+- the next features from the project's plan
+- speed measurements
+- a structure review of what merged
+- the lessons of the run, written into the instruction files
+
 Done when every item has a place or a stated reason for leaving it out.
 
 ## 4. Fan out
@@ -64,10 +73,23 @@ The brief follows step 3 of the `follow-up` skill (goal, done when, picture, rul
 - the `writing-style` skill, loaded before the agent writes any text: commits, comments, merge request and issue bodies, changelog fragments, strings on screen
 - the project docs that set its design goals, by path: guidelines, review rules, issue templates, the README and the docs and ADRs of the area that it touches
 - the waiting rule from step 5: every wait ends in a report or in the next step, never in silence
+- for a queue of several tasks, a file that each task appends its report to
 
 Before merging, the agent checks its diff and its texts against those docs and names them in its report.
 A rule arriving mid-run goes to every running agent through `SendMessage`.
 Each agent re-checks its unmerged work against it.
+
+Read each fact of a brief (the repository, a value, a path) on the default branch right before the launch.
+A fact taken from memory or from an earlier brief sends the agent to a place that a merge has moved since.
+A brief asking for a picture names the state that the picture shows, such as "the list with one row selected".
+A file name from an earlier walk says nothing about that state.
+An agent working a queue returns its last report alone.
+The main thread reads the earlier ones from the queue's report file.
+
+Settle the scope of a stream before its launch.
+A change of scope goes to the running agent as one message that states the whole new scope.
+An agent that gets a patch on the old scope has to merge the two itself.
+After a few patches it builds a version in between.
 
 A shared resource takes one owner at a time.
 A phone or emulator over ADB, a dev server port, a worktree, a branch, a component release and a migration number each count as one.
@@ -76,10 +98,18 @@ Two agents never edit the same files.
 Each agent editing a repository works in a worktree of its own.
 A background agent opens it with `git worktree add --detach`, since an `EnterWorktree` call from one once hung for half an hour.
 
+The host's memory gets shared out by size.
+Before launching streams that each run an emulator, a desktop app or a full build, read the free memory and cap the number of such streams by it.
+Each of their briefs names its share: one emulator, a fixed memory size, the emulator stopped during a build.
+Without the cap, the kernel's OOM killer can end the whole session.
+
 Keep a ledger in the scratchpad: agent name, stream, owned resources, state, merge request links.
 Update it on every launch, notification and relay.
 
-Done when every running stream has one agent, one owner per resource and a ledger line.
+When a stream ends, the next item of the order that needs no decision of the user starts in the same turn.
+Unblocked work that waits while the main thread reports buys nothing with the time that the user stays away.
+
+Done when every running stream has one agent, one owner per resource and a ledger line, with no unblocked item of the order left waiting.
 
 ## 5. Stay reachable
 
@@ -165,8 +195,10 @@ A failure gets stated with its decisive log line.
 
 An agent's result enters a report only after its notification arrived.
 Before that, the stream reads "running".
+A report naming the running streams comes after the launch of every unblocked item and names those launches as well.
 
-The run stops when the backlog is done, the ceiling is reached, the user says stop, or every remaining item waits on the user.
+The run stops when the order is done, the ceiling is reached, the user says stop, or every remaining item waits on the user.
+The order counts as done once the closing list of step 3 has run dry as well.
 The closing report lists merged merge requests, issues filed and closed, open questions, remaining items and worktrees left on disk.
 
 ## Failure modes
@@ -178,6 +210,11 @@ The closing report lists merged merge requests, issues filed and closed, open qu
 | A red pipeline gets merged         | Merge on green alone. Red jobs go to the blocker stream     |
 | A retry loop on a flaky job        | One retry, then an investigation                            |
 | Scope creep                        | Each brief names one stream and its "done when"             |
+| A stream builds a stale scope      | Scope settled before launch, a change as one whole message  |
+| A brief names a stale fact         | Facts read on the default branch right before the launch    |
+| A queue's reports get lost         | Each task appends to the report file named in the brief     |
+| Unblocked work waits               | The next item starts in the turn that a stream ends         |
+| Heavy streams exhaust the memory   | Free memory read first, a share named in each brief         |
 | Too many questions                 | Decide what no rule leaves to the user, write the reason    |
 | Too few questions                  | The list in step 8, asked together and early                |
 | A spawned agent gets forgotten     | Ledger line per agent, updated on every notification        |
